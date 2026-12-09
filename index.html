@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>王鄭騏｜永義房屋</title>
+<meta name="claude:search" content="房地產仲介的個人網站，附形象照與經紀業資訊，服務林口與龜山的機場捷運 A7、A8、A9 重劃區。明亮簡約的暖白配金黃色，開場是一條機場捷運線稿，三個車站上方立著線條大樓。包含自我介紹、可點選的林口與龜山生活圈互動地圖（OpenStreetMap 底圖）、可篩選的物件、服務流程、評價與可整理成 LINE 訊息的聯絡表單。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+/* VOICE quiet, precise, trustworthy: a light minimal business card for a local agent
+   IDEA the Airport MRT line map: the three stations A9, A8, A7 are the agent's whole territory
+   PICTURE full-width line drawing of the MRT track with three stations and line-art towers rising above each
+   COLOUR warm white ground, soft sand panels, charcoal ink, business-card gold as the single accent
+   TYPE Noto Sans TC 700 display + 300/400 text
+   LAYOUT laptop: name and contact across the top, line map full width beneath; phone: name, map, buttons */
+:root{color-scheme:light;--bg:#fbfaf7;--bg2:#f3efe7;--ink:#26231f;--muted:#6b655c;--line:#e2dcd0;--acc:#c8961a;--acc2:#e0b84a;--acct:#8a6410}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance;font-weight:700;letter-spacing:.01em}
+h2{font-size:clamp(26px,3vw,36px)}
+h3{font-size:18px;font-weight:500}
+p{margin:0}
+.sub{color:var(--muted);margin-top:10px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
+nav b{font-weight:500;margin-right:auto;white-space:nowrap}
+nav .links{display:flex;gap:22px;font-size:15px;color:var(--muted)}
+nav .links a{text-decoration:none;padding:14px 0}
+nav .links a:hover{color:var(--ink)}
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.role{color:var(--muted);font-size:15px}
+.hero h1{font-size:clamp(48px,7.5vw,92px);margin:10px 0 18px;letter-spacing:.04em}
+.lead{font-size:18px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:500 16px/1 inherit;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.line{background:#06c755;color:#fff}
+.line:hover{background:#05a948}
+.ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.ghost:hover{border-color:var(--acc)}
+.facts{display:grid;gap:4px;margin-top:20px;font-size:15px;color:var(--muted)}
+.facts b{color:var(--ink);font-weight:500;margin-left:8px;white-space:nowrap}
+.fig{position:relative;height:clamp(280px,34vw,400px);margin-top:clamp(32px,4vw,56px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.about{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.photo{aspect-ratio:4/5;border:1px solid var(--line);border-radius:4px;background:var(--bg2);display:grid;place-items:center;position:relative}
+.photo{overflow:hidden;background:#fff}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.about p.body{margin-top:16px;max-width:38em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px;color:var(--muted)}
+.alt{background:var(--bg2)}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}
+.area{background:var(--bg2);padding:28px 24px}
+.area .code{font-size:44px;font-weight:700;color:var(--acct);line-height:1}
+.area h3{margin-top:14px}
+.area .st{font-size:14px;color:var(--muted);margin-top:2px}
+.area p.d{margin-top:14px;font-size:15px}
+.brand{margin-top:32px}
+.brand h3{font-size:15px;color:var(--muted);font-weight:400;margin-bottom:12px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.store{border:1px solid var(--line);border-radius:6px;padding:16px 18px;font-weight:500;display:flex;align-items:center;gap:12px}
+.store::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.store.home{border-color:var(--acc)}
+.store small{margin-left:auto;font-size:13px;color:var(--acct);font-weight:400;white-space:nowrap}
+.zmap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:28px;align-items:start}
+.mapbox{position:relative;aspect-ratio:600/560;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.zone{cursor:pointer;transition:fill .2s}
+.zone:focus{outline:none}
+.zone.on{stroke:var(--ink);stroke-width:2.5}
+.zlist{display:grid;gap:6px}
+.zbtn{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;align-items:start;text-align:left;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font:inherit;color:var(--ink);cursor:pointer;min-height:44px}
+.zbtn:hover{border-color:var(--acc)}
+.zbtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.zbtn .no{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg2);border:1px solid var(--line);font-weight:700;font-size:14px}
+.zbtn.main .no{background:var(--acc);border-color:var(--acc);color:#2a1d00}
+.zbtn b{font-weight:500}
+.zbtn em{font-style:normal;font-size:13px;color:var(--acct);margin-left:8px;white-space:nowrap}
+.zbtn .zd{grid-column:2;font-size:14px;color:var(--muted);display:none}
+.zbtn[aria-expanded=true]{border-color:var(--ink)}
+.zbtn[aria-expanded=true] .zd{display:block}
+.mnote{font-size:13px;color:var(--muted);margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px}
+.lwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,32px);margin-top:24px;align-items:start}
+.lmap{height:560px;border:1px solid var(--line);border-radius:6px;background:#eee8dc;z-index:0}
+.vbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.zchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.zchip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 12px;min-height:36px;font:400 14px/1 inherit;cursor:pointer}
+.zchip.main{border-color:var(--acc)}
+.zchip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.zcard{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:20px}
+.zcard h3{font-size:21px;font-weight:700}
+.zcard .zd{margin-top:8px}
+.zfacts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:16px 0;font-size:15px}
+.zfacts dt{color:var(--muted);white-space:nowrap}
+.zfacts dd{margin:0}
+.zfacts small{display:block;color:var(--muted);font-size:13px}
+.zprops{display:grid;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.zprops li{border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:14px}
+.zprops b{font-weight:500}
+.zprops span{color:var(--muted)}
+.zact{display:flex;flex-wrap:wrap;gap:8px}
+.leaflet-tooltip.zl{background:transparent;border:0;box-shadow:none;padding:0;font:700 13px/1.2 "Noto Sans TC",sans-serif;color:#26231f;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.leaflet-tooltip.zl::before{display:none}
+.lowz .a7l{display:none}
+.leaflet-tooltip.stl{font:700 13px/1.2 "Noto Sans TC",sans-serif;color:#5d3a8f;border-color:#8e5fc7}
+.leaflet-tooltip.shopl{font:700 13px/1.2 "Noto Sans TC",sans-serif;color:#c0392b;border-color:#c0392b}
+.tilewarn{display:none;font-size:13px;color:var(--acct);margin-top:8px}
+.tilewarn.on{display:block}
+@media(max-width:860px){.lwrap{grid-template-columns:minmax(0,1fr)}.lmap{height:440px}}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.tabs{display:flex;gap:4px;border:1px solid var(--line);padding:4px;border-radius:999px}
+.tab{border:0;background:transparent;color:var(--muted);font:400 15px/1 inherit;min-height:40px;padding:0 18px;border-radius:999px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.flag{display:inline-block;border:1px solid var(--acc);color:var(--acct);font-size:13px;border-radius:4px;padding:1px 8px;margin-left:10px;vertical-align:middle;font-weight:400}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;margin-top:28px}
+.prop{border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.prop .pic{aspect-ratio:16/9;position:relative;background:var(--bg2);border-bottom:1px solid var(--line)}
+.prop .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.prop .kind{position:absolute;top:12px;left:12px;font-size:13px;border:1px solid var(--line);background:var(--bg);padding:2px 10px;border-radius:999px}
+.prop .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prop .loc{color:var(--muted);font-size:14px}
+.prop .price{font-size:26px;font-weight:700;white-space:nowrap;margin-top:6px}
+.prop .price small{font-size:14px;font-weight:400;color:var(--muted)}
+.prop dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:10px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.prop dt{color:var(--muted);font-size:13px}
+.prop dd{margin:0;white-space:nowrap}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+.steps{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;position:relative}
+.steps::before{content:"";position:absolute;top:9px;left:9px;right:9px;height:2px;background:var(--acc2)}
+.steps li{position:relative}
+.steps i{display:block;width:20px;height:20px;border-radius:50%;background:var(--bg2);border:2px solid var(--acc);margin-bottom:16px}
+.steps p{font-size:14px;color:var(--muted);margin-top:6px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-top:28px}
+.voice{border-left:2px solid var(--acc);padding:4px 0 4px 20px;margin:0}
+.voice q{font-size:17px;quotes:"「" "」"}
+.voice figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+.ways{display:grid;gap:12px;margin-top:28px}
+.way{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:6px;text-decoration:none}
+a.way:hover{border-color:var(--acc)}
+.way svg{flex:none}
+.way b{display:block;font-weight:500;font-size:17px}
+.way span{font-size:14px;color:var(--muted)}
+form{display:grid;gap:16px;border:1px solid var(--line);border-radius:6px;padding:clamp(20px,3vw,32px);background:var(--bg2)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+input,select,textarea{font:400 16px/1.4 inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:100px;resize:vertical}
+.out{display:none;border:1px dashed var(--acc);border-radius:4px;padding:14px;font-size:15px;white-space:pre-wrap}
+.out.on{display:block}
+.form-act{display:flex;flex-wrap:wrap;gap:10px}
+.solid{background:var(--acc);color:#2a1d00}
+.solid:hover{background:#d9a92a}
+.status{font-size:14px;color:var(--muted)}
+footer.band{border-top:1px solid var(--line);font-size:14px;color:var(--muted);padding-block:32px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px}
+@media(max-width:860px){.hero .top,.about,.contact,.zmap{grid-template-columns:minmax(0,1fr)}.photo{max-width:240px}.agrid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr);gap:22px}.steps::before{top:9px;bottom:9px;left:9px;right:auto;width:2px;height:auto}.steps li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 16px}.steps i{margin:2px 0 0;grid-row:span 2}}
+@media(max-width:600px){nav .links{display:none}.row{grid-template-columns:minmax(0,1fr)}.lead{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>王鄭騏｜永義房屋</b><div class="links"><a href="#about">關於我</a><a href="#areas">服務區域地圖</a><a href="#team">群慶團隊</a><a href="#listings">物件</a><a href="#process">流程</a><a href="#contact">聯絡</a></div></div></nav>
+
+<header class="band hero">
+  <div class="wrap top">
+    <div>
+      <p class="role">永義房屋 A7重劃未來加盟店｜副理</p>
+      <h1>王鄭騏</h1>
+      <p class="lead"><b style="font-weight:500">指名找騏騏，帶您新騏看屋去。</b><br>專注機場捷運 A7、A8、A9 重劃區，買屋、賣屋、租屋，從看房到交屋一路陪你。</p>
+    </div>
+    <div>
+      <div class="cta">
+        <a class="btn line" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener">加 LINE 諮詢</a>
+        <a class="btn ghost" href="tel:0970948662">撥打電話</a>
+      </div>
+      <div class="facts"><span>LINE ID<b>a26013325</b></span><span>電話<b>0970-948-662</b></span></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="fig" aria-label="機場捷運 A9 林口站、A8 長庚醫院站、A7 體育大學站服務範圍示意"><svg id="map"></svg></div></div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div class="photo">
+      <img src="photo.jpg" alt="王鄭騏形象照">
+    </div>
+    <div>
+      <h2>在地看房，把數字講清楚</h2>
+      <p class="body">我是王鄭騏，群慶團隊的副理，在永義房屋 A7重劃未來加盟店服務，專跑林口 A9、龜山 A8 與 A7 重劃區。重劃區新建案多、行情變化快，看房前我會先整理實價登錄、同社區成交與貸款試算，讓你帶著數字做決定。</p>
+      <p class="body">不論是第一次買房、換屋，或是屋主想了解現在能賣多少，都歡迎先加 LINE 聊聊。</p>
+      <div class="chips"><span class="chip">首購規劃</span><span class="chip">換屋</span><span class="chip">屋主估價</span><span class="chip">租賃</span><span class="chip">房貸試算</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="areas">
+  <div class="wrap">
+    <h2>服務區域</h2>
+    <p class="sub">整個林口區，加上龜山的 A8 長庚與 A7 重劃區，都是我的日常路線。點地圖上的色塊或右側按鈕，看各生活圈的介紹、學校、離捷運多遠和參考房價。</p>
+    <div class="lwrap">
+      <div>
+        <div class="vbtns"><button type="button" class="btn ghost" id="v-all">看整個林口</button><button type="button" class="btn ghost" id="v-a7">看 A7 重劃區</button></div>
+        <div id="lmap" class="lmap" role="region" aria-label="林口區與龜山 A8、A7 生活圈地圖"></div>
+        <div class="legend"><span><i style="background:#8e5fc7"></i>機場捷運</span><span><i style="background:#9a9184"></i>國道1號</span><span><i style="background:var(--acc)"></i>主力服務區</span><span><i style="background:#c0392b"></i>我的店</span></div>
+        <p class="tilewarn" id="tilewarn">目前的預覽環境載不到底圖，正式網站上會顯示完整地圖與所有路名。</p>
+        <p class="mnote">生活圈範圍為沿主要道路的概略劃分，分區名稱參考樂居。參考房價為樂居近一年成交均價（2026 年 12 月查詢），會隨市場變動，實際以成交為準。</p>
+      </div>
+      <div>
+        <div class="zchips" id="zchips"></div>
+        <div class="zcard" id="zcard" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="team">
+  <div class="wrap">
+    <h2>群慶團隊</h2>
+    <p class="sub">林口、龜山共八間店，買賣需求都能就近服務。</p>
+    <div id="stores"></div>
+  </div>
+</section>
+
+<section class="band alt" id="listings">
+  <div class="wrap">
+    <div class="head">
+      <h2>精選物件<span class="flag">示範資料</span></h2>
+      <div class="tabs" role="group" aria-label="篩選物件">
+        <button class="tab" id="f-all" data-f="all" aria-pressed="true">全部</button>
+        <button class="tab" id="f-buy" data-f="售" aria-pressed="false">買屋</button>
+        <button class="tab" id="f-rent" data-f="租" aria-pressed="false">租屋</button>
+      </div>
+    </div>
+    <div class="lgrid" id="listGrid"></div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <h2>從第一則訊息到拿鑰匙</h2>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band alt" id="voices">
+  <div class="wrap">
+    <h2>客戶回饋<span class="flag">示範資料</span></h2>
+    <div class="vgrid" id="voiceList"></div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>聊聊你的需求</h2>
+      <p class="sub">指名找騏騏！加 LINE 回覆最快。也可以填表單，系統會整理成一段文字，複製後貼到 LINE 傳給我。</p>
+      <div class="ways">
+        <a class="way" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#06c755"/><path d="M20 10c-6.6 0-12 4.2-12 9.4 0 4.6 4.2 8.5 9.9 9.2l-.7 3.4 5-3.5c5.4-.8 9.8-4.5 9.8-9.1C32 14.2 26.6 10 20 10z" fill="#fff"/></svg><div><b>LINE ID a26013325</b><span>點此加好友</span></div></a>
+        <a class="way" href="tel:0970948662"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="none" stroke="#c8961a"/><path d="M15 11l4 5-2.5 2.5a13 13 0 0 0 5 5L24 21l5 4-2 4c-8 0-16-8-16-16z" fill="#c8961a"/></svg><div><b>0970-948-662</b><span>直接來電</span></div></a>
+        <div class="way"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="none" stroke="#c8961a"/><path d="M20 9a8 8 0 0 0-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" fill="#c8961a"/></svg><div><b>永義房屋 A7重劃未來加盟店</b><span>桃園市龜山區樂善二路483號<br>店電話 03-3187-080・客服專線 0988-420-758・傳真 03-3280-306</span></div></div>
+      </div>
+    </div>
+    <form id="cform" novalidate>
+      <div class="row">
+        <label for="c-name">怎麼稱呼你<input id="c-name" autocomplete="name" placeholder="例：陳小姐"></label>
+        <label for="c-phone">聯絡電話<input id="c-phone" type="tel" autocomplete="tel" placeholder="09xx-xxx-xxx"></label>
+      </div>
+      <div class="row">
+        <label for="c-need">需求<select id="c-need"><option>想買房</option><option>想賣房</option><option>想租屋</option><option>想出租</option><option>問問行情</option></select></label>
+        <label for="c-area">區域<select id="c-area"></select></label>
+      </div>
+      <label for="c-budget">預算或期望價格<input id="c-budget" placeholder="例：總價 1,500 萬內／月租 2 萬內"></label>
+      <label for="c-msg">其他想說的<textarea id="c-msg" placeholder="例：想要三房、有車位、近捷運站"></textarea></label>
+      <div class="form-act"><button class="btn solid" type="submit">整理成訊息</button><button class="btn ghost" type="button" id="copyBtn" hidden>複製訊息</button></div>
+      <div class="out" id="out" aria-live="polite"></div>
+      <p class="status" id="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><p>王鄭騏｜永義房屋 A7重劃未來加盟店・群慶團隊</p><p>桃園市龜山區樂善二路483號・店電話 03-3187-080</p><p>LINE a26013325・0970-948-662</p></div>
+    <div><p>經紀業：鉅訸不動產有限公司（統編 90011513）</p><p>經紀人：張宏迎 (111)新北經字第003943號</p><p>營業員：王鄭騏 (112)登字434426號</p></div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+{
+const ZONES=[{"id": "sanjing", "n": "三井Outlet生活圈（A9）", "m": 1, "p": [[25.07648, 121.35317], [25.07709, 121.36666], [25.07035, 121.37003], [25.06643, 121.3734], [25.06643, 121.35587], [25.06913, 121.35317]], "d": "機捷 A9 林口站、三井 Outlet 一帶，緊鄰國道1號林口交流道，通勤與購物最方便，新大樓集中。", "sch": "麗林國小", "pr": 62}, {"id": "jlf", "n": "林口家樂福生活圈", "m": 0, "p": [[25.08261, 121.35587], [25.09118, 121.36126], [25.09241, 121.37745], [25.08261, 121.38014], [25.07403, 121.37475], [25.07035, 121.37003], [25.07709, 121.36666], [25.07648, 121.35317]], "d": "林口新市鎮中心，國家檔案館、林口國民運動中心周邊，生活機能最成熟，大樓社區最多。", "sch": "林口國中", "pr": 57}, {"id": "old", "n": "林口舊市區生活圈", "m": 0, "p": [[25.09241, 121.37745], [25.09241, 121.39228], [25.08261, 121.39633], [25.07403, 121.39228], [25.07403, 121.38284], [25.08261, 121.38014]], "d": "竹林山觀音寺、中山路與中正路一帶，傳統市場與在地小吃多，以公寓、華廈為主。", "sch": "", "pr": 47}, {"id": "nanshi", "n": "南勢生活圈", "m": 0, "p": [[25.08261, 121.33833], [25.08261, 121.35587], [25.07648, 121.35317], [25.06913, 121.35317], [25.06643, 121.35587], [25.06545, 121.34508], [25.06913, 121.33833]], "d": "三井 Outlet 西北側，透天與華廈為主的低密度住宅區，離 A9 站不遠。", "sch": "南勢國小", "pr": 53}, {"id": "liyuan", "n": "麗園國小生活圈", "m": 0, "p": [[25.07035, 121.37003], [25.07403, 121.37475], [25.07403, 121.38284], [25.07403, 121.39228], [25.06913, 121.39633], [25.05933, 121.39228], [25.06545, 121.38284], [25.06643, 121.37475], [25.06643, 121.3734]], "d": "三井 Outlet 東側、國道1號北邊，物件較少，總價相對親民。", "sch": "麗園國小", "pr": 28}, {"id": "g1", "n": "林口工一重劃區", "m": 0, "p": [[25.09853, 121.33833], [25.10098, 121.36126], [25.09118, 121.36126], [25.08261, 121.35587], [25.08261, 121.33833]], "d": "林口北段的工一重劃區，新北國際AI+智慧園區所在，新建案陸續推出。", "sch": "", "pr": null}, {"id": "north", "n": "北側生活圈", "m": 0, "p": [[25.10098, 121.36126], [25.10221, 121.39093], [25.09241, 121.39228], [25.09241, 121.37745], [25.09118, 121.36126]], "d": "林口新市鎮北段，社區安靜，往下福、頂福方向。", "sch": "", "pr": null}, {"id": "cg", "n": "長庚生活圈（含 A8）", "m": 1, "p": [[25.06545, 121.34508], [25.06643, 121.35587], [25.06643, 121.37475], [25.06545, 121.38284], [25.05443, 121.38689], [25.04462, 121.38621], [25.03813, 121.38999], [25.03482, 121.38284], [25.03727, 121.36666], [25.04707, 121.35587], [25.05688, 121.34777]], "d": "國道1號以南、文化一至三路一帶，往林口長庚醫院與機捷 A8 長庚醫院站，醫護與通勤族租買需求穩定。", "sch": "", "pr": null}, {"id": "a7ls", "n": "A7・樂善國小商圈", "m": 1, "p": [[25.05443, 121.38689], [25.05933, 121.39228], [25.05749, 121.39633], [25.04952, 121.39633], [25.0483, 121.38824]], "d": "以樂善國小為核心，超市、早餐店、親子餐廳齊全，安靜適合家庭自住。", "sch": "樂善國小", "pr": 42}, {"id": "a7post", "n": "A7・郵政物流商圈", "m": 1, "p": [[25.05749, 121.39633], [25.05626, 121.39903], [25.04952, 121.40712], [25.04585, 121.40172], [25.04952, 121.39633]], "d": "鄰近中華郵政物流園區，產業與辦公人口帶動周邊商業。", "sch": "", "pr": 47}, {"id": "a7cbd", "n": "A7・中心商業區商圈", "m": 1, "p": [[25.0483, 121.38824], [25.04952, 121.39633], [25.04585, 121.40172], [25.03972, 121.4024], [25.0385, 121.39228], [25.04462, 121.38621]], "d": "A7 重劃區中段，文化一路往文桃路一帶，商店與餐飲最集中。", "sch": "", "pr": 43}, {"id": "a7wq", "n": "A7・文青國小商圈", "m": 1, "p": [[25.04585, 121.40172], [25.04952, 121.40712], [25.03727, 121.40914], [25.03972, 121.4024]], "d": "文青國小周邊，咖啡館、小餐廳多，社區氛圍濃。我的店就在文青國小正對面。", "sch": "文青國小", "pr": 50}, {"id": "a7ntsu", "n": "A7・體育大學商圈", "m": 1, "p": [[25.03813, 121.38999], [25.0385, 121.39228], [25.03972, 121.4024], [25.03727, 121.40914], [25.02992, 121.40982], [25.0287, 121.39903]], "d": "機捷 A7 體育大學站出口周邊，最早成形的生活圈，搭機捷直達台北與機場。", "sch": "", "pr": 41}];
+const STATIONS=[{"c": "A9", "n": "林口站", "p": [25.06582, 121.36167]}, {"c": "A8", "n": "長庚醫院站", "p": [25.04168, 121.38513]}, {"c": "A7", "n": "體育大學站", "p": [25.03384, 121.39768]}];
+const HWY=[[25.06116, 121.33159], [25.06545, 121.34508], [25.06643, 121.35587], [25.06643, 121.37475], [25.06545, 121.38284], [25.05933, 121.39228], [25.05626, 121.39903], [25.05749, 121.40982], [25.06423, 121.4287], [25.07158, 121.45567]];const MRT=[[25.07158, 121.3208], [25.06729, 121.33833], [25.06643, 121.36126], [25.06582, 121.36693], [25.05969, 121.37273], [25.05222, 121.38109], [25.04805, 121.38621], [25.04107, 121.38621], [25.03813, 121.38999], [25.03384, 121.39768], [25.03115, 121.4028], [25.03176, 121.41521]];const SHOP=[25.04279, 121.40172];
+const LIST=[
+  {t:'A7 新成屋 採光兩房平車',a:'龜山 A7 重劃區',k:'電梯大樓',f:'售',p:1180,u:'萬',ping:29.6,r:'2房2廳1衛',age:1,fl:'12F/24F',s:1,z:'a7wq'},
+  {t:'A7 近體育大學站 三房',a:'龜山 A7 重劃區',k:'電梯大樓',f:'售',p:1580,u:'萬',ping:38.2,r:'3房2廳2衛',age:3,fl:'9F/22F',s:2,z:'a7ntsu'},
+  {t:'A8 長庚旁 景觀三房',a:'龜山 A8 重劃區',k:'電梯大樓',f:'售',p:1880,u:'萬',ping:40.5,r:'3房2廳2衛',age:6,fl:'17F/26F',s:3,z:'cg'},
+  {t:'A9 林口站 生活圈四房',a:'林口 A9 重劃區',k:'電梯大樓',f:'售',p:2480,u:'萬',ping:52.8,r:'4房2廳2衛',age:9,fl:'15F/28F',s:4,z:'sanjing'},
+  {t:'A7 全新兩房 家電齊全',a:'龜山 A7 重劃區',k:'電梯大樓',f:'租',p:1.8,u:'萬/月',ping:27.0,r:'2房1廳1衛',age:1,fl:'8F/21F',s:5,z:'a7cbd'},
+  {t:'A8 一房 醫護通勤首選',a:'龜山 A8 重劃區',k:'電梯大樓',f:'租',p:1.4,u:'萬/月',ping:18.3,r:'1房1廳1衛',age:5,fl:'10F/23F',s:6,z:'cg'}
+];
+const STEPS=[['需求諮詢','預算、區域、生活習慣，先做貸款試算'],['帶看物件','附實價登錄與屋況重點'],['議價斡旋','依成交行情出價，守住底線'],['簽約履保','代書與履約保證全程說明'],['交屋點交','設備逐項確認，安心入住']];
+const VOICES=[
+  {q:'第一次買房，把 A7 幾個建案的實價登錄整理給我們比，最後買到預算內的兩房。',w:'首購夫妻・A7'},
+  {q:'屋主估價說得很實在，哪裡會影響價格都先講，成交速度比預期快。',w:'屋主・A8'},
+  {q:'在長庚上班要找近的租屋，一天排好幾間，晚上就傳影片給我看。',w:'租客・A8'}
+];
+const STORES=[
+  {b:'永義房屋',n:['A7重劃未來加盟店']},
+  {b:'永慶不動產',n:['林口A7重劃加盟店','林口站前加盟店','林口捷運加盟店','林口三井麗林加盟店','林口中山幸福加盟店','林口吉祥公園加盟店','林口產專中山加盟店']}
+];
+document.getElementById('stores').innerHTML=STORES.map(g=>`<div class="brand"><h3>${g.b}</h3><div class="sgrid">${g.n.map(n=>`<div class="store${n==='A7重劃未來加盟店'?' home':''}">${n}${n==='A7重劃未來加盟店'?'<small>我在這裡</small>':''}</div>`).join('')}</div></div>`).join('');
+const fmt=n=>n.toLocaleString('zh-TW');
+const $=id=>document.getElementById(id);
+
+$('c-area').innerHTML=ZONES.map(x=>`<option>${x.n}</option>`).join('')+'<option>其他區域</option>';
+{
+  const card=$('zcard'),chips=$('zchips');
+  const LINE='https://line.me/ti/p/~a26013325';
+  const hav=(a,b)=>{const R=6371,t=x=>x*Math.PI/180,dl=t(b[0]-a[0]),dn=t(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(t(a[0]))*Math.cos(t(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+  const cen=z=>[z.p.reduce((s,q)=>s+q[0],0)/z.p.length,z.p.reduce((s,q)=>s+q[1],0)/z.p.length];
+  const near=z=>{const c=cen(z);let best=null;STATIONS.forEach(st=>{const d=hav(c,st.p);if(!best||d<best.d)best={d,st}});return best};
+  chips.innerHTML=ZONES.map(z=>`<button type="button" class="zchip${z.m?' main':''}" data-id="${z.id}" aria-pressed="false">${z.n.replace('生活圈','').replace('商圈','')}</button>`).join('');
+  let map=null,polys={};
+  const render=id=>{
+    const z=ZONES.find(x=>x.id===id);if(!z)return;
+    chips.querySelectorAll('.zchip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.id===id));
+    const nb=near(z),c=cen(z);
+    const props=LIST.filter(x=>x.z===id);
+    card.innerHTML=`<h3>${z.n}${z.m?'<span class="flag">主力</span>':''}</h3><p class="zd">${z.d}</p>
+      <dl class="zfacts"><dt>附近學校</dt><dd>${z.sch||'依地址而定'}<small>學區以戶籍地址與教育局公告為準</small></dd>
+      <dt>離捷運</dt><dd>距 ${nb.st.c} ${nb.st.n} 直線約 ${nb.d.toFixed(1)} 公里</dd>
+      <dt>參考房價</dt><dd>${z.pr?`約 ${z.pr} 萬／坪<small>樂居近一年成交均價，2026 年 12 月查詢</small>`:'歡迎直接問我最新行情'}</dd></dl>
+      ${props.length?`<ul class="zprops">${props.map(x=>`<li><b>${x.t}</b><br><span>${x.u==='萬'?fmt(x.p):x.p} ${x.u}・${x.ping} 坪・${x.r}</span></li>`).join('')}</ul><p class="mnote" style="margin:-8px 0 14px">物件為示範資料</p>`:'<p class="mnote" style="margin:0 0 14px">這一區目前沒有刊登物件，可以請我幫你找。</p>'}
+      <div class="zact"><a class="btn line" href="${LINE}" target="_blank" rel="noopener">找我問這區</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=${c[0].toFixed(5)},${c[1].toFixed(5)}" target="_blank" rel="noopener">用 Google 地圖開啟</a></div>`;
+    if(map){Object.entries(polys).forEach(([k,p])=>p.setStyle(k===id?{weight:3,color:'#26231f',fillOpacity:.5}:{weight:1.5,color:'#ffffff',fillOpacity:.32}));}
+  };
+  chips.querySelectorAll('.zchip').forEach(b=>b.addEventListener('click',()=>{render(b.dataset.id);if(map)map.fitBounds(polys[b.dataset.id].getBounds(),{maxZoom:15,padding:[30,30]})}));
+  if(window.L){
+    map=L.map('lmap',{scrollWheelZoom:false,zoomSnap:.25}).setView([25.065,121.375],13);
+    let warned=false;
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).on('tileerror',()=>{if(!warned){warned=true;$('tilewarn').classList.add('on')}}).addTo(map);
+    L.polyline(HWY,{color:'#9a9184',weight:6,opacity:.7}).addTo(map);
+    ZONES.forEach(z=>{
+      const pg=L.polygon(z.p,{color:'#ffffff',weight:1.5,fillColor:z.m?'#e0b84a':'#c9bfae',fillOpacity:.32}).addTo(map);
+      pg.bindTooltip(z.n.replace('生活圈','').replace('商圈','').replace('A7・','').replace('（含 A8）','').replace('（A9）',''),{permanent:true,direction:'center',className:z.id.startsWith('a7')?'zl a7l':'zl'});
+      pg.on('click',()=>render(z.id));polys[z.id]=pg;
+    });
+    L.polyline(MRT,{color:'#8e5fc7',weight:5}).addTo(map);
+    STATIONS.forEach(st=>L.circleMarker(st.p,{radius:7,color:'#8e5fc7',weight:4,fillColor:'#fff',fillOpacity:1}).bindTooltip(`${st.c} ${st.n}`,{permanent:true,direction:'right',offset:[8,0],className:'stl'}).addTo(map));
+    L.circleMarker(SHOP,{radius:8,color:'#fff',weight:2,fillColor:'#c0392b',fillOpacity:1}).bindTooltip('永義房屋 A7重劃未來加盟店',{permanent:true,direction:'top',offset:[0,-8],className:'shopl'}).addTo(map);
+    const all=L.featureGroup(Object.values(polys));
+    const a7=L.featureGroup(ZONES.filter(z=>z.id.startsWith('a7')).map(z=>polys[z.id]));
+    map.fitBounds(all.getBounds(),{padding:[10,10]});
+    const lz=()=>map.getContainer().classList.toggle('lowz',map.getZoom()<14.5);map.on('zoomend',lz);lz();
+    $('v-all').addEventListener('click',()=>map.fitBounds(all.getBounds(),{padding:[10,10]}));
+    $('v-a7').addEventListener('click',()=>map.fitBounds(a7.getBounds(),{padding:[20,20]}));
+  }else{$('lmap').innerHTML='<p style="padding:20px">地圖載入失敗，請重新整理頁面。</p>'}
+  render('a7wq');
+}
+$('steps').innerHTML=STEPS.map(s=>`<li><i></i><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
+$('voiceList').innerHTML=VOICES.map(v=>`<figure class="voice"><q>${v.q}</q><figcaption>${v.w}</figcaption></figure>`).join('');
+
+/* listing thumbnail: line-art tower */
+const thumb=x=>{
+  let s=x.s*7919;const r=()=>(s=s*16807%2147483647)/2147483647;
+  const h=90+Math.round(r()*50),w=70,bx=125,by=170-h;let win='';
+  for(let y=by+12;y<160;y+=14)for(let c=0;c<4;c++)if(r()>.35)win+=`<rect x="${bx+10+c*14}" y="${y}" width="8" height="6" fill="${r()>.7?'#c8961a':'#cfc7b8'}"/>`;
+  return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect x="40" y="${by+40}" width="50" height="${130-by}" fill="none" stroke="#d8d0c2"/><rect x="230" y="${by+28}" width="56" height="${142-by}" fill="none" stroke="#d8d0c2"/><rect x="${bx}" y="${by}" width="${w}" height="${h}" fill="#fbfaf7" stroke="#26231f" stroke-width="1.5"/>${win}<line x1="0" y1="170" x2="320" y2="170" stroke="#cfc7b8"/></svg>`;
+};
+const render=f=>{
+  const items=LIST.filter(x=>f==='all'||x.f===f);
+  $('listGrid').innerHTML=items.length?items.map(x=>`<article class="prop"><div class="pic">${thumb(x)}<span class="kind">${x.f==='售'?'出售':'出租'}・${x.k}</span></div><div class="body"><h3>${x.t}</h3><p class="loc">${x.a}</p><p class="price">${x.u==='萬'?fmt(x.p):x.p}<small> ${x.u}</small></p><dl><div><dt>坪數</dt><dd>${x.ping} 坪</dd></div><div><dt>格局</dt><dd>${x.r}</dd></div><div><dt>屋齡／樓層</dt><dd>${x.age} 年・${x.fl}</dd></div></dl></div></article>`).join(''):'<p class="empty">目前沒有符合的物件，歡迎直接告訴我你的需求。</p>';
+};
+document.querySelectorAll('.tab:not(.mtab)').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab:not(.mtab)').forEach(t=>t.setAttribute('aria-pressed',t===b));render(b.dataset.f)}));
+render('all');
+
+/* hero: Airport MRT line map with three stations */
+const map=$('map');
+const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STA=[{c:'A9',n:'林口站',d:'林口'},{c:'A8',n:'長庚醫院站',d:'龜山'},{c:'A7',n:'體育大學站',d:'龜山'}];
+const draw=()=>{
+  const W=map.clientWidth,H=map.clientHeight;if(!W||!H)return;
+  const ty=H-78,small=W<520;let seed=11;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+  let g=`<line x1="0" y1="${ty}" x2="${W}" y2="${ty}" stroke="#e0b84a" stroke-width="6" stroke-linecap="round"/>`;
+  STA.forEach((st,i)=>{
+    const x=W*(.18+i*.32);
+    const n=small?3:5;
+    for(let k=0;k<n;k++){
+      const bw=small?20:30,gap=small?6:10,bx=x-(n*(bw+gap))/2+k*(bw+gap);
+      const bh=(ty-24)*(.35+r()*.5),by=ty-14-bh;
+      g+=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="#fbfaf7" stroke="${k===Math.floor(n/2)?'#26231f':'#cfc7b8'}" stroke-width="1.2"/>`;
+      for(let y=by+8;y<ty-22;y+=12)for(let c=0;c<(small?1:2);c++)if(r()>.55)g+=`<rect x="${bx+5+c*12}" y="${y}" width="${small?10:8}" height="4" fill="${r()>.75?'#c8961a':'#ddd5c6'}"/>`;
+    }
+    g+=`<circle cx="${x}" cy="${ty}" r="13" fill="#fbfaf7" stroke="#c8961a" stroke-width="4"/><text x="${x}" y="${ty+40}" text-anchor="middle" fill="#26231f" font-size="${small?16:20}" font-weight="700">${st.c}</text><text x="${x}" y="${ty+62}" text-anchor="middle" fill="#6b655c" font-size="14">${small?st.d:st.n+'・'+st.d}</text>`;
+  });
+  g+=`<g><rect x="-60" y="${ty-7}" width="46" height="14" rx="7" fill="#26231f">${still?'':`<animate attributeName="x" from="-60" to="${W+20}" dur="9s" repeatCount="indefinite"/>`}</rect></g>`;
+  map.setAttribute('viewBox',`0 0 ${W} ${H}`);map.innerHTML=`<style>text{font-family:"Noto Sans TC",sans-serif;paint-order:stroke;stroke:#fbfaf7;stroke-width:4px}</style>`+g;
+};
+const ro=new ResizeObserver(draw);ro.observe(map);
+
+/* contact form → LINE message */
+const form=$('cform'),out=$('out'),copyBtn=$('copyBtn'),status=$('status');
+const v=id=>$(id).value.trim();
+const KEYS=['c-name','c-phone','c-need','c-area','c-budget','c-msg'];
+try{const d=JSON.parse(localStorage.getItem('agentDraft2')||'{}');KEYS.forEach(k=>{if(d[k]!=null)$(k).value=d[k]})}catch(e){}
+form.addEventListener('input',()=>{try{const d={};KEYS.forEach(k=>d[k]=v(k));localStorage.setItem('agentDraft2',JSON.stringify(d))}catch(e){}});
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!v('c-name')&&!v('c-phone')){status.textContent='請至少留下稱呼或電話，方便回覆你。';return}
+  const lines=[`鄭騏您好，我是${v('c-name')||'（未填稱呼）'}。`,`需求：${v('c-need')}，區域：${v('c-area')}`];
+  if(v('c-budget'))lines.push(`預算：${v('c-budget')}`);
+  if(v('c-msg'))lines.push(`補充：${v('c-msg')}`);
+  if(v('c-phone'))lines.push(`電話：${v('c-phone')}`);
+  out.textContent=lines.join('\n');out.classList.add('on');copyBtn.hidden=false;
+  status.textContent='訊息已整理好。按「複製訊息」後到 LINE 貼上傳送，本頁不會自動送出。';
+});
+copyBtn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(out.textContent);status.textContent='已複製，請到 LINE 貼上傳送。'}catch(e){status.textContent='無法自動複製，請長按上方文字手動複製。'}});
+}
+</script>
+</body>
+</html>
