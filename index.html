@@ -359,6 +359,14 @@ table.dt{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric
 }
 .cm .cmpck{grid-column:2;justify-content:flex-end}
 .dt tr.more{display:none}.dt.all tr.more{display:table-row}
+.mkz{margin-top:12px}.mkz a{cursor:pointer}
+#mk-comms tbody tr.c{cursor:pointer}#mk-comms tbody tr.c:hover td{background:var(--bg)}
+#mk-comms tr.c td:first-child b{font-weight:500}#mk-comms tr.c td:first-child small{display:block;color:var(--muted);font-size:12px}
+#mk-comms tr.x td{background:var(--bg);white-space:normal;padding:4px 12px 12px}
+#mk-comms tr.x table.dt{background:#fff;border:1px solid var(--line);border-radius:6px;font-size:13px}
+.lj{color:var(--acct);text-decoration:none;font-size:13px;white-space:nowrap}
+.ljbox{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.ljbox .v{display:flex;gap:24px;flex-wrap:wrap}.ljbox .v div{display:grid}.ljbox .v span{font-size:13px;color:var(--muted)}.ljbox .v b{font-size:20px;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -553,14 +561,25 @@ table.dt{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric
 <section class="band" id="market" data-pg="market">
   <div class="wrap">
     <h2>實價行情</h2>
-    <p class="sub">各生活圈社區近期成交單價（不含車位）。點一個區域，看裡面的社區與 A7 最新成交。</p>
+    <p class="sub">A7、A8、A9 主力社區的實價登錄成交，單價已扣除車位，車位價格另外列出。點區域看裡面的社區。</p>
     <div class="mkcards" id="mk-areas"></div>
     <div class="mkdeals">
-      <h3>A7 重劃區最新成交</h3>
-      <p class="hint">每筆為實價登錄揭露的單筆交易，單價不含車位。特殊交易（親友買賣等）可能偏低。</p>
-      <div class="tscroll"><table class="dt" id="mk-deals"><thead><tr><th>年月</th><th>社區</th><th>樓層</th><th>格局</th><th>坪數</th><th>總價</th><th>單價</th></tr></thead><tbody></tbody></table></div>
+      <h3>主力社區行情</h3>
+      <p class="hint">均價為近兩年成交（近兩年沒有成交的社區用近五年），已剔除特殊交易與明顯偏離行情的成交。點社區看最近成交。</p>
+      <div class="seg mkz" id="mk-zt" role="tablist"></div>
+      <div class="tscroll"><table class="dt" id="mk-comms"><thead><tr><th>社區</th><th class="n">拆車位均價</th><th class="n">車位均價</th><th class="n">成交筆數</th><th></th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="mkdeals">
+      <h3>最新成交</h3>
+      <p class="hint">每筆為實價登錄揭露的單筆交易。單價已扣除車位；車位價格由樂居依登錄資料拆分，部分為樂居估算，僅供參考。</p>
+      <div class="tscroll"><table class="dt" id="mk-deals"><thead><tr><th>年月</th><th>社區</th><th>樓層</th><th class="n">建坪</th><th class="n">總價</th><th class="n">拆車位單價</th><th class="n">車位價</th></tr></thead><tbody></tbody></table></div>
     </div>
     <button type="button" class="btn ghost" id="mk-more" style="margin:12px auto 0;display:flex">看更多成交</button>
+    <div class="mkdeals" id="mk-other-w">
+      <h3>其他林口生活圈</h3>
+      <p class="hint">以下區域不在樂居主力社區範圍，單價取自信義房屋社區網的社區成交均價（不含車位）。</p>
+      <div class="mkcards" id="mk-other"></div>
+    </div>
     <p class="src" id="mk-src"></p>
   </div>
 </section>
@@ -785,6 +804,7 @@ table.dt{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="listings.js?v=20261209c"></script>
 <script src="data/market.js"></script>
+<script src="data/leju.js"></script>
 <script src="data/news.js"></script>
 <script src="data/life.js"></script>
 <script>
@@ -796,36 +816,55 @@ const N=v=>{const n=parseFloat(String(v).replace(/,/g,''));return isFinite(n)?n:
 const W=v=>(Math.round(v*10)/10).toLocaleString('zh-TW')+' 萬';
 const CMP={L:[],C:[]};
 const M=window.MARKET||{areas:[],comms:[],deals:[]};
+const LJ=window.LEJU||{zones:[],comms:[],deals:[]};
+const LJB=Object.fromEntries(LJ.comms.map(c=>[c.s,c]));
 const AN=Object.fromEntries(M.areas.map(a=>[a.id,a.n]));
 const ym=s=>{const [y,m]=s.split('/');return `${y} 年 ${+m} 月`};
-const srcTxt=`資料來源：<a href="https://www.sinyi.com.tw/communitylist" target="_blank" rel="noopener">信義房屋社區網</a>（整理自內政部實價登錄），${M.updated} 擷取，每月 1 日更新。單價不含車位；各社區統計期間不同（近三個月至近二年），區域行情只採近一年內的社區。`;
+const srcTxt=`社區基本資料與其他區域單價：<a href="https://www.sinyi.com.tw/communitylist" target="_blank" rel="noopener">信義房屋社區網</a>（整理自內政部實價登錄），${M.updated} 擷取。單價不含車位；各社區統計期間不同（近三個月至近二年）。`;
+const ljTxt=`A7、A8、A9 主力社區實價：<a href="https://www.leju.com.tw/" target="_blank" rel="noopener">樂居</a>（整理自內政部實價登錄，車位由樂居拆分），${LJ.updated} 擷取，每月更新。`;
 const goog=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const dir=(o,d,mode)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+'&travelmode='+(mode||'walking');
 const fullAddr=c=>(c.a.startsWith('龜山')?'桃園市':'新北市')+c.a.split('、')[0];
 
-/* ---- 區域行情 ---- */
+/* ---- 區域行情（樂居） ---- */
 {
-  const max=Math.max(...M.areas.map(a=>a.hi||a.med||0),60),min=25;
-  const pct=v=>((v-min)/(max-min)*100).toFixed(1);
-  $('mk-areas').innerHTML=M.areas.filter(a=>a.med).map(a=>`<button type="button" class="mkc${a.id==='a7'?' main':''}" data-z="${a.id}"><b>${esc(a.n)}</b><span class="v">${a.med}<small> 萬/坪</small></span>${a.lo?`<span>多數社區 ${a.lo}～${a.hi} 萬/坪</span><span class="mkbar"><i style="left:${pct(a.lo)}%;right:${100-pct(a.hi)}%"></i></span>`:''}<span>${a.np} 個社區有近一年成交${a.newmed?`・10 年內新大樓 ${a.newmed}`:''}</span></button>`).join('');
-  $('mk-areas').addEventListener('click',e=>{const b=e.target.closest('.mkc');if(!b)return;$('cm-z').value=b.dataset.z;location.hash='comm';window._cmRender&&window._cmRender()});
-  $('mk-deals').tBodies[0].innerHTML=M.deals.slice(0,24).map((d,i)=>`<tr${i>=8?' class="more"':''}><td>${ym(d.ym)}</td><td>${esc(d.n)}</td><td>${esc(d.fl)}</td><td>${esc(d.lay)}${d.pk==='有'?'＋車位':''}</td><td class="n">${d.pg}</td><td class="n">${d.tp.toLocaleString()} 萬</td><td class="n">${d.up}</td></tr>`).join('');
+  const Z=LJ.zones,ZN=Object.fromEntries(Z.map(z=>[z.id,z.n]));
+  $('mk-areas').innerHTML=Z.map((z,i)=>`<button type="button" class="mkc${i===0?' main':''}" data-zt="${z.id}"><b>${esc(z.n)}</b><span class="v">${z.up}<small> 萬/坪</small></span><span>車位均價 ${z.pk} 萬・${z.nc} 個社區 ${z.cnt} 筆成交</span></button>`).join('');
+  let zt='a7';
+  const pkTxt=c=>c.pk?c.pk+' 萬':'<small>無車位成交</small>';
+  const rowsX=c=>`<tr class="x"><td colspan="5"><div class="tscroll"><table class="dt"><thead><tr><th>年月</th><th>樓層</th><th class="n">建坪</th><th class="n">總價</th><th class="n">拆車位單價</th><th class="n">車位價</th></tr></thead><tbody>${c.d.map(r=>`<tr><td>${ym(r[0])}</td><td>${esc(r[1])}F</td><td class="n">${r[3]}</td><td class="n">${r[2].toLocaleString()} 萬</td><td class="n">${r[4]}</td><td class="n">${r[5]?r[5]+' 萬':'—'}</td></tr>`).join('')}</tbody></table></div><p class="hint" style="margin-top:8px"><a class="lj" href="${esc(c.url)}" target="_blank" rel="noopener">在樂居看「${esc(c.ln)}」完整紀錄 ↗</a></p></td></tr>`;
+  const renderZ=()=>{
+    $('mk-zt').innerHTML=Z.map(z=>`<a role="tab" data-zt="${z.id}"${z.id===zt?' aria-current="true"':''}>${esc(z.n.replace(/^龜山 |^林口 /,''))}</a>`).join('');
+    $('mk-comms').tBodies[0].innerHTML=LJ.comms.filter(c=>c.z===zt).map(c=>`<tr class="c" data-n="${esc(c.n)}"><td><b>${esc(c.n)}</b>${c.ln!==c.n?`<small>樂居：${esc(c.ln)}</small>`:''}</td><td class="n">${c.up} 萬/坪</td><td class="n">${pkTxt(c)}</td><td class="n">${c.cnt} 筆<small style="display:block;color:var(--muted);font-size:12px">近${c.span===2?'兩':'五'}年</small></td><td><a class="lj" href="${esc(c.url)}" target="_blank" rel="noopener">樂居 ↗</a></td></tr>`).join('');
+  };
+  renderZ();
+  const pick=id=>{zt=id;renderZ()};
+  $('mk-areas').addEventListener('click',e=>{const b=e.target.closest('[data-zt]');if(!b)return;pick(b.dataset.zt);$('mk-zt').scrollIntoView({behavior:'smooth',block:'center'})});
+  $('mk-zt').addEventListener('click',e=>{const b=e.target.closest('[data-zt]');if(b)pick(b.dataset.zt)});
+  $('mk-comms').addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr.c');if(!tr)return;const nx=tr.nextElementSibling;if(nx&&nx.classList.contains('x')){nx.remove();return}tr.insertAdjacentHTML('afterend',rowsX(LJ.comms.find(c=>c.n===tr.dataset.n)))});
+  $('mk-deals').tBodies[0].innerHTML=LJ.deals.slice(0,24).map((d,i)=>{const r=d.r;return `<tr${i>=8?' class="more"':''}><td>${ym(r[0])}</td><td>${esc(d.n)}</td><td>${esc(r[1])}F</td><td class="n">${r[3]}</td><td class="n">${r[2].toLocaleString()} 萬</td><td class="n">${r[4]}</td><td class="n">${r[5]?r[5]+' 萬':'—'}</td></tr>`}).join('');
   $('mk-more').addEventListener('click',e=>{$('mk-deals').classList.add('all');e.target.hidden=true});
-  $('mk-src').innerHTML=srcTxt;
+  const other=M.areas.filter(a=>a.med&&!['a7','a8','lk9'].includes(a.id));
+  $('mk-other').innerHTML=other.map(a=>`<button type="button" class="mkc" data-z="${a.id}"><b>${esc(a.n)}</b><span class="v">${a.med}<small> 萬/坪</small></span><span>${a.np} 個社區有近一年成交</span></button>`).join('');
+  $('mk-other-w').hidden=!other.length;
+  $('mk-other').addEventListener('click',e=>{const b=e.target.closest('.mkc');if(!b)return;$('cm-z').value=b.dataset.z;location.hash='comm';window._cmRender&&window._cmRender()});
+  $('mk-src').innerHTML=ljTxt+'<br>'+srcTxt;
 }
 
 /* ---- 社區資料庫 ---- */
 const byName=Object.fromEntries(M.comms.map(c=>[c.n,c]));
+M.comms.forEach(c=>{const l=LJB[c.n];if(l){c.lj=l;c.p=l.up;c.per='樂居近'+(l.span===2?'兩':'五')+'年'}});
 const openC=c=>{
   const d=c.d;
   $('cd-in').innerHTML=`<h3 class="cdh" id="cd-t">${esc(c.n)}</h3><p class="hint" style="margin-top:4px">${esc(AN[c.z]||'')}</p>
   <dl class="spec"><div><dt>地址</dt><dd>${esc(c.a)}</dd></div><div><dt>屋齡</dt><dd>${c.age??'—'} 年</dd></div><div><dt>總戶數</dt><dd>${c.u||'—'} 戶</dd></div><div><dt>類型</dt><dd>${esc(c.t)}</dd></div>
-  <div><dt>近期成交單價</dt><dd>${c.p?c.p+' 萬/坪（'+esc(c.per)+'）':'近二年無成交資料'}</dd></div>
+  <div><dt>${c.lj?'拆車位均價':'近期成交單價'}</dt><dd>${c.p?c.p+' 萬/坪（'+esc(c.per)+'）':'近二年無成交資料'}</dd></div>${c.lj?`<div><dt>車位均價</dt><dd>${c.lj.pk?c.lj.pk+' 萬／個':'無車位成交'}</dd></div>`:''}
   ${d?`<div><dt>建商</dt><dd>${esc(d.b)}</dd></div><div><dt>樓層</dt><dd>${esc(d.fl)}</dd></div><div><dt>公設比</dt><dd>${esc(d.sh||'—')}</dd></div><div><dt>統計期間</dt><dd>${esc(d.per)}</dd></div>`:''}
   <div><dt>管理費</dt><dd>請洽詢</dd></div></dl>
-  ${d&&d.deals.length?`<h3 style="font-size:16px;margin-top:8px">近期成交</h3><div class="tscroll"><table class="dt"><thead><tr><th>年月</th><th>樓層</th><th>格局</th><th>坪數</th><th>總價</th><th>單價</th></tr></thead><tbody>${d.deals.map(x=>`<tr><td>${ym(x.ym)}</td><td>${esc(x.fl)}</td><td>${esc(x.lay)}${x.pk==='有'?'＋車位':''}</td><td class="n">${x.pg}</td><td class="n">${x.tp.toLocaleString()} 萬</td><td class="n">${x.up}</td></tr>`).join('')}</tbody></table></div>`:''}
+  ${c.lj?`<h3 style="font-size:16px;margin-top:8px">最近成交（樂居）</h3><div class="tscroll"><table class="dt"><thead><tr><th>年月</th><th>樓層</th><th class="n">建坪</th><th class="n">總價</th><th class="n">拆車位單價</th><th class="n">車位價</th></tr></thead><tbody>${c.lj.d.map(r=>`<tr><td>${ym(r[0])}</td><td>${esc(r[1])}F</td><td class="n">${r[3]}</td><td class="n">${r[2].toLocaleString()} 萬</td><td class="n">${r[4]}</td><td class="n">${r[5]?r[5]+' 萬':'—'}</td></tr>`).join('')}</tbody></table></div><p class="hint" style="margin-top:6px">近${c.lj.span===2?'兩':'五'}年採計 ${c.lj.cnt} 筆，單價 ${c.lj.lo}～${c.lj.hi} 萬/坪。<a class="lj" href="${esc(c.lj.url)}" target="_blank" rel="noopener">在樂居看完整紀錄 ↗</a></p>`:''}
+  ${!c.lj&&d&&d.deals.length?`<h3 style="font-size:16px;margin-top:8px">近期成交</h3><div class="tscroll"><table class="dt"><thead><tr><th>年月</th><th>樓層</th><th>格局</th><th>坪數</th><th>總價</th><th>單價</th></tr></thead><tbody>${d.deals.map(x=>`<tr><td>${ym(x.ym)}</td><td>${esc(x.fl)}</td><td>${esc(x.lay)}${x.pk==='有'?'＋車位':''}</td><td class="n">${x.pg}</td><td class="n">${x.tp.toLocaleString()} 萬</td><td class="n">${x.up}</td></tr>`).join('')}</tbody></table></div>`:''}
   <div class="form-act" style="margin-top:16px"><a class="btn solid" href="#worth" data-w="${esc(c.n)}">估我家價格</a>${c.id?`<a class="btn ghost" href="https://www.sinyi.com.tw/communitylist/communityinfo/${esc(c.id)}" target="_blank" rel="noopener">看原始資料</a>`:''}<a class="btn ghost" href="${goog(fullAddr(c))}" target="_blank" rel="noopener">Google 地圖</a><a class="btn line" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener">問這個社區</a></div>
-  <p class="hint" style="margin-top:12px">${srcTxt}</p>`;
+  <p class="hint" style="margin-top:12px">${c.lj?ljTxt+'<br>':''}${srcTxt}</p>`;
   $('cd').showModal();
 };
 $('cd').addEventListener('click',e=>{
@@ -850,7 +889,7 @@ $('cd').addEventListener('click',e=>{
   ['cm-q','cm-z','cm-age','cm-s'].forEach(id=>$(id).addEventListener('input',window._cmRender));
   $('cm-more').addEventListener('click',()=>{shown+=24;render()});
   $('cm-list').addEventListener('click',e=>{const b=e.target.closest('button.o');if(b)openC(byName[b.dataset.n])});
-  $('cm-src').innerHTML=srcTxt;
+  $('cm-src').innerHTML=ljTxt+'<br>'+srcTxt;
   window._cmRefresh=render;
   render();
 }
@@ -864,7 +903,8 @@ $('cd').addEventListener('click',e=>{
     if(!c){$('w-main').textContent='—';rows.innerHTML='';note.textContent=$('w-c').value.trim()?'資料庫裡找不到這個社區，直接填免費估價，我幫你查同路段成交。':'先輸入社區名稱。';return}
     let lo,hi,basis;
     const ups=(c.d?c.d.deals.map(x=>x.up):[]).filter(v=>c.p?v>c.p*0.7:true).sort((a,b)=>a-b);
-    if(ups.length>=3){lo=ups[Math.floor((ups.length-1)*.25)];hi=ups[Math.ceil((ups.length-1)*.75)];basis=`依 ${ups.length} 筆近期成交單價（${lo}～${hi} 萬/坪）`}
+    if(c.lj){lo=Math.round(c.p*0.93*10)/10;hi=Math.round(c.p*1.07*10)/10;basis=`依樂居${c.per} ${c.lj.cnt} 筆成交，拆車位均價 ${c.p} 萬/坪，上下 7%`+(c.lj.pk?`；這個社區車位均價約 ${c.lj.pk} 萬`:'')}
+    else if(ups.length>=3){lo=ups[Math.floor((ups.length-1)*.25)];hi=ups[Math.ceil((ups.length-1)*.75)];basis=`依 ${ups.length} 筆近期成交單價（${lo}～${hi} 萬/坪）`}
     else if(c.p){lo=Math.round(c.p*0.93*10)/10;hi=Math.round(c.p*1.07*10)/10;basis=`依社區${c.per}成交均價 ${c.p} 萬/坪，上下 7%`}
     else{$('w-main').textContent='—';rows.innerHTML='';note.textContent='這個社區近兩年沒有成交資料，填免費估價，我依附近社區幫你估。';return}
     rows.innerHTML=`<div><span>社區</span><b>${esc(c.n)}</b></div><div><span>參考單價</span><b>${lo}～${hi} 萬/坪</b></div>`+(pg?`<div><span>坪數</span><b>${pg} 坪</b></div>`:'')+(pk?`<div><span>車位</span><b>${W(pk)}</b></div>`:'');
