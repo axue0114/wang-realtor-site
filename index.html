@@ -563,7 +563,7 @@ const pd=$('pd');
 const openP=id=>{
   const x=LIST.find(i=>i.id===id);if(!x)return;
   const ph=(x.photos||[]).map((u,i)=>`<div class="slide"><img src="${u}" alt="${x.title} 照片 ${i+1}"><span class="cap">${i+1}／${x.photos.length}</span></div>`);
-  const slides=(ph.length?ph:[`<div class="slide">${thumb(x,1)}<span class="cap">示意圖</span></div>`]).concat([`<div class="slide" style="background:#fff">${x.plan?`<img src="${x.plan}" alt="${x.title} 格局圖">`:planSvg()}<span class="cap">格局圖${x.plan?'':'（示意）'}</span></div>`]);
+  const slides=(ph.length?ph:[`<div class="slide">${thumb(x,1)}<span class="cap">示意圖</span></div>`]).concat((x.plan||x.sample)?[`<div class="slide" style="background:#fff">${x.plan?`<img src="${x.plan}" alt="${x.title} 格局圖">`:planSvg()}<span class="cap">格局圖${x.plan?'':'（示意）'}</span></div>`]:[]);
   const row=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
   $('pd-in').innerHTML=`<div class="pdin"><div class="gal"><div class="slides" id="slides">${slides.join('')}</div><button type="button" class="gnav gprev" aria-label="上一張">‹</button><button type="button" class="gnav gnext" aria-label="下一張">›</button></div>
   <div class="pdbody"><h3 id="pd-t">${x.title}</h3><p class="loc" style="color:var(--muted)">${x.comm}・${ZN(x.z)}${x.sample?'・<span class="flag" style="margin:0">示範資料</span>':''}</p>
