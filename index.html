@@ -449,7 +449,7 @@ table.dt{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric
     <p class="sub">用條件篩選，點物件看照片、格局圖與完整資料。想算月付金額可用 <a href="#loan">房貸試算</a>。</p>
     <div class="filters">
       <label for="q-f">買／租<select id="q-f"><option value="">全部</option><option value="售">買屋</option><option value="租">租屋</option></select></label>
-      <label for="q-z">生活圈<select id="q-z"></select></label>
+      <label for="q-z">地區<select id="q-z"></select></label>
       <label for="q-p">總價<select id="q-p"></select></label>
       <label for="q-r">房數<select id="q-r"><option value="">不限</option><option value="1">1 房</option><option value="2">2 房</option><option value="3">3 房</option><option value="4">4 房以上</option></select></label>
       <label for="q-k">車位<select id="q-k"><option value="">不限</option><option value="1">有車位</option><option value="0">無車位</option></select></label>
@@ -783,7 +783,7 @@ table.dt{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric
 <nav class="tabbar" aria-label="主選單"><a href="#home" data-to="home"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>首頁</span></a><a href="#listings" data-to="listings"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span>找房</span></a><a href="#sell" data-to="sell"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 15h4M12 13v4"/></svg><span>賣屋估價</span></a><a href="#areas" data-to="areas life news"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>地圖</span></a><a href="#about" data-to="about team faq contact"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><span>關於我</span></a></nav>
 <a class="fab" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener" aria-label="加 LINE 諮詢"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M20 10c-6.6 0-12 4.2-12 9.4 0 4.6 4.2 8.5 9.9 9.2l-.7 3.4 5-3.5c5.4-.8 9.8-4.5 9.8-9.1C32 14.2 26.6 10 20 10z" fill="#06c755"/></svg><span>LINE 諮詢</span></a>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="listings.js?v=20261209b"></script>
+<script src="listings.js?v=20261209c"></script>
 <script src="data/market.js"></script>
 <script src="data/news.js"></script>
 <script src="data/life.js"></script>
@@ -961,7 +961,7 @@ $('cmp-go').addEventListener('click',()=>{
   if(k==='L'){
     const LS=window.LISTINGS||[];cols=CMP.L.map(id=>LS.find(x=>String(x.id)===id)).filter(Boolean);
     const zn=z=>{try{return (ZONES.find(x=>x.id===z)||{}).n||''}catch(_){return ''}};
-    rows=[['物件',x=>`<a href="#p-${esc(x.id)}">${esc(x.title)}</a>`],['社區',x=>esc(x.comm)],['生活圈',x=>esc(zn(x.z))],[ '價格',x=>x.f==='售'?x.price.toLocaleString()+' 萬':x.price+' 萬/月'],['單價',x=>x.f==='售'?(x.price/x.ping).toFixed(1)+' 萬/坪':'—'],['權狀坪數',x=>x.ping+' 坪'],['室內坪數',x=>x.inner?x.inner+' 坪':'—'],['格局',x=>esc(x.layout)],['樓層',x=>esc(x.floor)],['屋齡',x=>x.age+' 年'],['車位',x=>esc(x.park||'無')],['管理費',x=>typeof x.fee==='number'?x.fee.toLocaleString()+' 元/月':esc(x.fee||'—')],['公設比',x=>x.share?x.share+'%':'—'],['同社區近期單價',x=>{const c=byName[x.comm];return c&&c.p?c.p+' 萬/坪（'+esc(c.per)+'）':'—'}]];
+    rows=[['物件',x=>`<a href="#p-${esc(x.id)}">${esc(x.title)}</a>`],['社區',x=>esc(x.comm)],['地區',x=>esc(window.AREA?window.AREA(x):zn(x.z))],[ '價格',x=>x.f==='售'?x.price.toLocaleString()+' 萬':x.price+' 萬/月'],['單價',x=>x.f==='售'?(x.price/x.ping).toFixed(1)+' 萬/坪':'—'],['權狀坪數',x=>x.ping+' 坪'],['室內坪數',x=>x.inner?x.inner+' 坪':'—'],['格局',x=>esc(x.layout)],['樓層',x=>esc(x.floor)],['屋齡',x=>x.age+' 年'],['車位',x=>esc(x.park||'無')],['管理費',x=>typeof x.fee==='number'?x.fee.toLocaleString()+' 元/月':esc(x.fee||'—')],['公設比',x=>x.share?x.share+'%':'—'],['同社區近期單價',x=>{const c=byName[x.comm];return c&&c.p?c.p+' 萬/坪（'+esc(c.per)+'）':'—'}]];
   }else{
     cols=CMP.C.map(n=>byName[n]).filter(Boolean);
     rows=[['社區',c=>esc(c.n)],['區域',c=>esc(AN[c.z]||'')],['近期單價',c=>c.p?c.p+' 萬/坪（'+esc(c.per)+'）':'無近期成交'],['屋齡',c=>(c.age??'—')+' 年'],['總戶數',c=>c.u+' 戶'],['類型',c=>esc(c.t)],['建商',c=>c.d?esc(c.d.b):'—'],['樓層',c=>c.d?esc(c.d.fl):'—'],['公設比',c=>c.d&&c.d.sh?esc(c.d.sh):'—'],['地址',c=>esc(c.a)]];
@@ -1051,15 +1051,27 @@ const thumb=(x,big)=>{
 };
 const planSvg=()=>`<svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#fff"/><g fill="none" stroke="#26231f" stroke-width="3"><rect x="30" y="20" width="260" height="200"/><line x1="150" y1="20" x2="150" y2="130"/><line x1="30" y1="130" x2="290" y2="130"/><line x1="220" y1="130" x2="220" y2="220"/></g><g font-size="14" fill="#6b655c" text-anchor="middle" font-family="sans-serif"><text x="90" y="80">臥室</text><text x="220" y="80">主臥</text><text x="125" y="180">客餐廳</text><text x="255" y="180">衛浴</text></g></svg>`;
 const ZN=id=>(ZONES.find(z=>z.id===id)||{}).n||'';
+/* 主力區域：A7／A8／A9（依生活圈代碼歸類）；其他地區用 city＋dist（縣市＋行政區） */
+const MAIN=[['a7','A7 重劃區',z=>z&&z.startsWith('a7')],['a8','A8 長庚',z=>z==='cg'],['a9','A9 三井',z=>z==='sanjing']];
+const GRP=x=>{const m=MAIN.find(g=>g[2](x.z));return m?m[0]:''};
+const DIST=x=>(x.city||'')+(x.dist||'');
+const AREA=x=>[DIST(x),ZN(x.z)].filter(Boolean).join('・');
+window.AREA=AREA;
 const priceTxt=x=>x.f==='售'?`${fmt(x.price)}<small> 萬</small>`:`${x.price}<small> 萬／月</small>`;
 const unitTxt=x=>x.f==='售'&&x.ping?`單價約 ${(x.price/x.ping).toFixed(1)} 萬／坪`:'';
 const PR={售:[['','不限'],['0-1000','1,000 萬以下'],['1000-1500','1,000～1,500 萬'],['1500-2000','1,500～2,000 萬'],['2000-2500','2,000～2,500 萬'],['2500-99999','2,500 萬以上']],租:[['','不限'],['0-1.5','1.5 萬以下'],['1.5-2.5','1.5～2.5 萬'],['2.5-99','2.5 萬以上']],'':[['','不限（先選買或租）']]};
-$('q-z').innerHTML='<option value="">全部</option>'+ZONES.map(z=>`<option value="${z.id}">${z.n}</option>`).join('');
+const buildZ=()=>{
+  const n=k=>LIST.filter(k).length;
+  const others=[...new Set(LIST.filter(x=>!GRP(x)&&DIST(x)).map(DIST))].sort((a,b)=>a.localeCompare(b,'zh-Hant'));
+  $('q-z').innerHTML='<option value="">全部地區</option><optgroup label="主力區域">'+MAIN.map(([k,l])=>`<option value="g:${k}">${l}（${n(x=>GRP(x)===k)}）</option>`).join('')+'</optgroup>'+(others.length?'<optgroup label="其他地區">'+others.map(d=>`<option value="d:${d}">${d}（${n(x=>DIST(x)===d)}）</option>`).join('')+'</optgroup>':'');
+};
+buildZ();
+const inZ=(x,z)=>!z||(z.startsWith('g:')?GRP(x)===z.slice(2):z.startsWith('d:')?DIST(x)===z.slice(2):x.z===z);
 const setPR=()=>{$('q-p').innerHTML=PR[$('q-f').value].map(([v,l])=>`<option value="${v}">${l}</option>`).join('')};
-const card=x=>`<button type="button" class="prop" data-id="${x.id}"><div class="pic">${x.photos&&x.photos[0]?`<img src="${x.photos[0]}" alt="" loading="lazy">`:thumb(x)}<span class="kind">${x.f==='售'?'出售':'出租'}・${x.type}</span></div><div class="body"><h3>${x.title}</h3><p class="loc">${x.comm}・${ZN(x.z)}</p><p class="price">${priceTxt(x)}</p><p class="unit">${unitTxt(x)}</p><dl><div><dt>權狀</dt><dd>${x.ping} 坪</dd></div><div><dt>格局</dt><dd>${x.layout}</dd></div><div><dt>屋齡／樓層</dt><dd>${x.age} 年・${x.floor}</dd></div></dl></div></button>`;
+const card=x=>`<button type="button" class="prop" data-id="${x.id}"><div class="pic">${x.photos&&x.photos[0]?`<img src="${x.photos[0]}" alt="" loading="lazy">`:thumb(x)}<span class="kind">${x.f==='售'?'出售':'出租'}・${x.type}</span></div><div class="body"><h3>${x.title}</h3><p class="loc">${AREA(x)}</p><p class="price">${priceTxt(x)}</p><p class="unit">${unitTxt(x)}</p><dl><div><dt>權狀</dt><dd>${x.ping} 坪</dd></div><div><dt>格局</dt><dd>${x.layout}</dd></div><div><dt>屋齡／樓層</dt><dd>${x.age} 年・${x.floor}</dd></div></dl></div></button>`;
 const render=()=>{
   const f=$('q-f').value,z=$('q-z').value,pr=$('q-p').value,rm=$('q-r').value,pk=$('q-k').value;
-  const items=LIST.filter(x=>(!f||x.f===f)&&(!z||x.z===z)&&(!pr||(()=>{const[a,b]=pr.split('-').map(Number);return x.price>=a&&x.price<b})())&&(!rm||(rm==='4'?x.rooms>=4:x.rooms==rm))&&(!pk||(pk==='1'?!!x.park:!x.park)));
+  const items=LIST.filter(x=>(!f||x.f===f)&&inZ(x,z)&&(!pr||(()=>{const[a,b]=pr.split('-').map(Number);return x.price>=a&&x.price<b})())&&(!rm||(rm==='4'?x.rooms>=4:x.rooms==rm))&&(!pk||(pk==='1'?!!x.park:!x.park)));
   $('q-count').textContent=`共 ${items.length} 筆物件`+(LIST.some(x=>x.sample)?'（目前為示範資料）':'');
   $('listGrid').innerHTML=items.length?items.map(x=>'<div class="pwrap">'+card(x)+window.cmpBox('L',x.id)+'</div>').join(''):'<p class="empty">沒有符合條件的物件，歡迎直接告訴我你的需求，我幫你找。</p>';
 };
@@ -1072,7 +1084,7 @@ const openP=id=>{
   const planBox=hasPlan?`<div class="gplan" id="gplan" hidden>${x.plan?`<img src="${x.plan}" alt="${x.title} 格局圖">`:planSvg()}<span class="cap">格局圖${x.plan?'':'（示意）'}</span></div><div class="gtabs" role="tablist"><button type="button" class="gtab on" data-v="ph" role="tab" aria-selected="true">照片</button><button type="button" class="gtab" data-v="plan" role="tab" aria-selected="false">格局圖</button></div>`:'';
   const row=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
   $('pd-in').innerHTML=`<div class="pdin"><div class="gal"><div class="slides" id="slides">${slides.join('')}</div><button type="button" class="gnav gprev" aria-label="上一張">‹</button><button type="button" class="gnav gnext" aria-label="下一張">›</button>${planBox}</div>
-  <div class="pdbody"><h3 id="pd-t">${x.title}</h3><p class="loc" style="color:var(--muted)">${x.comm}・${ZN(x.z)}${x.sample?'・<span class="flag" style="margin:0">示範資料</span>':''}</p>
+  <div class="pdbody"><h3 id="pd-t">${x.title}</h3><p class="loc" style="color:var(--muted)">${x.comm}・${AREA(x)}${x.sample?'・<span class="flag" style="margin:0">示範資料</span>':''}</p>
   <p class="pdprice">${priceTxt(x)}<small>${unitTxt(x)}</small></p>
   <dl class="spec">${row('權狀坪數',x.ping+' 坪')}${row('室內坪數',x.inner?x.inner+' 坪':'—')}${row('格局',x.layout)}${row('樓層',x.floor)}${row('屋齡',x.age+' 年')}${row('車位',x.park||'無')}${row('管理費',typeof x.fee==='number'&&x.fee?fmt(x.fee)+' 元／月':(x.fee||'請洽詢'))}${row('公設比',x.share?x.share+'%':'—')}${row('類型',x.type)}${row('社區',x.comm)}</dl>
   <p>${x.intro||''}</p>
