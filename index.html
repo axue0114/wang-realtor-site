@@ -33,7 +33,7 @@ h2{font-size:clamp(26px,3vw,36px)}
 h3{font-size:18px;font-weight:500}
 p{margin:0}
 .sub{color:var(--muted);margin-top:10px}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
 nav b{font-weight:500;margin-right:auto;white-space:nowrap}
 nav .links{display:flex;gap:22px;font-size:15px;color:var(--muted)}
@@ -224,30 +224,100 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
 @media(max-width:860px){.hero .top,.about,.contact,.zmap{grid-template-columns:minmax(0,1fr)}.photo{max-width:240px}.agrid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr);gap:22px}.steps::before{top:9px;bottom:9px;left:9px;right:auto;width:2px;height:auto}.steps li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 16px}.steps i{margin:2px 0 0;grid-row:span 2}}
 @media(max-width:600px){nav .links{display:none}.row{grid-template-columns:minmax(0,1fr)}.lead{font-size:17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* multi-page layout */
+nav.top .brand{margin-right:auto;text-decoration:none;font-weight:700;font-size:18px;display:flex;flex-direction:column;line-height:1.2}
+nav.top .brand small{font-weight:400;font-size:12px;color:var(--muted)}
+nav.top .links{gap:4px}
+nav.top .links a{padding:8px 14px;border-radius:999px}
+nav.top .links a[aria-current]{background:var(--bg2);color:var(--ink);font-weight:500}
+nav.top .nline{min-height:40px;padding:0 18px;font-size:15px}
+.hero{padding-bottom:clamp(36px,5vw,64px)}
+.who{display:flex;align-items:center;gap:18px}
+.avatar{width:clamp(76px,10vw,120px);aspect-ratio:1;object-fit:cover;object-position:50% 15%;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.hero h1{margin:4px 0 0}
+.lead{margin-top:18px}
+.solid{background:var(--acc);color:#fff}
+.solid:hover{background:var(--acct)}
+.hgo{padding-top:0;padding-bottom:clamp(24px,4vw,48px)}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;transition:border-color .2s,transform .2s}
+.tile:hover{border-color:var(--acc);transform:translateY(-2px)}
+.tile svg{color:var(--acct);margin-bottom:4px}
+.tile b{font-weight:700;font-size:17px}
+.tile span{font-size:13px;color:var(--muted);line-height:1.4}
+.hhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.more{color:var(--acct);text-decoration:none;font-weight:500;white-space:nowrap}
+.hfeat .lgrid{margin-top:20px}
+.hcta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.subnav{position:sticky;top:68px;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.seg{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.seg a{display:flex;align-items:center;gap:6px;flex:none;padding:8px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:15px;color:var(--muted);background:#fff}
+.seg a svg{width:18px;height:18px}
+.seg a[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabbar{display:none}
+@media(max-width:1000px){nav.top .links{display:none}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1000px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px rgba(0,0,0,.05)}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;text-decoration:none;font-size:12px;color:var(--muted)}
+  .tabbar a[aria-current]{color:var(--acct);font-weight:700}
+  .tabbar a[aria-current] svg{stroke-width:2.1}
+  .fab{bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+@media(max-width:600px){
+  .tiles{gap:10px}.tile{padding:14px 12px;align-items:center;text-align:center}.tile b{font-size:15px}.tile span{display:none}
+  nav.top .nline{display:none}
+  .hero .cta .btn{flex:1 1 40%}
+  .hero{padding-top:28px;padding-bottom:24px}
+  .facts{display:none}
+  .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .seg a{flex-direction:column;justify-content:center;gap:2px;padding:8px 2px;border-radius:12px;font-size:13px}
+  .band{padding-block:36px}
+}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>王鄭騏｜永義房屋</b><div class="links"><a href="#about">關於我</a><a href="#areas">服務區域地圖</a><a href="#team">群慶團隊</a><a href="#listings">物件</a><a href="#sell">賣屋估價</a><a href="#loan">房貸試算</a><a href="#faq">常見問題</a><a href="#contact">聯絡</a></div></div></nav>
+<nav class="top"><div class="wrap"><a class="brand" href="#home">王鄭騏<small>永義房屋・A7重劃未來店</small></a><div class="links"><a href="#home" data-to="home">首頁</a><a href="#listings" data-to="listings">找房</a><a href="#sell" data-to="sell">賣屋估價</a><a href="#loan" data-to="loan">房貸試算</a><a href="#areas" data-to="areas">生活圈地圖</a><a href="#about" data-to="about team faq contact">關於我</a></div><a class="btn line nline" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener">加 LINE</a></div></nav>
 
-<header class="band hero">
+<header class="band hero" data-pg="home">
   <div class="wrap top">
     <div>
-      <p class="role">永義房屋 A7重劃未來加盟店｜副理</p>
-      <h1>王鄭騏</h1>
+      <div class="who"><img class="avatar" src="photo.jpg" alt="王鄭騏"><div><p class="role">永義房屋 A7重劃未來加盟店｜副理</p>
+      <h1>王鄭騏</h1></div></div>
       <p class="lead"><b style="font-weight:500">指名找騏騏，帶您新騏看屋去。</b><br>專注機場捷運 A7、A8、A9 重劃區，買屋、賣屋、租屋，從看房到交屋一路陪你。</p>
     </div>
     <div>
       <div class="cta">
         <a class="btn line" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener">加 LINE 諮詢</a>
+        <a class="btn solid" href="#sell">免費估價</a>
         <a class="btn ghost" href="tel:0970948662">撥打電話</a>
       </div>
       <div class="facts"><span>LINE ID<b>a26013325</b></span><span>電話<b>0970-948-662</b></span></div>
     </div>
   </div>
-  <div class="wrap"><div class="fig" aria-label="機場捷運 A9 林口站、A8 長庚醫院站、A7 體育大學站服務範圍示意"><svg id="map"></svg></div></div>
 </header>
 
-<section class="band" id="about">
+<section class="band hgo" data-pg="home">
+  <div class="wrap">
+    <div class="tiles"><a class="tile" href="#listings"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><b>找房子</b><span>買屋、租屋物件</span></a><a class="tile" href="#sell"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 15h4M12 13v4"/></svg><b>免費估價</b><span>屋主問行情</span></a><a class="tile" href="#loan"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2M16 15v3"/></svg><b>房貸試算</b><span>含新青安</span></a><a class="tile" href="#areas"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><b>生活圈地圖</b><span>林口、A8、A7</span></a><a class="tile" href="#faq"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h0"/></svg><b>常見問題</b><span>買賣流程與費用</span></a><a class="tile" href="#about"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><b>關於我</b><span>介紹與聯絡</span></a></div>
+  </div>
+</section>
+<section class="band alt hfeat" data-pg="home">
+  <div class="wrap">
+    <div class="hhead"><h2>精選物件</h2><a class="more" href="#listings">看全部物件 ›</a></div>
+    <div class="lgrid" id="homeGrid"></div>
+  </div>
+</section>
+<section class="band hsell" data-pg="home">
+  <div class="wrap hcta">
+    <div><h2>想知道你的房子現在值多少？</h2><p class="sub">免費估價，不用簽委託。填寫一分鐘，我依同社區實價登錄回覆你。</p></div>
+    <div class="cta"><a class="btn solid" href="#sell">免費估價</a><a class="btn line" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener">加 LINE 諮詢</a></div>
+  </div>
+</section>
+
+<div class="subnav" data-pg="about team faq contact"><div class="wrap seg" role="tablist"><a href="#about" data-to="about"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg>我的介紹</a><a href="#team" data-to="team"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2.5 20c.7-3.5 3-5 5.5-5s4.8 1.5 5.5 5M13 15.3c.9-.2 1.9-.3 3-.3 2.5 0 4.8 1.5 5.5 5"/></svg>群慶團隊</a><a href="#faq" data-to="faq"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h0"/></svg>常見問題</a><a href="#contact" data-to="contact"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>聯絡我</a></div></div>
+<section class="band" id="about" data-pg="about">
   <div class="wrap about">
     <div class="photo">
       <img src="photo.jpg" alt="王鄭騏形象照">
@@ -261,7 +331,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
   </div>
 </section>
 
-<section class="band alt" id="areas">
+<section class="band alt" id="areas" data-pg="areas">
   <div class="wrap">
     <h2>服務區域</h2>
     <p class="sub">整個林口區，加上龜山的 A8 長庚與 A7 重劃區，都是我的日常路線。點地圖上的色塊或右側按鈕，看各生活圈的介紹、學校、離捷運多遠和參考房價。</p>
@@ -281,7 +351,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
   </div>
 </section>
 
-<section class="band" id="team">
+<section class="band" id="team" data-pg="team">
   <div class="wrap">
     <h2>群慶團隊</h2>
     <p class="sub">林口、龜山共八間店，買賣需求都能就近服務。</p>
@@ -289,9 +359,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
   </div>
 </section>
 
-<section class="band alt" id="listings">
+<section class="band alt" id="listings" data-pg="listings">
   <div class="wrap">
-    <h2>精選物件</h2>
+    <h2>找房子</h2>
+    <p class="sub">用條件篩選，點物件看照片、格局圖與完整資料。想算月付金額可用 <a href="#loan">房貸試算</a>。</p>
     <div class="filters">
       <label for="q-f">買／租<select id="q-f"><option value="">全部</option><option value="售">買屋</option><option value="租">租屋</option></select></label>
       <label for="q-z">生活圈<select id="q-z"></select></label>
@@ -305,7 +376,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
 </section>
 <dialog class="pd" id="pd" aria-labelledby="pd-t"><button type="button" class="pdx" id="pd-x" aria-label="關閉">×</button><div id="pd-in"></div></dialog>
 
-<section class="band" id="sell">
+<section class="band" id="sell" data-pg="sell">
   <div class="wrap">
     <h2>賣屋免費估價</h2>
     <p class="sub">填好房屋資料，我會依同社區與周邊實價登錄，回覆你合理的開價區間。資料只用於估價聯絡。</p>
@@ -355,7 +426,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
   </div>
 </section>
 
-<section class="band alt" id="loan">
+<section class="band alt" id="loan" data-pg="loan">
   <div class="wrap">
     <h2>房貸試算</h2>
     <p class="sub">一般房貸預設利率 2.2%、30 年、八成；新青安依 2026 年 8 月起的 3.0 方案計算。結果僅供參考，實際以銀行核貸為準。</p>
@@ -394,21 +465,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
   </div>
 </section>
 
-<section class="band" id="process">
+<section class="band" id="process" data-pg="about">
   <div class="wrap">
     <h2>從第一則訊息到拿鑰匙</h2>
     <ol class="steps" id="steps"></ol>
   </div>
 </section>
 
-<section class="band alt" id="voices">
+<section class="band alt" id="voices" data-pg="about">
   <div class="wrap">
     <h2>客戶回饋<span class="flag">示範資料</span></h2>
     <div class="vgrid" id="voiceList"></div>
   </div>
 </section>
 
-<section class="band alt" id="faq">
+<section class="band alt" id="faq" data-pg="faq">
   <div class="wrap">
     <h2>常見問題</h2>
     <div class="faq">
@@ -432,7 +503,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
   </div>
 </section>
 
-<section class="band" id="contact">
+<section class="band" id="contact" data-pg="contact">
   <div class="wrap contact">
     <div>
       <h2>聊聊你的需求</h2>
@@ -468,6 +539,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
   </div>
 </footer>
 
+<nav class="tabbar" aria-label="主選單"><a href="#home" data-to="home"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>首頁</span></a><a href="#listings" data-to="listings"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span>找房</span></a><a href="#sell" data-to="sell"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 15h4M12 13v4"/></svg><span>賣屋估價</span></a><a href="#areas" data-to="areas"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>地圖</span></a><a href="#about" data-to="about team faq contact"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><span>關於我</span></a></nav>
 <a class="fab" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener" aria-label="加 LINE 諮詢"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M20 10c-6.6 0-12 4.2-12 9.4 0 4.6 4.2 8.5 9.9 9.2l-.7 3.4 5-3.5c5.4-.8 9.8-4.5 9.8-9.1C32 14.2 26.6 10 20 10z" fill="#06c755"/></svg><span>LINE 諮詢</span></a>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="listings.js"></script>
@@ -531,6 +603,7 @@ $('c-area').innerHTML=ZONES.map(x=>`<option>${x.n}</option>`).join('')+'<option>
     const a7=L.featureGroup(ZONES.filter(z=>z.id.startsWith('a7')).map(z=>polys[z.id]));
     map.fitBounds(all.getBounds(),{padding:[10,10]});
     const lz=()=>map.getContainer().classList.toggle('lowz',map.getZoom()<14.5);map.on('zoomend',lz);lz();
+    let shown=false;window._mapShow=()=>{map.invalidateSize();if(!shown){shown=true;map.fitBounds(all.getBounds(),{padding:[10,10]})}};
     $('v-all').addEventListener('click',()=>map.fitBounds(all.getBounds(),{padding:[10,10]}));
     $('v-a7').addEventListener('click',()=>map.fitBounds(a7.getBounds(),{padding:[20,20]}));
   }else{$('lmap').innerHTML='<p style="padding:20px">地圖載入失敗，請重新整理頁面。</p>'}
@@ -553,11 +626,12 @@ const unitTxt=x=>x.f==='售'&&x.ping?`單價約 ${(x.price/x.ping).toFixed(1)} �
 const PR={售:[['','不限'],['0-1000','1,000 萬以下'],['1000-1500','1,000～1,500 萬'],['1500-2000','1,500～2,000 萬'],['2000-2500','2,000～2,500 萬'],['2500-99999','2,500 萬以上']],租:[['','不限'],['0-1.5','1.5 萬以下'],['1.5-2.5','1.5～2.5 萬'],['2.5-99','2.5 萬以上']],'':[['','不限（先選買或租）']]};
 $('q-z').innerHTML='<option value="">全部</option>'+ZONES.map(z=>`<option value="${z.id}">${z.n}</option>`).join('');
 const setPR=()=>{$('q-p').innerHTML=PR[$('q-f').value].map(([v,l])=>`<option value="${v}">${l}</option>`).join('')};
+const card=x=>`<button type="button" class="prop" data-id="${x.id}"><div class="pic">${x.photos&&x.photos[0]?`<img src="${x.photos[0]}" alt="" loading="lazy">`:thumb(x)}<span class="kind">${x.f==='售'?'出售':'出租'}・${x.type}</span></div><div class="body"><h3>${x.title}</h3><p class="loc">${x.comm}・${ZN(x.z)}</p><p class="price">${priceTxt(x)}</p><p class="unit">${unitTxt(x)}</p><dl><div><dt>權狀</dt><dd>${x.ping} 坪</dd></div><div><dt>格局</dt><dd>${x.layout}</dd></div><div><dt>屋齡／樓層</dt><dd>${x.age} 年・${x.floor}</dd></div></dl></div></button>`;
 const render=()=>{
   const f=$('q-f').value,z=$('q-z').value,pr=$('q-p').value,rm=$('q-r').value,pk=$('q-k').value;
   const items=LIST.filter(x=>(!f||x.f===f)&&(!z||x.z===z)&&(!pr||(()=>{const[a,b]=pr.split('-').map(Number);return x.price>=a&&x.price<b})())&&(!rm||(rm==='4'?x.rooms>=4:x.rooms==rm))&&(!pk||(pk==='1'?!!x.park:!x.park)));
   $('q-count').textContent=`共 ${items.length} 筆物件`+(LIST.some(x=>x.sample)?'（目前為示範資料）':'');
-  $('listGrid').innerHTML=items.length?items.map(x=>`<button type="button" class="prop" data-id="${x.id}"><div class="pic">${x.photos&&x.photos[0]?`<img src="${x.photos[0]}" alt="" loading="lazy">`:thumb(x)}<span class="kind">${x.f==='售'?'出售':'出租'}・${x.type}</span></div><div class="body"><h3>${x.title}</h3><p class="loc">${x.comm}・${ZN(x.z)}</p><p class="price">${priceTxt(x)}</p><p class="unit">${unitTxt(x)}</p><dl><div><dt>權狀</dt><dd>${x.ping} 坪</dd></div><div><dt>格局</dt><dd>${x.layout}</dd></div><div><dt>屋齡／樓層</dt><dd>${x.age} 年・${x.floor}</dd></div></dl></div></button>`).join(''):'<p class="empty">沒有符合條件的物件，歡迎直接告訴我你的需求，我幫你找。</p>';
+  $('listGrid').innerHTML=items.length?items.map(card).join(''):'<p class="empty">沒有符合條件的物件，歡迎直接告訴我你的需求，我幫你找。</p>';
 };
 const pd=$('pd');
 const openP=id=>{
@@ -579,10 +653,12 @@ const openP=id=>{
   if(window.gtag)gtag('event','view_item',{item_id:id,item_name:x.title});
 };
 const closeP=()=>{if(pd.open)pd.close()};
-pd.addEventListener('close',()=>{if(location.hash.startsWith('#p-'))history.replaceState(null,'',location.pathname+location.search)});
+pd.addEventListener('close',()=>{if(location.hash.startsWith('#p-'))history.replaceState(null,'','#'+(window._pg||'listings'))});
 $('pd-x').addEventListener('click',closeP);
 pd.addEventListener('click',e=>{if(e.target===pd)closeP()});
 $('listGrid').addEventListener('click',e=>{const b=e.target.closest('.prop');if(b)openP(b.dataset.id)});
+$('homeGrid').innerHTML=LIST.length?LIST.slice(0,3).map(card).join(''):'<p class="empty">物件整理中，歡迎直接加 LINE 告訴我你的需求。</p>';
+$('homeGrid').addEventListener('click',e=>{const b=e.target.closest('.prop');if(b)openP(b.dataset.id)});
 ['q-f','q-z','q-p','q-r','q-k'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='q-f')setPR();render()}));
 setPR();render();
 const fromHash=()=>{const m=location.hash.match(/^#p-(.+)$/);if(m)openP(m[1])};
@@ -610,7 +686,7 @@ const draw=()=>{
   g+=`<g><rect x="-60" y="${ty-7}" width="46" height="14" rx="7" fill="#26231f">${still?'':`<animate attributeName="x" from="-60" to="${W+20}" dur="9s" repeatCount="indefinite"/>`}</rect></g>`;
   map.setAttribute('viewBox',`0 0 ${W} ${H}`);map.innerHTML=`<style>text{font-family:"Noto Sans TC",sans-serif;paint-order:stroke;stroke:#fbfaf7;stroke-width:4px}</style>`+g;
 };
-const ro=new ResizeObserver(draw);ro.observe(map);
+if(map){const ro=new ResizeObserver(draw);ro.observe(map)}
 
 /* contact form → LINE message */
 const form=$('cform'),out=$('out'),copyBtn=$('copyBtn'),status=$('status');
@@ -704,6 +780,25 @@ copyBtn.addEventListener('click',async()=>{try{await navigator.clipboard.writeTe
   }));
   ['l-price','l-ratio','l-years','l-grace','l-rate','l-family','l-city'].forEach(id=>$(id).addEventListener('input',calc));
   calc();
+}
+
+/* page router */
+{
+  const PG=['home','listings','sell','loan','areas','about','team','faq','contact'];
+  const ALIAS={process:'about',voices:'about'};
+  const route=()=>{
+    const h=decodeURIComponent(location.hash.slice(1));
+    const isP=h.startsWith('p-');
+    const pg=isP?(window._pg||'listings'):(PG.includes(h)?h:(ALIAS[h]||'home'));
+    const changed=pg!==window._pg;window._pg=pg;
+    document.querySelectorAll('[data-pg]').forEach(el=>{el.hidden=!el.dataset.pg.split(' ').includes(pg)});
+    document.querySelectorAll('[data-to]').forEach(a=>{if(a.dataset.to.split(' ').includes(pg))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    if(changed&&!isP){window.scrollTo({top:0,behavior:'instant'});if(ALIAS[h]){const t=document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView(),0)}}
+    if(pg==='areas'&&window._mapShow)setTimeout(window._mapShow,0);
+    const T={home:'',listings:'找房子',sell:'免費估價',loan:'房貸試算',areas:'生活圈地圖',about:'關於我',team:'群慶團隊',faq:'常見問題',contact:'聯絡我'};
+    document.title=(T[pg]?T[pg]+'｜':'')+'王鄭騏｜永義房屋 A7重劃未來加盟店';
+  };
+  window.addEventListener('hashchange',route);route();
 }
 }
 </script>
