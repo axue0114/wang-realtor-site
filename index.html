@@ -275,10 +275,85 @@ nav.top .nline{min-height:40px;padding:0 18px;font-size:15px}
   .seg a{flex-direction:column;justify-content:center;gap:2px;padding:8px 2px;border-radius:12px;font-size:13px}
   .band{padding-block:36px}
 }
+/* market / calc / life pages */
+.seg3 a{justify-content:center}
+@media(max-width:600px){.seg.seg3{grid-template-columns:repeat(3,minmax(0,1fr))}.seg.seg3 a{flex-direction:row;padding:10px 2px}}
+.src{font-size:13px;color:var(--muted);margin-top:24px}
+.mkcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:24px}
+.mkc{display:grid;gap:4px;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;cursor:pointer}
+.mkc:hover{border-color:var(--acc)}
+.mkc.main{border-color:var(--acc)}
+.mkc b{font-weight:500;font-size:15px}
+.mkc .v{font-size:28px;font-weight:700;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
+.mkc .v small{font-size:14px;font-weight:400;color:var(--muted)}
+.mkc span{font-size:13px;color:var(--muted)}
+.mkbar{position:relative;height:6px;border-radius:3px;background:var(--bg2);margin-top:8px}
+.mkbar i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--acc2)}
+.mkdeals{margin-top:36px}
+.mkdeals .hint{margin-top:4px}
+.tscroll{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:6px;background:#fff}
+table.dt{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.dt th{font-weight:500;color:var(--muted);background:var(--bg);position:sticky;top:0}
+.dt tr:last-child td{border-bottom:0}
+.dt td.n{text-align:right}
+.cfilters{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:16px}
+.cm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.cm button.o{all:unset;cursor:pointer;display:grid;gap:2px;min-width:0}
+.cm button.o:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cm:hover{border-color:var(--acc)}
+.cm b{font-weight:500}
+.cm .m{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm .pr{font-weight:700;font-size:18px;white-space:nowrap;text-align:right}
+.cm .pr small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.cmpck{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;grid-column:1/-1;min-height:32px}
+.cmpck input{width:18px;height:18px;min-height:0;accent-color:var(--acc)}
+.pwrap{display:flex;flex-direction:column;gap:6px}
+.pwrap .prop{flex:1}
+#cm-more{margin:16px auto 0;display:flex}
+.cdh{font-size:22px;font-weight:700;padding-right:40px}
+.cd .spec{margin-top:12px}
+.lvt summary{cursor:pointer;font-size:14px;color:var(--ink);min-height:28px}
+.ck{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.ck input{width:20px;height:20px;min-height:0;flex:none;margin-top:3px;accent-color:var(--acc)}
+.lifefrom{margin-top:24px}
+.lgroups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:20px}
+.lg{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.lg h3{font-size:16px;font-weight:700}
+.lg h3 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+.lg ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.lg li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:6px;font-size:15px}
+.lg li a{color:var(--acct);font-size:13px;white-space:nowrap;text-decoration:none;font-weight:500}
+.nlist{display:grid;gap:12px;margin-top:8px}
+.nw{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.nw .meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--muted);align-items:center}
+.nw .st{border:1px solid var(--acc);color:var(--acct);border-radius:4px;padding:0 8px}
+.nw h3{font-size:17px;font-weight:700;margin-top:6px}
+.nw p{margin-top:6px;font-size:15px}
+.nw .s{font-size:13px;margin-top:8px}
+.nw .s a{color:var(--acct)}
+.cmpbar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 18px;box-shadow:0 8px 24px rgba(0,0,0,.12);font-size:14px;white-space:nowrap}
+.cmpbar .btn{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:1000px){.cmpbar{bottom:calc(76px + env(safe-area-inset-bottom))}}
+.cmpt th{position:sticky;left:0;background:var(--bg);z-index:1}
+.cmpt td{white-space:normal;min-width:120px;vertical-align:top}
+.tiles9{grid-template-columns:repeat(9,minmax(0,1fr))}
+.tiles9 .tile{padding:16px 12px}
+.tiles9 .tile b{font-size:16px}
+@media(max-width:1000px){.tiles9{grid-template-columns:repeat(3,minmax(0,1fr))}.cfilters{grid-template-columns:repeat(2,minmax(0,1fr))}.cfilters label:first-child{grid-column:1/-1}}
+@media(max-width:600px){
+  .mkcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+  .mkc{padding:12px;gap:2px}.mkc b{font-size:13px;line-height:1.35}.mkc .v{font-size:22px;margin-top:2px}.mkc span:last-child{display:none}.mkc .mkbar{margin-top:4px}
+  .cm{padding:10px 12px;grid-template-columns:minmax(0,1fr) auto}.cm .cmpck{grid-column:2;justify-content:flex-end;min-height:24px}
+  .mkdeals{margin-top:24px}
+}
+.cm .cmpck{grid-column:2;justify-content:flex-end}
+.dt tr.more{display:none}.dt.all tr.more{display:table-row}
 </style>
 </head>
 <body>
-<nav class="top"><div class="wrap"><a class="brand" href="#home">王鄭騏<small>永義房屋・A7重劃未來店</small></a><div class="links"><a href="#home" data-to="home">首頁</a><a href="#listings" data-to="listings">找房</a><a href="#sell" data-to="sell">賣屋估價</a><a href="#loan" data-to="loan">房貸試算</a><a href="#areas" data-to="areas">生活圈地圖</a><a href="#about" data-to="about team faq contact">關於我</a></div><a class="btn line nline" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener">加 LINE</a></div></nav>
+<nav class="top"><div class="wrap"><a class="brand" href="#home">王鄭騏<small>永義房屋・A7重劃未來店</small></a><div class="links"><a href="#home" data-to="home">首頁</a><a href="#listings" data-to="listings">找房</a><a href="#market" data-to="market comm worth">行情</a><a href="#buycost" data-to="buycost sellcost loan">費用試算</a><a href="#life" data-to="life news">生活機能</a><a href="#areas" data-to="areas">地圖</a><a href="#sell" data-to="sell">賣屋估價</a><a href="#about" data-to="about team faq contact">關於我</a></div><a class="btn line nline" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener">加 LINE</a></div></nav>
 
 <header class="band hero" data-pg="home">
   <div class="wrap top">
@@ -300,7 +375,7 @@ nav.top .nline{min-height:40px;padding:0 18px;font-size:15px}
 
 <section class="band hgo" data-pg="home">
   <div class="wrap">
-    <div class="tiles"><a class="tile" href="#listings"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><b>找房子</b><span>買屋、租屋物件</span></a><a class="tile" href="#sell"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 15h4M12 13v4"/></svg><b>免費估價</b><span>屋主問行情</span></a><a class="tile" href="#loan"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2M16 15v3"/></svg><b>房貸試算</b><span>含新青安</span></a><a class="tile" href="#areas"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><b>生活圈地圖</b><span>林口、A8、A7</span></a><a class="tile" href="#faq"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h0"/></svg><b>常見問題</b><span>買賣流程與費用</span></a><a class="tile" href="#about"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><b>關於我</b><span>介紹與聯絡</span></a></div>
+    <div class="tiles tiles9"><a class="tile" href="#listings"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><b>找房子</b><span>買屋、租屋物件</span></a><a class="tile" href="#sell"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 15h4M12 13v4"/></svg><b>免費估價</b><span>屋主問行情</span></a><a class="tile" href="#market"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg><b>實價行情</b><span>各區成交單價</span></a><a class="tile" href="#comm"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="8" height="13"/><rect x="13" y="3" width="8" height="18"/><path d="M6 12h2M6 16h2M16 7h2M16 11h2M16 15h2"/></svg><b>社區資料庫</b><span>屋齡、戶數、成交</span></a><a class="tile" href="#buycost"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M15.2 10.2a6 6 0 1 1-5 5"/><path d="M9 6.5v5M7.5 8h3"/></svg><b>買賣費用</b><span>稅費、實拿多少</span></a><a class="tile" href="#loan"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2M16 15v3"/></svg><b>房貸試算</b><span>含新青安</span></a><a class="tile" href="#life"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>生活機能</b><span>學校、超市、通勤</span></a><a class="tile" href="#news"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><b>區域發展</b><span>交通、產業、新案</span></a><a class="tile" href="#areas"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><b>生活圈地圖</b><span>林口、A8、A7</span></a></div>
   </div>
 </section>
 <section class="band alt hfeat" data-pg="home">
@@ -465,6 +540,163 @@ nav.top .nline{min-height:40px;padding:0 18px;font-size:15px}
   </div>
 </section>
 
+<div class="subnav" data-pg="market comm worth"><div class="wrap seg seg3" role="tablist"><a href="#market" data-to="market">區域行情</a><a href="#comm" data-to="comm">社區資料庫</a><a href="#worth" data-to="worth">我家值多少</a></div></div>
+<section class="band" id="market" data-pg="market">
+  <div class="wrap">
+    <h2>實價行情</h2>
+    <p class="sub">各生活圈社區近期成交單價（不含車位）。點一個區域，看裡面的社區與 A7 最新成交。</p>
+    <div class="mkcards" id="mk-areas"></div>
+    <div class="mkdeals">
+      <h3>A7 重劃區最新成交</h3>
+      <p class="hint">每筆為實價登錄揭露的單筆交易，單價不含車位。特殊交易（親友買賣等）可能偏低。</p>
+      <div class="tscroll"><table class="dt" id="mk-deals"><thead><tr><th>年月</th><th>社區</th><th>樓層</th><th>格局</th><th>坪數</th><th>總價</th><th>單價</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <button type="button" class="btn ghost" id="mk-more" style="margin:12px auto 0;display:flex">看更多成交</button>
+    <p class="src" id="mk-src"></p>
+  </div>
+</section>
+<section class="band" id="comm" data-pg="comm">
+  <div class="wrap">
+    <h2>社區資料庫</h2>
+    <p class="sub">林口、龜山 A7／A8 共 <span id="cm-total"></span> 個社區。可搜尋社區名或路名，點社區看詳細資料。</p>
+    <div class="filters cfilters">
+      <label for="cm-q">搜尋<input id="cm-q" type="search" placeholder="例：富御捷境、樂學路"></label>
+      <label for="cm-z">區域<select id="cm-z"></select></label>
+      <label for="cm-age">屋齡<select id="cm-age"><option value="">不限</option><option value="5">5 年內</option><option value="10">10 年內</option><option value="20">20 年內</option><option value="99">20 年以上</option></select></label>
+      <label for="cm-s">排序<select id="cm-s"><option value="p">單價高到低</option><option value="pa">單價低到高</option><option value="age">屋齡新到舊</option><option value="u">戶數多到少</option></select></label>
+    </div>
+    <p class="fcount" id="cm-count"></p>
+    <div class="clist" id="cm-list"></div>
+    <button type="button" class="btn ghost" id="cm-more" hidden>顯示更多</button>
+    <p class="src" id="cm-src"></p>
+  </div>
+</section>
+<dialog class="pd cd" id="cd" aria-labelledby="cd-t"><button type="button" class="pdx" data-close aria-label="關閉">×</button><div class="pdbody" id="cd-in"></div></dialog>
+<section class="band" id="worth" data-pg="worth">
+  <div class="wrap">
+    <h2>我家值多少？</h2>
+    <p class="sub">選你的社區、填坪數，依社區近期成交單價估一個區間。想要更準，填免費估價，我依樓層、屋況、車位幫你細算。</p>
+    <div class="tools">
+      <div class="panel" style="display:grid;gap:14px">
+        <label for="w-c">社區名稱<input id="w-c" list="w-list" placeholder="輸入社區名，例：富御捷境" autocomplete="off"></label>
+        <datalist id="w-list"></datalist>
+        <div class="row">
+          <label for="w-p">坪數（不含車位）<input id="w-p" inputmode="decimal" placeholder="例：30"></label>
+          <label for="w-k">車位價（萬，沒有填 0）<input id="w-k" inputmode="decimal" value="0"></label>
+        </div>
+        <p class="hint">坪數看權狀「建物總面積」扣掉車位坪數。車位價可問我同社區行情。</p>
+      </div>
+      <div class="calcres" aria-live="polite">
+        <p class="hint" id="w-label">估計總價</p>
+        <p class="big" id="w-main">—</p>
+        <div class="rows" id="w-rows"></div>
+        <p class="hint" id="w-note" style="margin-top:12px"></p>
+        <div class="form-act" style="margin-top:14px"><a class="btn solid" href="#sell" id="w-go">免費精準估價</a><a class="btn line" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener">LINE 問我</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="subnav" data-pg="buycost sellcost loan"><div class="wrap seg seg3" role="tablist"><a href="#buycost" data-to="buycost">買房總花費</a><a href="#sellcost" data-to="sellcost">賣房實拿多少</a><a href="#loan" data-to="loan">房貸試算</a></div></div>
+<section class="band" id="buycost" data-pg="buycost">
+  <div class="wrap">
+    <h2>買房總共要準備多少錢？</h2>
+    <p class="sub">除了頭期款，還有稅費、代書、仲介與裝潢。填總價就能看到大概要準備的現金。</p>
+    <div class="tools">
+      <div class="panel" style="display:grid;gap:14px">
+        <div class="row">
+          <label for="b-price">房屋總價（萬）<input id="b-price" inputmode="decimal" value="1500"></label>
+          <label for="b-ratio">貸款成數（%）<input id="b-ratio" inputmode="decimal" value="80"></label>
+        </div>
+        <div class="row">
+          <label for="b-hv">房屋評定現值（萬）<input id="b-hv" inputmode="decimal" placeholder="看房屋稅單，可留空"></label>
+          <label for="b-lv">土地公告現值（萬）<input id="b-lv" inputmode="decimal" placeholder="看地價稅單，可留空"></label>
+        </div>
+        <div class="row">
+          <label for="b-fee">仲介服務費（%）<input id="b-fee" inputmode="decimal" value="2"></label>
+          <label for="b-deco">裝潢・家具預算（萬）<input id="b-deco" inputmode="decimal" value="0"></label>
+        </div>
+        <p class="hint">契稅、印花稅、登記費依政府「評定現值」計算，不是成交價，通常比成交價低很多。不知道可以留空，問我幫你查。仲介費買方最多 2%，實際依合約。</p>
+      </div>
+      <div class="calcres" aria-live="polite">
+        <p class="hint">建議準備現金</p>
+        <p class="big" id="b-main"></p>
+        <div class="rows" id="b-rows"></div>
+        <p class="hint" style="margin-top:12px">算法：契稅＝房屋評定現值×6%；印花稅＝（房屋評定現值＋土地公告現值）×0.1%；登記費同印花稅基礎×0.1%，書狀費每張 80 元；房貸設定規費＝貸款×1.2×0.1%；代書費依行情加總（簽約 1,000＋過戶約 12,000＋設定約 3,500～5,000＋實價登錄約 2,000）。參考 <a href="https://www.housefeel.com.tw/article/%E8%B2%B7%E6%88%BF-%E8%B2%BB%E7%94%A8-%E9%A0%AD%E6%9C%9F%E6%AC%BE-%E8%B2%B8%E6%AC%BE-%E4%BB%A3%E6%9B%B8%E8%B2%BB-%E8%A6%8F%E8%B2%BB-%E5%8D%B0%E8%8A%B1%E7%A8%85-%E5%A5%91%E7%A8%85/" target="_blank" rel="noopener">好房網</a>（2026 年 3 月更新），2026 年 12 月查詢。</p>
+        <div class="form-act" style="margin-top:14px"><a class="btn ghost" href="#loan">接著算每月房貸</a><a class="btn line" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener">LINE 問我</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" id="sellcost" data-pg="sellcost">
+  <div class="wrap">
+    <h2>賣房實拿多少？</h2>
+    <p class="sub">扣掉仲介費、土地增值稅、房地合一稅與房貸餘額，看最後能拿回多少。適用 2016 年後買入的房子。</p>
+    <div class="tools">
+      <div class="panel" style="display:grid;gap:14px">
+        <div class="row">
+          <label for="s-price">預計成交價（萬）<input id="s-price" inputmode="decimal" value="1600"></label>
+          <label for="s-cost">當初買入價（萬）<input id="s-cost" inputmode="decimal" value="1200"></label>
+        </div>
+        <div class="row">
+          <label for="s-hold">持有期間<select id="s-hold"><option value="45">2 年以內</option><option value="35">超過 2 年、5 年以內</option><option value="20" selected>超過 5 年、10 年以內</option><option value="15">超過 10 年</option></select></label>
+          <label for="s-loan">房貸餘額（萬）<input id="s-loan" inputmode="decimal" value="0"></label>
+        </div>
+        <div class="row">
+          <label for="s-fee">仲介服務費（%）<input id="s-fee" inputmode="decimal" value="4"></label>
+          <label for="s-other">其他費用（萬）<input id="s-other" inputmode="decimal" value="0" placeholder="裝修、代書等有單據的費用"></label>
+        </div>
+        <label class="ck"><input type="checkbox" id="s-self"> 自住：本人、配偶或未成年子女設籍，且持有並實際居住滿 6 年、6 年內沒出租或營業</label>
+        <details class="lvt"><summary>土地增值稅（選填，有地價資料才算得準）</summary>
+          <div style="display:grid;gap:14px;margin-top:12px">
+            <div class="row">
+              <label for="s-lnow">本次申報土地現值（萬）<input id="s-lnow" inputmode="decimal" placeholder="土地公告現值×持分"></label>
+              <label for="s-lpre">前次移轉現值×物價指數（萬）<input id="s-lpre" inputmode="decimal" placeholder="看買入時的土增稅單"></label>
+            </div>
+            <label class="ck"><input type="checkbox" id="s-lself"> 符合自用住宅用地（一生一次或一生一屋），稅率 10%</label>
+          </div>
+        </details>
+      </div>
+      <div class="calcres" aria-live="polite">
+        <p class="hint">預估實拿</p>
+        <p class="big" id="s-main"></p>
+        <div class="rows" id="s-rows"></div>
+        <p class="warn" id="s-warn"></p>
+        <p class="hint" style="margin-top:12px">房地合一稅 2.0：持有 2 年內 45%、2～5 年 35%、5～10 年 20%、超過 10 年 15%；自住滿 6 年者 400 萬內免稅、超過部分 10%。課稅所得＝成交價－買入價－費用－土地漲價總數額。土增稅一般稅率依漲價倍數 20%／30%／40%，自用住宅 10%。參考 <a href="https://www.money101.com.tw/blog/%E6%88%BF%E5%9C%B0%E5%90%88%E4%B8%80%E7%A8%85-%E8%A9%A6%E7%AE%97-%E7%94%B3%E5%A0%B1-%E6%87%B6%E4%BA%BA%E5%8C%85" target="_blank" rel="noopener">Money101</a>（2026 年 9 月更新）、<a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/land-value-increment-tax/noaGA0q" target="_blank" rel="noopener">財政部稅務入口網</a>，2026 年 12 月查詢。實際稅額以稅捐機關核定為準。</p>
+        <div class="form-act" style="margin-top:14px"><a class="btn solid" href="#sell">免費估價</a><a class="btn line" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener">LINE 問我</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="subnav" data-pg="life news areas"><div class="wrap seg seg3" role="tablist"><a href="#life" data-to="life">生活機能</a><a href="#news" data-to="news">區域發展</a><a href="#areas" data-to="areas">生活圈地圖</a></div></div>
+<section class="band" id="life" data-pg="life">
+  <div class="wrap">
+    <h2>生活機能</h2>
+    <p class="sub">選你在看的社區或捷運站，點任一設施就用 Google 地圖算出實際步行時間；也能一鍵查通勤到台北車站要多久。</p>
+    <div class="panel lifefrom">
+      <label for="lf-o">從哪裡出發<input id="lf-o" list="w-list" placeholder="輸入社區名，或直接選下面的捷運站" autocomplete="off"></label>
+      <div class="zchips" id="lf-st" style="margin:12px 0 0"></div>
+      <p class="hint" id="lf-addr" style="margin-top:8px"></p>
+      <div class="form-act" style="margin-top:12px"><a class="btn ghost" id="lf-tpe" target="_blank" rel="noopener">通勤到台北車站要多久</a><a class="btn ghost" id="lf-cg" target="_blank" rel="noopener">到林口長庚要多久</a></div>
+    </div>
+    <div class="lgroups" id="lf-groups"></div>
+    <p class="src">設施清單整理自 <a href="https://www.farglory-realty.com.tw/life-proposal/area_taoyuan_guishan_a7_function/" target="_blank" rel="noopener">遠雄房屋 A7 生活機能</a>（2025-11）、<a href="https://www.jsl.com.tw/agent/insightsDetail/114" target="_blank" rel="noopener">甲山林 A7 板塊分析</a>（2026-07），2026 年 12 月查詢；時間以 Google 地圖即時路線為準。通勤族可搭配 TPASS 1200 月票，條件以官方公告為準。</p>
+  </div>
+</section>
+<section class="band" id="news" data-pg="news">
+  <div class="wrap">
+    <h2>區域發展</h2>
+    <p class="sub">交通、產業、學校與新案動態，每則都附原始新聞，每月更新。</p>
+    <div class="zchips" id="nw-f" style="margin-top:20px"></div>
+    <div class="nlist" id="nw-list"></div>
+    <p class="src" id="nw-src"></p>
+  </div>
+</section>
+
+<div class="cmpbar" id="cmpbar" hidden><span id="cmp-n"></span><button type="button" class="btn solid" id="cmp-go">開始比較</button><button type="button" class="btn ghost" id="cmp-clr">清除</button></div>
+<dialog class="pd cmpd" id="cmpd" aria-labelledby="cmpd-t"><button type="button" class="pdx" data-close aria-label="關閉">×</button><div class="pdbody"><h3 id="cmpd-t">並排比較</h3><div class="tscroll"><table class="dt cmpt" id="cmpt"></table></div><p class="hint" style="margin-top:10px">最多比較 3 間。想實際看屋，直接 LINE 我。</p><div class="form-act" style="margin-top:12px"><a class="btn line" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener">LINE 約看屋</a></div></div></dialog>
+
 <section class="band" id="process" data-pg="about">
   <div class="wrap">
     <h2>從第一則訊息到拿鑰匙</h2>
@@ -539,10 +771,199 @@ nav.top .nline{min-height:40px;padding:0 18px;font-size:15px}
   </div>
 </footer>
 
-<nav class="tabbar" aria-label="主選單"><a href="#home" data-to="home"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>首頁</span></a><a href="#listings" data-to="listings"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span>找房</span></a><a href="#sell" data-to="sell"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 15h4M12 13v4"/></svg><span>賣屋估價</span></a><a href="#areas" data-to="areas"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>地圖</span></a><a href="#about" data-to="about team faq contact"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><span>關於我</span></a></nav>
+<nav class="tabbar" aria-label="主選單"><a href="#home" data-to="home"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>首頁</span></a><a href="#listings" data-to="listings"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span>找房</span></a><a href="#sell" data-to="sell"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 15h4M12 13v4"/></svg><span>賣屋估價</span></a><a href="#areas" data-to="areas life news"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>地圖</span></a><a href="#about" data-to="about team faq contact"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><span>關於我</span></a></nav>
 <a class="fab" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener" aria-label="加 LINE 諮詢"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M20 10c-6.6 0-12 4.2-12 9.4 0 4.6 4.2 8.5 9.9 9.2l-.7 3.4 5-3.5c5.4-.8 9.8-4.5 9.8-9.1C32 14.2 26.6 10 20 10z" fill="#06c755"/></svg><span>LINE 諮詢</span></a>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="listings.js"></script>
+<script src="data/market.js"></script>
+<script src="data/news.js"></script>
+<script src="data/life.js"></script>
+<script>
+/* 客戶資訊：實價行情、社區資料庫、估價、買賣試算、生活機能、區域發展、比較 */
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const N=v=>{const n=parseFloat(String(v).replace(/,/g,''));return isFinite(n)?n:0};
+const W=v=>(Math.round(v*10)/10).toLocaleString('zh-TW')+' 萬';
+const CMP={L:[],C:[]};
+const M=window.MARKET||{areas:[],comms:[],deals:[]};
+const AN=Object.fromEntries(M.areas.map(a=>[a.id,a.n]));
+const ym=s=>{const [y,m]=s.split('/');return `${y} 年 ${+m} 月`};
+const srcTxt=`資料來源：<a href="https://www.sinyi.com.tw/communitylist" target="_blank" rel="noopener">信義房屋社區網</a>（整理自內政部實價登錄），${M.updated} 擷取，每月 1 日更新。單價不含車位；各社區統計期間不同（近三個月至近二年），區域行情只採近一年內的社區。`;
+const goog=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const dir=(o,d,mode)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+'&travelmode='+(mode||'walking');
+const fullAddr=c=>(c.a.startsWith('龜山')?'桃園市':'新北市')+c.a.split('、')[0];
+
+/* ---- 區域行情 ---- */
+{
+  const max=Math.max(...M.areas.map(a=>a.hi||a.med||0),60),min=25;
+  const pct=v=>((v-min)/(max-min)*100).toFixed(1);
+  $('mk-areas').innerHTML=M.areas.filter(a=>a.med).map(a=>`<button type="button" class="mkc${a.id==='a7'?' main':''}" data-z="${a.id}"><b>${esc(a.n)}</b><span class="v">${a.med}<small> 萬/坪</small></span>${a.lo?`<span>多數社區 ${a.lo}～${a.hi} 萬/坪</span><span class="mkbar"><i style="left:${pct(a.lo)}%;right:${100-pct(a.hi)}%"></i></span>`:''}<span>${a.np} 個社區有近一年成交${a.newmed?`・10 年內新大樓 ${a.newmed}`:''}</span></button>`).join('');
+  $('mk-areas').addEventListener('click',e=>{const b=e.target.closest('.mkc');if(!b)return;$('cm-z').value=b.dataset.z;location.hash='comm';window._cmRender&&window._cmRender()});
+  $('mk-deals').tBodies[0].innerHTML=M.deals.slice(0,24).map((d,i)=>`<tr${i>=8?' class="more"':''}><td>${ym(d.ym)}</td><td>${esc(d.n)}</td><td>${esc(d.fl)}</td><td>${esc(d.lay)}${d.pk==='有'?'＋車位':''}</td><td class="n">${d.pg}</td><td class="n">${d.tp.toLocaleString()} 萬</td><td class="n">${d.up}</td></tr>`).join('');
+  $('mk-more').addEventListener('click',e=>{$('mk-deals').classList.add('all');e.target.hidden=true});
+  $('mk-src').innerHTML=srcTxt;
+}
+
+/* ---- 社區資料庫 ---- */
+const byName=Object.fromEntries(M.comms.map(c=>[c.n,c]));
+const openC=c=>{
+  const d=c.d;
+  $('cd-in').innerHTML=`<h3 class="cdh" id="cd-t">${esc(c.n)}</h3><p class="hint" style="margin-top:4px">${esc(AN[c.z]||'')}</p>
+  <dl class="spec"><div><dt>地址</dt><dd>${esc(c.a)}</dd></div><div><dt>屋齡</dt><dd>${c.age??'—'} 年</dd></div><div><dt>總戶數</dt><dd>${c.u||'—'} 戶</dd></div><div><dt>類型</dt><dd>${esc(c.t)}</dd></div>
+  <div><dt>近期成交單價</dt><dd>${c.p?c.p+' 萬/坪（'+esc(c.per)+'）':'近二年無成交資料'}</dd></div>
+  ${d?`<div><dt>建商</dt><dd>${esc(d.b)}</dd></div><div><dt>樓層</dt><dd>${esc(d.fl)}</dd></div><div><dt>公設比</dt><dd>${esc(d.sh||'—')}</dd></div><div><dt>統計期間</dt><dd>${esc(d.per)}</dd></div>`:''}
+  <div><dt>管理費</dt><dd>請洽詢</dd></div></dl>
+  ${d&&d.deals.length?`<h3 style="font-size:16px;margin-top:8px">近期成交</h3><div class="tscroll"><table class="dt"><thead><tr><th>年月</th><th>樓層</th><th>格局</th><th>坪數</th><th>總價</th><th>單價</th></tr></thead><tbody>${d.deals.map(x=>`<tr><td>${ym(x.ym)}</td><td>${esc(x.fl)}</td><td>${esc(x.lay)}${x.pk==='有'?'＋車位':''}</td><td class="n">${x.pg}</td><td class="n">${x.tp.toLocaleString()} 萬</td><td class="n">${x.up}</td></tr>`).join('')}</tbody></table></div>`:''}
+  <div class="form-act" style="margin-top:16px"><a class="btn solid" href="#worth" data-w="${esc(c.n)}">估我家價格</a>${c.id?`<a class="btn ghost" href="https://www.sinyi.com.tw/communitylist/communityinfo/${esc(c.id)}" target="_blank" rel="noopener">看原始資料</a>`:''}<a class="btn ghost" href="${goog(fullAddr(c))}" target="_blank" rel="noopener">Google 地圖</a><a class="btn line" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener">問這個社區</a></div>
+  <p class="hint" style="margin-top:12px">${srcTxt}</p>`;
+  $('cd').showModal();
+};
+$('cd').addEventListener('click',e=>{
+  if(e.target===$('cd')||e.target.closest('[data-close]'))$('cd').close();
+  const w=e.target.closest('[data-w]');if(w){$('w-c').value=w.dataset.w;$('cd').close();setTimeout(()=>window._wCalc(),0)}
+});
+{
+  $('cm-total').textContent=M.comms.length;
+  $('cm-z').innerHTML='<option value="">全部區域</option>'+M.areas.map(a=>`<option value="${a.id}">${esc(a.n)}</option>`).join('');
+  $('cm-z').value='a7';
+  let shown=12;
+  const render=()=>{
+    const q=$('cm-q').value.trim(),z=$('cm-z').value,ag=+$('cm-age').value||0,s=$('cm-s').value;
+    let xs=M.comms.filter(c=>(!q||c.n.includes(q)||c.a.includes(q))&&(!z||c.z===z)&&(!ag||(ag===99?c.age>20:c.age<=ag)));
+    const k={p:c=>-(c.p||0),pa:c=>c.p||1e9,age:c=>c.age??99,u:c=>-c.u}[s];
+    xs.sort((a,b)=>k(a)-k(b));
+    $('cm-count').textContent=`共 ${xs.length} 個社區`;
+    $('cm-list').innerHTML=xs.slice(0,shown).map(c=>`<div class="cm"><button type="button" class="o" data-n="${esc(c.n)}"><b>${esc(c.n)}</b><span class="m">${esc(c.a)}</span><span class="m">${c.age??'—'} 年・${c.u} 戶・${esc(c.t)}${c.d?'・有成交明細':''}</span></button><div class="pr">${c.p?c.p+'<small>萬/坪・'+esc(c.per)+'</small>':'<small>無近期成交</small>'}</div>${cmpBox('C',c.n)}</div>`).join('')||'<p class="empty">找不到符合的社區，LINE 問我也可以。</p>';
+    $('cm-more').hidden=xs.length<=shown;
+  };
+  window._cmRender=()=>{shown=12;render()};
+  ['cm-q','cm-z','cm-age','cm-s'].forEach(id=>$(id).addEventListener('input',window._cmRender));
+  $('cm-more').addEventListener('click',()=>{shown+=24;render()});
+  $('cm-list').addEventListener('click',e=>{const b=e.target.closest('button.o');if(b)openC(byName[b.dataset.n])});
+  $('cm-src').innerHTML=srcTxt;
+  window._cmRefresh=render;
+  render();
+}
+
+/* ---- 我家值多少 ---- */
+{
+  $('w-list').innerHTML=M.comms.map(c=>`<option value="${esc(c.n)}">`).join('');
+  const calc=()=>{
+    const c=byName[$('w-c').value.trim()],pg=N($('w-p').value),pk=N($('w-k').value);
+    const rows=$('w-rows'),note=$('w-note');
+    if(!c){$('w-main').textContent='—';rows.innerHTML='';note.textContent=$('w-c').value.trim()?'資料庫裡找不到這個社區，直接填免費估價，我幫你查同路段成交。':'先輸入社區名稱。';return}
+    let lo,hi,basis;
+    const ups=(c.d?c.d.deals.map(x=>x.up):[]).filter(v=>c.p?v>c.p*0.7:true).sort((a,b)=>a-b);
+    if(ups.length>=3){lo=ups[Math.floor((ups.length-1)*.25)];hi=ups[Math.ceil((ups.length-1)*.75)];basis=`依 ${ups.length} 筆近期成交單價（${lo}～${hi} 萬/坪）`}
+    else if(c.p){lo=Math.round(c.p*0.93*10)/10;hi=Math.round(c.p*1.07*10)/10;basis=`依社區${c.per}成交均價 ${c.p} 萬/坪，上下 7%`}
+    else{$('w-main').textContent='—';rows.innerHTML='';note.textContent='這個社區近兩年沒有成交資料，填免費估價，我依附近社區幫你估。';return}
+    rows.innerHTML=`<div><span>社區</span><b>${esc(c.n)}</b></div><div><span>參考單價</span><b>${lo}～${hi} 萬/坪</b></div>`+(pg?`<div><span>坪數</span><b>${pg} 坪</b></div>`:'')+(pk?`<div><span>車位</span><b>${W(pk)}</b></div>`:'');
+    $('w-main').innerHTML=pg?`${Math.round(lo*pg+pk).toLocaleString()}～${Math.round(hi*pg+pk).toLocaleString()}<small> 萬</small>`:'—';
+    note.textContent=(pg?'':'填入坪數就能算出總價。')+basis+'。樓層、景觀、屋況、車位都會影響價格，實際成交以買賣雙方議價為準。';
+    $('w-go').href='#sell';$('w-go').dataset.c=c.n;
+  };
+  window._wCalc=calc;
+  $('w-go').addEventListener('click',()=>{const c=$('w-c').value.trim(),a=$('v-addr'),pg=$('v-ping');if(c&&a&&!a.value)a.value=c;if(pg&&$('w-p').value&&!pg.value)pg.value=$('w-p').value});
+  ['w-c','w-p','w-k'].forEach(id=>$(id).addEventListener('input',calc));
+  calc();
+}
+
+/* ---- 買房總花費 ---- */
+{
+  const calc=()=>{
+    const P=N($('b-price').value),R=N($('b-ratio').value)/100,hv=N($('b-hv').value),lv=N($('b-lv').value),fee=N($('b-fee').value)/100,deco=N($('b-deco').value);
+    const loan=P*R,down=P-loan,know=hv>0;
+    const deed=hv*0.06,stamp=(hv+lv)*0.001,reg=(hv+lv)*0.001+0.016,mort=loan*1.2*0.001,scr=loan>0?1.9:1.5,agent=P*fee,ins=0.25;
+    const items=[['頭期款',down],['仲介服務費',agent],['契稅',know?deed:null],['印花稅',know?stamp:null],['登記規費・書狀費',know?reg:null],['房貸設定規費',mort],['代書費（約）',scr],['火險・地震險（約一年）',loan>0?ins:0],['裝潢・家具',deco]];
+    const tot=items.reduce((s,[,v])=>s+(v||0),0);
+    $('b-main').innerHTML=`${(Math.round(tot*10)/10).toLocaleString()}<small> 萬</small>`;
+    $('b-rows').innerHTML=items.filter(([,v])=>v!==0).map(([k,v])=>`<div><span>${k}</span><b>${v===null?'填評定現值後計算':W(v)}</b></div>`).join('')+`<div><span>貸款金額</span><b>${W(loan)}</b></div>`;
+  };
+  ['b-price','b-ratio','b-hv','b-lv','b-fee','b-deco'].forEach(id=>$(id).addEventListener('input',calc));calc();
+}
+
+/* ---- 賣房實拿 ---- */
+{
+  const calc=()=>{
+    const P=N($('s-price').value),C=N($('s-cost').value),rate=N($('s-hold').value)/100,loan=N($('s-loan').value),fee=N($('s-fee').value)/100,oth=N($('s-other').value),self=$('s-self').checked;
+    const ln=N($('s-lnow').value),lp=N($('s-lpre').value),lself=$('s-lself').checked;
+    const agent=P*fee;
+    let lvt=0,inc=0,lvtTxt='未填（有地價資料才能算）';
+    if(ln>0&&lp>0){
+      inc=Math.max(0,ln-lp);const x=inc/lp;
+      lvt=lself?inc*0.1:(x<1?inc*0.2:x<2?inc*0.3-lp*0.1:inc*0.4-lp*0.3);
+      lvtTxt=W(lvt);
+    }
+    const gain=P-C-agent-oth-inc;
+    const tax=gain<=0?0:self?Math.max(0,gain-400)*0.1:gain*rate;
+    const net=P-agent-oth-lvt-tax-loan;
+    $('s-main').innerHTML=`${(Math.round(net*10)/10).toLocaleString()}<small> 萬</small>`;
+    $('s-rows').innerHTML=[['成交價',W(P)],['仲介服務費',W(agent)],['其他費用',W(oth)],['土地增值稅',lvtTxt],['房地合一稅課稅所得',W(Math.max(0,gain))],['房地合一稅'+(self?'（自住優惠）':'（'+(rate*100)+'%）'),W(tax)],['清償房貸',W(loan)]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
+    $('s-warn').textContent=gain<0?'這樣賣是虧損，房地合一稅為 0，虧損可在 3 年內抵其他房地交易所得。':'';
+  };
+  ['s-price','s-cost','s-hold','s-loan','s-fee','s-other','s-self','s-lnow','s-lpre','s-lself'].forEach(id=>$(id).addEventListener('input',calc));calc();
+}
+
+/* ---- 生活機能 ---- */
+{
+  const L=window.LIFE||{stations:[]};let st=L.stations[0],origin=st.q,olabel=st.n;
+  const draw=()=>{
+    $('lf-st').innerHTML=L.stations.map(s=>`<button type="button" class="zchip" data-s="${s.id}" aria-pressed="${s===st&&origin===s.q}">${s.n}</button>`).join('');
+    $('lf-addr').textContent='出發點：'+olabel;
+    $('lf-tpe').href=dir(origin,'台北車站','transit');
+    $('lf-cg').href=dir(origin,'林口長庚紀念醫院','driving');
+    $('lf-groups').innerHTML=L.stations.map(s=>`<div class="lg"><h3>${s.n}<small>周邊</small></h3><ul>${s.groups.map(([g,xs])=>xs.map(x=>`<li><span>${esc(x.replace(/ (桃園龜山|龜山|林口校區)$/,''))}<span class="hint">・${g}</span></span><a href="${dir(origin,x.replace('（興建中）',''))}" target="_blank" rel="noopener">走路多久 ›</a></li>`).join('')).join('')}</ul></div>`).join('');
+  };
+  $('lf-st').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;st=L.stations.find(s=>s.id===b.dataset.s);origin=st.q;olabel=st.n;$('lf-o').value='';draw()});
+  $('lf-o').addEventListener('input',()=>{const c=byName[$('lf-o').value.trim()];if(c){origin=fullAddr(c);olabel=c.n+'（'+c.a.split('、')[0]+'）';st=null;draw()}});
+  draw();
+}
+
+/* ---- 區域發展 ---- */
+{
+  const NW=window.NEWS||{items:[]};let f='';
+  const fs=['全部','A7','A8','林口'];
+  const draw=()=>{
+    $('nw-f').innerHTML=fs.map(x=>`<button type="button" class="zchip" data-f="${x==='全部'?'':x}" aria-pressed="${(x==='全部'?'':x)===f}">${x}</button>`).join('');
+    const xs=NW.items.filter(n=>!f||n.a.includes(f)).sort((a,b)=>b.d.localeCompare(a.d));
+    $('nw-list').innerHTML=xs.map(n=>`<article class="nw"><div class="meta"><span class="st">${esc(n.s)}</span><span>${esc(n.a)}</span><span>${n.d.replace(/-/g,'/')}</span></div><h3>${esc(n.t)}</h3><p>${esc(n.b)}</p><p class="s">來源：${n.src.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('、')}</p></article>`).join('');
+  };
+  $('nw-f').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){f=b.dataset.f;draw()}});
+  $('nw-src').textContent=`整理自公開新聞報導，${NW.updated} 更新，每月 1 日更新一次。消息以各主管機關公告為準。`;
+  draw();
+}
+
+/* ---- 比較（物件 L、社區 C，各最多 3 間） ---- */
+function cmpBox(k,id){const on=CMP[k].includes(String(id));return `<label class="cmpck"><input type="checkbox" data-cmp="${k}" value="${esc(id)}"${on?' checked':''}> 加入比較</label>`}
+window.cmpBox=cmpBox;
+const bar=()=>{const k=CMP.L.length?'L':'C',n=CMP[k].length;$('cmpbar').hidden=n<1;$('cmp-n').textContent=`已選 ${n} ${k==='L'?'間物件':'個社區'}`;$('cmp-go').disabled=n<2};
+document.addEventListener('change',e=>{
+  const i=e.target.closest('[data-cmp]');if(!i)return;
+  const k=i.dataset.cmp,o=k==='L'?'C':'L',a=CMP[k];
+  if(i.checked){if(CMP[o].length){CMP[o]=[];document.querySelectorAll(`[data-cmp="${o}"]`).forEach(x=>x.checked=false)}if(a.length>=3){i.checked=false;alert('最多比較 3 間');return}a.push(i.value)}
+  else CMP[k]=a.filter(x=>x!==i.value);
+  bar();
+});
+$('cmp-clr').addEventListener('click',()=>{CMP.L=[];CMP.C=[];document.querySelectorAll('[data-cmp]').forEach(x=>x.checked=false);bar()});
+$('cmpd').addEventListener('click',e=>{if(e.target===$('cmpd')||e.target.closest('[data-close]'))$('cmpd').close()});
+$('cmp-go').addEventListener('click',()=>{
+  const k=CMP.L.length?'L':'C';let cols,rows;
+  if(k==='L'){
+    const LS=window.LISTINGS||[];cols=CMP.L.map(id=>LS.find(x=>String(x.id)===id)).filter(Boolean);
+    const zn=z=>{try{return (ZONES.find(x=>x.id===z)||{}).n||''}catch(_){return ''}};
+    rows=[['物件',x=>`<a href="#p-${esc(x.id)}">${esc(x.title)}</a>`],['社區',x=>esc(x.comm)],['生活圈',x=>esc(zn(x.z))],[ '價格',x=>x.f==='售'?x.price.toLocaleString()+' 萬':x.price+' 萬/月'],['單價',x=>x.f==='售'?(x.price/x.ping).toFixed(1)+' 萬/坪':'—'],['權狀坪數',x=>x.ping+' 坪'],['室內坪數',x=>x.inner?x.inner+' 坪':'—'],['格局',x=>esc(x.layout)],['樓層',x=>esc(x.floor)],['屋齡',x=>x.age+' 年'],['車位',x=>esc(x.park||'無')],['管理費',x=>typeof x.fee==='number'?x.fee.toLocaleString()+' 元/月':esc(x.fee||'—')],['公設比',x=>x.share?x.share+'%':'—'],['同社區近期單價',x=>{const c=byName[x.comm];return c&&c.p?c.p+' 萬/坪（'+esc(c.per)+'）':'—'}]];
+  }else{
+    cols=CMP.C.map(n=>byName[n]).filter(Boolean);
+    rows=[['社區',c=>esc(c.n)],['區域',c=>esc(AN[c.z]||'')],['近期單價',c=>c.p?c.p+' 萬/坪（'+esc(c.per)+'）':'無近期成交'],['屋齡',c=>(c.age??'—')+' 年'],['總戶數',c=>c.u+' 戶'],['類型',c=>esc(c.t)],['建商',c=>c.d?esc(c.d.b):'—'],['樓層',c=>c.d?esc(c.d.fl):'—'],['公設比',c=>c.d&&c.d.sh?esc(c.d.sh):'—'],['地址',c=>esc(c.a)]];
+  }
+  $('cmpt').innerHTML='<tbody>'+rows.map(([h,f])=>`<tr><th>${h}</th>${cols.map(x=>`<td>${f(x)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  $('cmpd').showModal();
+});
+$('cmpt').addEventListener('click',e=>{if(e.target.closest('a[href^="#p-"]'))$('cmpd').close()});
+})();
+</script>
+
 <script>
 {
 const ZONES=[{"id": "sanjing", "n": "三井Outlet生活圈（A9）", "m": 1, "p": [[25.07648, 121.35317], [25.07709, 121.36666], [25.07035, 121.37003], [25.06643, 121.3734], [25.06643, 121.35587], [25.06913, 121.35317]], "d": "機捷 A9 林口站、三井 Outlet 一帶，緊鄰國道1號林口交流道，通勤與購物最方便，新大樓集中。", "sch": "麗林國小", "pr": 62}, {"id": "jlf", "n": "林口家樂福生活圈", "m": 0, "p": [[25.08261, 121.35587], [25.09118, 121.36126], [25.09241, 121.37745], [25.08261, 121.38014], [25.07403, 121.37475], [25.07035, 121.37003], [25.07709, 121.36666], [25.07648, 121.35317]], "d": "林口新市鎮中心，國家檔案館、林口國民運動中心周邊，生活機能最成熟，大樓社區最多。", "sch": "林口國中", "pr": 57}, {"id": "old", "n": "林口舊市區生活圈", "m": 0, "p": [[25.09241, 121.37745], [25.09241, 121.39228], [25.08261, 121.39633], [25.07403, 121.39228], [25.07403, 121.38284], [25.08261, 121.38014]], "d": "竹林山觀音寺、中山路與中正路一帶，傳統市場與在地小吃多，以公寓、華廈為主。", "sch": "", "pr": 47}, {"id": "nanshi", "n": "南勢生活圈", "m": 0, "p": [[25.08261, 121.33833], [25.08261, 121.35587], [25.07648, 121.35317], [25.06913, 121.35317], [25.06643, 121.35587], [25.06545, 121.34508], [25.06913, 121.33833]], "d": "三井 Outlet 西北側，透天與華廈為主的低密度住宅區，離 A9 站不遠。", "sch": "南勢國小", "pr": 53}, {"id": "liyuan", "n": "麗園國小生活圈", "m": 0, "p": [[25.07035, 121.37003], [25.07403, 121.37475], [25.07403, 121.38284], [25.07403, 121.39228], [25.06913, 121.39633], [25.05933, 121.39228], [25.06545, 121.38284], [25.06643, 121.37475], [25.06643, 121.3734]], "d": "三井 Outlet 東側、國道1號北邊，物件較少，總價相對親民。", "sch": "麗園國小", "pr": 28}, {"id": "g1", "n": "林口工一重劃區", "m": 0, "p": [[25.09853, 121.33833], [25.10098, 121.36126], [25.09118, 121.36126], [25.08261, 121.35587], [25.08261, 121.33833]], "d": "林口北段的工一重劃區，新北國際AI+智慧園區所在，新建案陸續推出。", "sch": "", "pr": null}, {"id": "north", "n": "北側生活圈", "m": 0, "p": [[25.10098, 121.36126], [25.10221, 121.39093], [25.09241, 121.39228], [25.09241, 121.37745], [25.09118, 121.36126]], "d": "林口新市鎮北段，社區安靜，往下福、頂福方向。", "sch": "", "pr": null}, {"id": "cg", "n": "長庚生活圈（含 A8）", "m": 1, "p": [[25.06545, 121.34508], [25.06643, 121.35587], [25.06643, 121.37475], [25.06545, 121.38284], [25.05443, 121.38689], [25.04462, 121.38621], [25.03813, 121.38999], [25.03482, 121.38284], [25.03727, 121.36666], [25.04707, 121.35587], [25.05688, 121.34777]], "d": "國道1號以南、文化一至三路一帶，往林口長庚醫院與機捷 A8 長庚醫院站，醫護與通勤族租買需求穩定。", "sch": "", "pr": null}, {"id": "a7ls", "n": "A7・樂善國小商圈", "m": 1, "p": [[25.05443, 121.38689], [25.05933, 121.39228], [25.05749, 121.39633], [25.04952, 121.39633], [25.0483, 121.38824]], "d": "以樂善國小為核心，超市、早餐店、親子餐廳齊全，安靜適合家庭自住。", "sch": "樂善國小", "pr": 42}, {"id": "a7post", "n": "A7・郵政物流商圈", "m": 1, "p": [[25.05749, 121.39633], [25.05626, 121.39903], [25.04952, 121.40712], [25.04585, 121.40172], [25.04952, 121.39633]], "d": "鄰近中華郵政物流園區，產業與辦公人口帶動周邊商業。", "sch": "", "pr": 47}, {"id": "a7cbd", "n": "A7・中心商業區商圈", "m": 1, "p": [[25.0483, 121.38824], [25.04952, 121.39633], [25.04585, 121.40172], [25.03972, 121.4024], [25.0385, 121.39228], [25.04462, 121.38621]], "d": "A7 重劃區中段，文化一路往文桃路一帶，商店與餐飲最集中。", "sch": "", "pr": 43}, {"id": "a7wq", "n": "A7・文青國小商圈", "m": 1, "p": [[25.04585, 121.40172], [25.04952, 121.40712], [25.03727, 121.40914], [25.03972, 121.4024]], "d": "文青國小周邊，咖啡館、小餐廳多，社區氛圍濃。我的店就在文青國小正對面。", "sch": "文青國小", "pr": 50}, {"id": "a7ntsu", "n": "A7・體育大學商圈", "m": 1, "p": [[25.03813, 121.38999], [25.0385, 121.39228], [25.03972, 121.4024], [25.03727, 121.40914], [25.02992, 121.40982], [25.0287, 121.39903]], "d": "機捷 A7 體育大學站出口周邊，最早成形的生活圈，搭機捷直達台北與機場。", "sch": "", "pr": 41}];
@@ -631,7 +1052,7 @@ const render=()=>{
   const f=$('q-f').value,z=$('q-z').value,pr=$('q-p').value,rm=$('q-r').value,pk=$('q-k').value;
   const items=LIST.filter(x=>(!f||x.f===f)&&(!z||x.z===z)&&(!pr||(()=>{const[a,b]=pr.split('-').map(Number);return x.price>=a&&x.price<b})())&&(!rm||(rm==='4'?x.rooms>=4:x.rooms==rm))&&(!pk||(pk==='1'?!!x.park:!x.park)));
   $('q-count').textContent=`共 ${items.length} 筆物件`+(LIST.some(x=>x.sample)?'（目前為示範資料）':'');
-  $('listGrid').innerHTML=items.length?items.map(card).join(''):'<p class="empty">沒有符合條件的物件，歡迎直接告訴我你的需求，我幫你找。</p>';
+  $('listGrid').innerHTML=items.length?items.map(x=>'<div class="pwrap">'+card(x)+window.cmpBox('L',x.id)+'</div>').join(''):'<p class="empty">沒有符合條件的物件，歡迎直接告訴我你的需求，我幫你找。</p>';
 };
 const pd=$('pd');
 const openP=id=>{
@@ -784,7 +1205,7 @@ copyBtn.addEventListener('click',async()=>{try{await navigator.clipboard.writeTe
 
 /* page router */
 {
-  const PG=['home','listings','sell','loan','areas','about','team','faq','contact'];
+  const PG=['home','listings','sell','loan','areas','about','team','faq','contact','market','comm','worth','buycost','sellcost','life','news'];
   const ALIAS={process:'about',voices:'about'};
   const route=()=>{
     const h=decodeURIComponent(location.hash.slice(1));
@@ -795,7 +1216,7 @@ copyBtn.addEventListener('click',async()=>{try{await navigator.clipboard.writeTe
     document.querySelectorAll('[data-to]').forEach(a=>{if(a.dataset.to.split(' ').includes(pg))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     if(changed&&!isP){window.scrollTo({top:0,behavior:'instant'});if(ALIAS[h]){const t=document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView(),0)}}
     if(pg==='areas'&&window._mapShow)setTimeout(window._mapShow,0);
-    const T={home:'',listings:'找房子',sell:'免費估價',loan:'房貸試算',areas:'生活圈地圖',about:'關於我',team:'群慶團隊',faq:'常見問題',contact:'聯絡我'};
+    const T={market:'實價行情',comm:'社區資料庫',worth:'我家值多少',buycost:'買房總花費',sellcost:'賣房實拿試算',life:'生活機能',news:'區域發展',home:'',listings:'找房子',sell:'免費估價',loan:'房貸試算',areas:'生活圈地圖',about:'關於我',team:'群慶團隊',faq:'常見問題',contact:'聯絡我'};
     document.title=(T[pg]?T[pg]+'｜':'')+'王鄭騏｜永義房屋 A7重劃未來加盟店';
   };
   window.addEventListener('hashchange',route);route();
