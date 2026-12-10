@@ -864,7 +864,7 @@ input,select,textarea{border-width:2px}
     <div class="lwrap">
       <div>
         <div id="bmap" class="lmap" role="region" aria-label="商圈地圖"></div>
-        <p class="mnote">商圈範圍依樂居生活圈界線；勾選的生活機能點位來自 Google 地圖，一次最多顯示 20 筆，放大地圖後按「在目前畫面範圍重新搜尋」可以看更多。</p>
+        <p class="mnote">商圈範圍依樂居生活圈界線；勾選的生活機能點位來自 Google 地圖，只顯示林口區與 A8、A7 範圍內的店家。每類每次最多搜尋 20 筆，放大或拖動地圖後按「在目前畫面範圍重新搜尋」可以看到更多。</p>
       </div>
       <div>
         <div class="zcard" id="bcard" aria-live="polite"></div>
@@ -1261,7 +1261,7 @@ $('c-area').innerHTML=ZONES.map(x=>`<option>${x.n}</option>`).join('')+'<option>
     ZONES.forEach(z=>{polys[z.id]=gm.poly(map,[z.p],{fillColor:z.m?'#e0b84a':'#8a8a8a'},()=>render(z.id));gm.label(map,gm.cen(z.p),`<span class="gz${z.id.startsWith('a7')?' a7':''}">${short(z.n)}</span>`,()=>render(z.id))});
     gm.label(map,SHOP,'<span class="gshop">我的店</span>');
     const all=gm.bounds(Object.values(polys)),a7=gm.bounds(ZONES.filter(z=>z.id.startsWith('a7')).map(z=>polys[z.id]));
-    gm.fit(map,all);gm.zoomCls(map,'lmap',{lowz:15});sty();
+    gm.fit(map,all);gm.zoomCls(map,'lmap',{lowz:15,lowz3:12.5});sty();
     $('v-all').onclick=()=>gm.fit(map,all);$('v-a7').onclick=()=>gm.fit(map,a7);
   });
   render('a7wq');
@@ -1542,7 +1542,7 @@ let IW=null;const iw=(m,pos,html)=>{if(!IW)IW=new google.maps.InfoWindow();IW.se
     SC.v.forEach(v=>{const pg=gm.poly(map,v.p,{},()=>showV(v));let big=v.p[0];v.p.forEach(r=>{if(r.length>big.length)big=r});const lb=gm.label(map,gm.cen(big),'',()=>showV(v));polys.push({v,pg,lb})});
     gm.base(map);style();
     const grp=k=>gm.bounds(polys.filter(o=>k==='all'||o.v.t===k).map(o=>o.pg));
-    document.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>gm.fit(map,grp(b.dataset.sv)));
+    document.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{sel=null;pick=null;chipsR();style();intro();gm.fit(map,grp(b.dataset.sv))});
     gm.fit(map,grp('all'));gm.zoomCls(map,'smap',{lowz2:13.5,lowz3:12.5});
   });
 }
@@ -1570,6 +1570,10 @@ let IW=null;const iw=(m,pos,html)=>{if(!IW)IW=new google.maps.InfoWindow();IW.se
     ['bk','銀行','#2471a3',['銀行']],['po','郵局','#1a5276',['郵局']],['sc','學校','#8e44ad',['國小','國中']],['mrt','捷運站','#8e5fc7',null],['gy','運動中心','#f39c12',['運動中心']],['mk','傳統市場','#a04000',['傳統市場']]];
   const ICON={sm:'超',hm:'量',hp:'醫',cl:'診',ph:'藥',pk:'園',bk:'銀',po:'郵',sc:'學',gy:'運',mk:'市'};
   $('pchk').innerHTML=CATS.map(([k,n,c])=>`<label><input type="checkbox" value="${k}"${k==='mrt'?' checked':''}><i style="background:${c}"></i>${n}</label>`).join('');
+  /* 服務範圍＝學區頁的里（林口全區＋A8、A7 一帶） */
+  const AREA=((window.SCHOOL||{}).v||[]).flatMap(v=>v.p);
+  const pip=(y,x,r)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [yi,xi]=r[i],[yj,xj]=r[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+  const inArea=(y,x)=>!AREA.length||AREA.some(r=>pip(y,x,r));
   const on=new Set(['mrt']),layers={},cache={};let lastB='',Place=null;
   const st=t=>{$('p-st').textContent=t};
   const bstr=b=>{const n=b.getNorthEast(),s=b.getSouthWest();return [s.lat(),s.lng(),n.lat(),n.lng()].map(x=>x.toFixed(3)).join(',')};
@@ -1581,7 +1585,7 @@ let IW=null;const iw=(m,pos,html)=>{if(!IW)IW=new google.maps.InfoWindow();IW.se
       if(!Place)Place=(await google.maps.importLibrary('places')).Place;
       if(!cache[key]){st('搜尋中…');let all=[];
         for(const q of cat[3]){const r=await Place.searchByText({textQuery:q,fields:['displayName','location','formattedAddress','googleMapsURI'],locationRestriction:b,maxResultCount:20,language:'zh-TW',region:'tw'});all=all.concat(r.places||[])}
-        const seen=new Set();cache[key]=all.filter(p=>{if(seen.has(p.id))return false;seen.add(p.id);return true})}
+        const seen=new Set();cache[key]=all.filter(p=>{if(seen.has(p.id)||!inArea(p.location.lat(),p.location.lng()))return false;seen.add(p.id);return true})}
       if(!on.has(k))return;
       layers[k]=cache[key].map(p=>{const pos=[p.location.lat(),p.location.lng()];return gm.label(map,pos,`<span class="gpoi" style="background:${cat[2]}" title="${esc(p.displayName)}">${ICON[k]}</span>`,()=>iw(map,p.location,`<b>${esc(p.displayName)}</b><p>${esc(p.formattedAddress||'')}</p><p><a href="${p.googleMapsURI}" target="_blank" rel="noopener">在 Google 地圖查看 ›</a></p>`))});
       st(`顯示 ${[...on].filter(x=>x!=='mrt').map(x=>CATS.find(c=>c[0]===x)[1]+' '+((layers[x]||[]).length)+' 筆').join('、')}`);
@@ -1594,7 +1598,7 @@ let IW=null;const iw=(m,pos,html)=>{if(!IW)IW=new google.maps.InfoWindow();IW.se
     B.areas.forEach(a=>{const rings=a.p?[a.p]:zof(a).map(ZP).filter(Boolean);polys[a.id]=rings.map(r=>gm.poly(map,[r],{fillColor:a.c,strokeWeight:2,fillOpacity:.25},()=>show(a.id)));
       gm.label(map,gm.cen(rings[0]),`<span class="gz">${a.n}</span>`,()=>show(a.id))});
     stl=gm.base(map);gm.label(map,SHOP,'<span class="gshop">我的店</span>');
-    gm.fit(map,gm.bounds(Object.values(polys).flat()));
+    gm.fit(map,gm.bounds(Object.values(polys).flat()));gm.zoomCls(map,'bmap',{lowz3:12.5});
     map.addListener('idle',()=>{const b=map.getBounds();if(b&&[...on].some(k=>k!=='mrt')&&lastB&&bstr(b)!==lastB)$('p-re').hidden=false});
   });
   show('b-a7');
