@@ -1092,8 +1092,9 @@ const thumb=(x,big)=>{
 const planSvg=()=>`<svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#fff"/><g fill="none" stroke="#26231f" stroke-width="3"><rect x="30" y="20" width="260" height="200"/><line x1="150" y1="20" x2="150" y2="130"/><line x1="30" y1="130" x2="290" y2="130"/><line x1="220" y1="130" x2="220" y2="220"/></g><g font-size="14" fill="#6b655c" text-anchor="middle" font-family="sans-serif"><text x="90" y="80">臥室</text><text x="220" y="80">主臥</text><text x="125" y="180">客餐廳</text><text x="255" y="180">衛浴</text></g></svg>`;
 const ZN=id=>(ZONES.find(z=>z.id===id)||{}).n||'';
 /* 主力區域：A7／A8／A9（依生活圈代碼歸類）；其他地區用 city＋dist（縣市＋行政區） */
-const MAIN=[['a7','A7 重劃區',z=>z&&z.startsWith('a7')],['a8','A8 長庚',z=>z==='cg'],['a9','A9 三井',z=>z==='sanjing']];
-const GRP=x=>{const m=MAIN.find(g=>g[2](x.z));return m?m[0]:''};
+/* 使用者 2026-12-10：新北市林口區的物件一律歸 A9 */
+const MAIN=[['a7','A7 重劃區',x=>!!x.z&&x.z.startsWith('a7')],['a8','A8 長庚',x=>x.z==='cg'],['a9','A9 林口',x=>x.z==='sanjing'||x.dist==='林口區']];
+const GRP=x=>{const m=MAIN.find(g=>g[2](x));return m?m[0]:''};
 /* 屋齡：數字顯示「N 年」，預售屋可填文字（例 '預售'） */
 const AGE=x=>typeof x.age==='number'?x.age+' 年':(x.age||'—');
 const DIST=x=>(x.city||'')+(x.dist||'');
