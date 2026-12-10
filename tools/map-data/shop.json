@@ -1,0 +1,10 @@
+{
+  "name": "店面",
+  "address": "333桃園市龜山區樂善里樂善二路483號",
+  "lat": 25.0462408,
+  "lng": 121.391317,
+  "source": "Google 地圖地點網址的 !3d/!4d 參數（標記點位置）",
+  "source_url": "https://www.google.com/maps/place/333%E6%A1%83%E5%9C%92%E5%B8%82%E9%BE%9C%E5%B1%B1%E5%8D%80%E6%A8%82%E5%96%84%E9%87%8C%E6%A8%82%E5%96%84%E4%BA%8C%E8%B7%AF483%E8%99%9F/@25.0462408,121.391317,17z",
+  "place_id_hex": "0x3442a70d29d009d3:0xc22635c2ab6db35c",
+  "retrieved": "2026-12-10"
+}
