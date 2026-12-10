@@ -369,6 +369,10 @@ table.dt{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric
 .ljbox .v{display:flex;gap:24px;flex-wrap:wrap}.ljbox .v div{display:grid}.ljbox .v span{font-size:14px;color:var(--muted)}.ljbox .v b{font-size:20px;font-variant-numeric:tabular-nums}
 
 /* 2026-12-10 改版：字更清楚、選單更明顯 */
+.mopts{display:grid;gap:10px;margin-top:20px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.mopts .vbtns,.mopts .zchips{margin:0}
+.mopts .vbtns{align-items:center}
+.lwrap{margin-top:16px}
 h3{font-weight:700}
 .sub,.hint,.mnote,.src{color:var(--muted)}
 .sub{font-weight:500}
@@ -523,16 +527,15 @@ input,select,textarea{border-width:2px}
   <div class="wrap">
     <h2>服務區域</h2>
     <p class="sub">整個林口區，加上龜山的 A8 長庚與 A7 重劃區，都是我的日常路線。點地圖上的色塊或右側按鈕，看各生活圈的介紹、學校、離捷運多遠和參考房價。</p>
+    <div class="mopts"><div class="vbtns"><button type="button" class="btn ghost" id="v-all">看整個林口</button><button type="button" class="btn ghost" id="v-a7">看 A7 重劃區</button></div><div class="zchips" id="zchips"></div></div>
     <div class="lwrap">
       <div>
-        <div class="vbtns"><button type="button" class="btn ghost" id="v-all">看整個林口</button><button type="button" class="btn ghost" id="v-a7">看 A7 重劃區</button></div>
         <div id="lmap" class="lmap" role="region" aria-label="林口區與龜山 A8、A7 生活圈地圖"></div>
         <div class="legend"><span><i style="background:#8e5fc7"></i>機場捷運</span><span><i style="background:#9a9184"></i>國道1號</span><span><i style="background:var(--acc)"></i>主力服務區</span><span><i style="background:#c0392b"></i>我的店</span></div>
         <p class="tilewarn" id="tilewarn">目前的預覽環境載不到底圖，正式網站上會顯示完整地圖與所有路名。</p>
         <p class="mnote">生活圈範圍為沿主要道路的概略劃分，分區名稱參考樂居。參考房價為樂居近一年成交均價（2026 年 12 月查詢），會隨市場變動，實際以成交為準。</p>
       </div>
       <div>
-        <div class="zchips" id="zchips"></div>
         <div class="zcard" id="zcard" aria-live="polite"></div>
       </div>
     </div>
@@ -823,15 +826,13 @@ input,select,textarea{border-width:2px}
   <div class="wrap">
     <h2>學區查詢</h2>
     <p class="sub">點地圖上你家所在的「里」，看國小、國中學區。顏色是這個里的主要學區；同一個里分給不同學校的，會列出是哪幾鄰。</p>
-    <div class="tabs bigtabs" role="tablist" style="margin-top:18px"><button type="button" class="tab" id="sv-es" aria-pressed="true">國小學區</button><button type="button" class="tab" id="sv-jh" aria-pressed="false">國中學區</button></div>
+    <div class="mopts"><div class="vbtns"><div class="tabs bigtabs" role="tablist"><button type="button" class="tab" id="sv-es" aria-pressed="true">國小學區</button><button type="button" class="tab" id="sv-jh" aria-pressed="false">國中學區</button></div><button type="button" class="btn ghost" data-sv="all">看全部</button><button type="button" class="btn ghost" data-sv="林口">林口（A9）</button><button type="button" class="btn ghost" data-sv="龜山">A8・A7</button></div><div class="zchips" id="schips"></div></div>
     <div class="lwrap">
       <div>
-        <div class="vbtns"><button type="button" class="btn ghost" data-sv="all">看全部</button><button type="button" class="btn ghost" data-sv="林口">林口（A9）</button><button type="button" class="btn ghost" data-sv="龜山">A8・A7</button></div>
         <div id="smap" class="lmap" role="region" aria-label="林口、A8、A7 學區地圖"></div>
         <p class="mnote">地圖上的界線是「里」的概略範圍，實際學區以戶籍地址與教育局公告為準。</p>
       </div>
       <div>
-        <div class="zchips" id="schips"></div>
         <div class="zcard" id="scard" aria-live="polite"></div>
       </div>
     </div>
@@ -843,13 +844,13 @@ input,select,textarea{border-width:2px}
   <div class="wrap">
     <h2>商圈地圖</h2>
     <p class="sub">林口、A8、A7 的主要商圈範圍與代表店家。下面可以挑分類，直接在地圖上看附近的超市、醫院、公園在哪裡。</p>
+    <div class="mopts"><div class="zchips" id="bchips"></div></div>
     <div class="lwrap">
       <div>
         <div id="bmap" class="lmap" role="region" aria-label="商圈地圖"></div>
         <p class="mnote">商圈範圍為沿主要道路的概略劃分。</p>
       </div>
       <div>
-        <div class="zchips" id="bchips"></div>
         <div class="zcard" id="bcard" aria-live="polite"></div>
       </div>
     </div>
@@ -867,7 +868,7 @@ input,select,textarea{border-width:2px}
   <div class="wrap">
     <h2>未來重大建設</h2>
     <p class="sub">交通、產業、學校與公共建設的規劃與預計完工時間。每一項都附原始資料，時程以政府最新公告為準。</p>
-    <div class="zchips" id="ff" style="margin-top:20px"></div>
+    <div class="mopts"><div class="zchips" id="ff"></div></div>
     <div class="lwrap">
       <div>
         <div id="fmap" class="lmap" role="region" aria-label="重大建設地圖"></div>
