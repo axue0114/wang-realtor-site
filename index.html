@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="config.js"></script>
 <script>
 (function(){var id=window.SITE&&window.SITE.ga;if(!id)return;var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id);})();
@@ -467,6 +466,25 @@ input,select,textarea{border-width:2px}
 .fnum{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font:900 14px/1 "Noto Sans TC",sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 @media(max-width:860px){.tline{max-height:none}}
 @media(max-width:600px){.subnav{position:static}.vbtns .btn{min-height:40px;padding:0 14px;font-size:15px}.bigtabs .tab{font-size:16px;padding:0 16px}}
+
+.glbl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-family:"Noto Sans TC",sans-serif;line-height:1.2}
+.gst{display:inline-block;background:#fff;border:2px solid #8e5fc7;color:#5d3a8f;font-weight:900;font-size:13px;padding:2px 7px;border-radius:999px;position:relative;margin-left:14px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.gst::before{content:"";position:absolute;left:-14px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;border:4px solid #8e5fc7;box-sizing:border-box}
+.gz{display:inline-block;background:rgba(255,255,255,.88);color:#1c1915;font-weight:900;font-size:13px;padding:1px 6px;border-radius:4px;text-align:center}
+.gz small{display:block;font-weight:700;font-size:12px}
+.lowz .gz.a7,.lowz2 .gz small,.lowz3 .gz{display:none}
+.gshop{display:inline-block;background:#c0392b;color:#fff;font-weight:900;font-size:13px;padding:3px 9px;border-radius:999px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.gpoi{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:900;font-size:13px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);cursor:pointer}
+.giw b{font-size:15px}.giw p{margin:4px 0 0;font-size:13px;color:#444}.giw a{color:#7a5608;font-weight:700;font-size:13px}
+.nokey{display:grid;place-items:center;height:100%;padding:20px;text-align:center;color:var(--muted)}
+.poiopts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pchk{display:flex;flex-wrap:wrap;gap:6px}
+.pchk label{display:inline-flex;align-items:center;gap:6px;border:2px solid #d6ccba;border-radius:999px;padding:4px 12px 4px 8px;font-size:16px;font-weight:700;cursor:pointer;background:#fff;color:var(--ink)}
+.pchk label:has(input:checked){border-color:var(--ink);background:#f6f1e6}
+.pchk input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--ink)}
+.pchk i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.poibar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.poibar .btn{min-height:40px;padding:0 16px;font-size:15px}
 </style>
 </head>
 <body>
@@ -531,9 +549,8 @@ input,select,textarea{border-width:2px}
     <div class="lwrap">
       <div>
         <div id="lmap" class="lmap" role="region" aria-label="林口區與龜山 A8、A7 生活圈地圖"></div>
-        <div class="legend"><span><i style="background:#8e5fc7"></i>機場捷運</span><span><i style="background:#9a9184"></i>國道1號</span><span><i style="background:var(--acc)"></i>主力服務區</span><span><i style="background:#c0392b"></i>我的店</span></div>
-        <p class="tilewarn" id="tilewarn">目前的預覽環境載不到底圖，正式網站上會顯示完整地圖與所有路名。</p>
-        <p class="mnote">生活圈範圍為沿主要道路的概略劃分，分區名稱參考樂居。參考房價為樂居近一年成交均價（2026 年 12 月查詢），會隨市場變動，實際以成交為準。</p>
+        <div class="legend"><span><i style="background:#8e5fc7"></i>機場捷運</span><span><i style="background:var(--acc)"></i>主力服務區</span><span><i style="background:#c0392b"></i>我的店</span></div>
+        <p class="mnote">生活圈範圍與名稱來自樂居生活圈地圖（2026 年 12 月取得）。參考房價為樂居近一年成交均價（2026 年 12 月查詢），會隨市場變動，實際以成交為準。</p>
       </div>
       <div>
         <div class="zcard" id="zcard" aria-live="polite"></div>
@@ -830,13 +847,12 @@ input,select,textarea{border-width:2px}
     <div class="lwrap">
       <div>
         <div id="smap" class="lmap" role="region" aria-label="林口、A8、A7 學區地圖"></div>
-        <p class="mnote">地圖上的界線是「里」的概略範圍，實際學區以戶籍地址與教育局公告為準。</p>
+        <p class="mnote">里界為內政部國土測繪中心 2026 年 11 月最新版，實際學區以戶籍地址與教育局公告為準。</p>
       </div>
       <div>
         <div class="zcard" id="scard" aria-live="polite"></div>
       </div>
     </div>
-    <details class="panel newjh"><summary>林口 2026 年 7 月起新里名的國中學區（文湖、頭湖、力行、新林里）</summary><div id="snew"></div></details>
     <p class="src" id="ssrc"></p>
   </div>
 </section>
@@ -844,23 +860,15 @@ input,select,textarea{border-width:2px}
   <div class="wrap">
     <h2>商圈地圖</h2>
     <p class="sub">林口、A8、A7 的主要商圈範圍與代表店家。下面可以挑分類，直接在地圖上看附近的超市、醫院、公園在哪裡。</p>
-    <div class="mopts"><div class="zchips" id="bchips"></div></div>
+    <div class="mopts"><div class="zchips" id="bchips"></div><div class="poiopts"><b>生活機能：</b><div class="pchk" id="pchk"></div></div><div class="poibar"><button type="button" class="btn ghost" id="p-re" hidden>在目前畫面範圍重新搜尋</button><span class="hint" id="p-st"></span></div></div>
     <div class="lwrap">
       <div>
         <div id="bmap" class="lmap" role="region" aria-label="商圈地圖"></div>
-        <p class="mnote">商圈範圍為沿主要道路的概略劃分。</p>
+        <p class="mnote">商圈範圍依樂居生活圈界線；勾選的生活機能點位來自 Google 地圖，一次最多顯示 20 筆，放大地圖後按「在目前畫面範圍重新搜尋」可以看更多。</p>
       </div>
       <div>
         <div class="zcard" id="bcard" aria-live="polite"></div>
       </div>
-    </div>
-    <div class="panel poi">
-      <h3>生活機能點位</h3>
-      <p class="hint" style="margin-top:4px">先選地點，再選要找什麼。地圖上的店家位置來自 Google 地圖。</p>
-      <div class="zchips" id="pc-at" style="margin:14px 0 8px"></div>
-      <div class="zchips" id="pc-cat"></div>
-      <div class="poimap"><iframe id="pc-map" title="生活機能點位地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-      <div class="form-act" style="margin-top:12px"><a class="btn ghost" id="pc-open" target="_blank" rel="noopener">在 Google 地圖開啟</a><a class="btn line" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener">LINE 問我這一區</a></div>
     </div>
   </div>
 </section>
@@ -872,7 +880,7 @@ input,select,textarea{border-width:2px}
     <div class="lwrap">
       <div>
         <div id="fmap" class="lmap" role="region" aria-label="重大建設地圖"></div>
-        <p class="mnote">地圖上的位置為示意，點標記看內容。</p>
+        <p class="mnote">標記位置依新聞與官方資料所述地點標示，點標記看內容。</p>
       </div>
       <div class="tline" id="ftl"></div>
     </div>
@@ -958,7 +966,6 @@ input,select,textarea{border-width:2px}
 </footer>
 
 <a class="fab" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener" aria-label="加 LINE 諮詢"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M20 10c-6.6 0-12 4.2-12 9.4 0 4.6 4.2 8.5 9.9 9.2l-.7 3.4 5-3.5c5.4-.8 9.8-4.5 9.8-9.1C32 14.2 26.6 10 20 10z" fill="#06c755"/></svg><span>LINE 諮詢</span></a>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>/* 每 5 分鐘換一次網址，避免手機/電腦一直用舊的物件資料 */document.write('<script src="listings.js?t='+Math.floor(Date.now()/300000)+'"><\/script>')</script>
 <script src="data/market.js"></script>
 <script src="data/leju.js"></script>
@@ -1175,10 +1182,11 @@ $('cmpt').addEventListener('click',e=>{if(e.target.closest('a[href^="#p-"]'))$('
 
 <script>
 {
-const ZONES=[{"id": "sanjing", "n": "三井Outlet生活圈（A9）", "m": 1, "p": [[25.07648, 121.35317], [25.07709, 121.36666], [25.07035, 121.37003], [25.06643, 121.3734], [25.06643, 121.35587], [25.06913, 121.35317]], "d": "機捷 A9 林口站、三井 Outlet 一帶，緊鄰國道1號林口交流道，通勤與購物最方便，新大樓集中。", "sch": "麗林國小", "pr": 62}, {"id": "jlf", "n": "林口家樂福生活圈", "m": 0, "p": [[25.08261, 121.35587], [25.09118, 121.36126], [25.09241, 121.37745], [25.08261, 121.38014], [25.07403, 121.37475], [25.07035, 121.37003], [25.07709, 121.36666], [25.07648, 121.35317]], "d": "林口新市鎮中心，國家檔案館、林口國民運動中心周邊，生活機能最成熟，大樓社區最多。", "sch": "林口國中", "pr": 57}, {"id": "old", "n": "林口舊市區生活圈", "m": 0, "p": [[25.09241, 121.37745], [25.09241, 121.39228], [25.08261, 121.39633], [25.07403, 121.39228], [25.07403, 121.38284], [25.08261, 121.38014]], "d": "竹林山觀音寺、中山路與中正路一帶，傳統市場與在地小吃多，以公寓、華廈為主。", "sch": "", "pr": 47}, {"id": "nanshi", "n": "南勢生活圈", "m": 0, "p": [[25.08261, 121.33833], [25.08261, 121.35587], [25.07648, 121.35317], [25.06913, 121.35317], [25.06643, 121.35587], [25.06545, 121.34508], [25.06913, 121.33833]], "d": "三井 Outlet 西北側，透天與華廈為主的低密度住宅區，離 A9 站不遠。", "sch": "南勢國小", "pr": 53}, {"id": "liyuan", "n": "麗園國小生活圈", "m": 0, "p": [[25.07035, 121.37003], [25.07403, 121.37475], [25.07403, 121.38284], [25.07403, 121.39228], [25.06913, 121.39633], [25.05933, 121.39228], [25.06545, 121.38284], [25.06643, 121.37475], [25.06643, 121.3734]], "d": "三井 Outlet 東側、國道1號北邊，物件較少，總價相對親民。", "sch": "麗園國小", "pr": 28}, {"id": "g1", "n": "林口工一重劃區", "m": 0, "p": [[25.09853, 121.33833], [25.10098, 121.36126], [25.09118, 121.36126], [25.08261, 121.35587], [25.08261, 121.33833]], "d": "林口北段的工一重劃區，新北國際AI+智慧園區所在，新建案陸續推出。", "sch": "", "pr": null}, {"id": "north", "n": "北側生活圈", "m": 0, "p": [[25.10098, 121.36126], [25.10221, 121.39093], [25.09241, 121.39228], [25.09241, 121.37745], [25.09118, 121.36126]], "d": "林口新市鎮北段，社區安靜，往下福、頂福方向。", "sch": "", "pr": null}, {"id": "cg", "n": "長庚生活圈（含 A8）", "m": 1, "p": [[25.06545, 121.34508], [25.06643, 121.35587], [25.06643, 121.37475], [25.06545, 121.38284], [25.05443, 121.38689], [25.04462, 121.38621], [25.03813, 121.38999], [25.03482, 121.38284], [25.03727, 121.36666], [25.04707, 121.35587], [25.05688, 121.34777]], "d": "國道1號以南、文化一至三路一帶，往林口長庚醫院與機捷 A8 長庚醫院站，醫護與通勤族租買需求穩定。", "sch": "", "pr": null}, {"id": "a7ls", "n": "A7・樂善國小商圈", "m": 1, "p": [[25.05443, 121.38689], [25.05933, 121.39228], [25.05749, 121.39633], [25.04952, 121.39633], [25.0483, 121.38824]], "d": "以樂善國小為核心，超市、早餐店、親子餐廳齊全，安靜適合家庭自住。", "sch": "樂善國小", "pr": 42}, {"id": "a7post", "n": "A7・郵政物流商圈", "m": 1, "p": [[25.05749, 121.39633], [25.05626, 121.39903], [25.04952, 121.40712], [25.04585, 121.40172], [25.04952, 121.39633]], "d": "鄰近中華郵政物流園區，產業與辦公人口帶動周邊商業。", "sch": "", "pr": 47}, {"id": "a7cbd", "n": "A7・中心商業區商圈", "m": 1, "p": [[25.0483, 121.38824], [25.04952, 121.39633], [25.04585, 121.40172], [25.03972, 121.4024], [25.0385, 121.39228], [25.04462, 121.38621]], "d": "A7 重劃區中段，文化一路往文桃路一帶，商店與餐飲最集中。", "sch": "", "pr": 43}, {"id": "a7wq", "n": "A7・文青國小商圈", "m": 1, "p": [[25.04585, 121.40172], [25.04952, 121.40712], [25.03727, 121.40914], [25.03972, 121.4024]], "d": "文青國小周邊，咖啡館、小餐廳多，社區氛圍濃。我的店就在文青國小正對面。", "sch": "文青國小", "pr": 50}, {"id": "a7ntsu", "n": "A7・體育大學商圈", "m": 1, "p": [[25.03813, 121.38999], [25.0385, 121.39228], [25.03972, 121.4024], [25.03727, 121.40914], [25.02992, 121.40982], [25.0287, 121.39903]], "d": "機捷 A7 體育大學站出口周邊，最早成形的生活圈，搭機捷直達台北與機場。", "sch": "", "pr": 41}];
+/* 生活圈範圍：樂居地圖 API 原始座標（2026-12-10 取得） */
+const ZONES=[{"id": "sanjing", "n": "三井Outlet生活圈（A9）", "m": 1, "p": [[25.075981, 121.363891], [25.073671, 121.366867], [25.069545, 121.371306], [25.068752, 121.370254], [25.067974, 121.369221], [25.067261, 121.368894], [25.066582, 121.368581], [25.065624, 121.368543], [25.065447, 121.364386], [25.065378, 121.363054], [25.06538, 121.361748], [25.06537, 121.360078], [25.065391, 121.358441], [25.065447, 121.356866], [25.06558, 121.355078], [25.066489, 121.355294], [25.066965, 121.355425], [25.067396, 121.355583], [25.068746, 121.356215], [25.070437, 121.357342]], "d": "機捷 A9 林口站、三井 Outlet 一帶，緊鄰國道1號林口交流道，通勤與購物最方便，新大樓集中。", "sch": "麗林國小", "pr": 62}, {"id": "jlf", "n": "林口家樂福生活圈", "m": 0, "p": [[25.086898, 121.374055], [25.084161, 121.377112], [25.080868, 121.38297], [25.077334, 121.380635], [25.074478, 121.377652], [25.069646, 121.371195], [25.073762, 121.366782], [25.075912, 121.363963], [25.080874, 121.368984]], "d": "林口新市鎮中心，國家檔案館、林口國民運動中心周邊，生活機能最成熟，大樓社區最多。", "sch": "林口國中", "pr": 57}, {"id": "old", "n": "林口舊市區生活圈", "m": 0, "p": [[25.073297, 121.375971], [25.071775, 121.378488], [25.071508, 121.383793], [25.069814, 121.385471], [25.067872, 121.388393], [25.067743, 121.390093], [25.073137, 121.396193], [25.072682, 121.396942], [25.06845, 121.395346], [25.067903, 121.398905], [25.07476, 121.399462], [25.076559, 121.401331], [25.079597, 121.397227], [25.080065, 121.397766], [25.08371, 121.395863], [25.084565, 121.392846], [25.086375, 121.392619], [25.088705, 121.387506], [25.077314, 121.380718]], "d": "竹林山觀音寺、中山路與中正路一帶，傳統市場與在地小吃多，以公寓、華廈為主。", "sch": "", "pr": 47}, {"id": "nanshi", "n": "南勢生活圈", "m": 0, "p": [[25.075983, 121.363877], [25.078336, 121.359672], [25.078917, 121.358013], [25.072811, 121.353916], [25.07051, 121.35404], [25.068816, 121.354394], [25.067755, 121.354686], [25.067435, 121.355612], [25.068745, 121.356212], [25.070446, 121.35735]], "d": "三井 Outlet 西北側，透天與華廈為主的低密度住宅區，離 A9 站不遠。", "sch": "南勢國小", "pr": 53}, {"id": "liyuan", "n": "麗園國小生活圈", "m": 0, "p": [[25.073171, 121.376109], [25.071739, 121.378489], [25.071112, 121.378539], [25.069766, 121.382875], [25.068477, 121.382252], [25.067546, 121.383323], [25.064969, 121.382485], [25.066399, 121.377675], [25.066512, 121.376077], [25.065617, 121.368544], [25.066575, 121.368576], [25.067967, 121.369221]], "d": "三井 Outlet 東側、國道1號北邊，物件較少，總價相對親民。", "sch": "麗園國小", "pr": 28}, {"id": "g1", "n": "林口工一重劃區", "m": 0, "p": [[25.080444, 121.367611], [25.080487, 121.365607], [25.082527, 121.365136], [25.082491, 121.364859], [25.083312, 121.364603], [25.084114, 121.363591], [25.084337, 121.362261], [25.085846, 121.358014], [25.086981, 121.359251], [25.088167, 121.35962], [25.088394, 121.361751], [25.088427, 121.363439], [25.090085, 121.359268], [25.091454, 121.358038], [25.093045, 121.35723], [25.094091, 121.360559], [25.094031, 121.361133], [25.092786, 121.363731], [25.092637, 121.36582], [25.092605, 121.367338], [25.092156, 121.368294], [25.091424, 121.369721], [25.090759, 121.369462], [25.090511, 121.369777], [25.089907, 121.369512], [25.08972, 121.369751], [25.089899, 121.370469], [25.089783, 121.370677], [25.089652, 121.370729], [25.089391, 121.370979], [25.089472, 121.371049], [25.089172, 121.3713], [25.088827, 121.37132], [25.088747, 121.371389], [25.088613, 121.371442], [25.088449, 121.371673], [25.088331, 121.371568], [25.088144, 121.372188], [25.087896, 121.372609], [25.087658, 121.372622], [25.087751, 121.372799], [25.087656, 121.372924], [25.087699, 121.372955], [25.087453, 121.373353], [25.087428, 121.373736], [25.087338, 121.373881], [25.087075, 121.37418], [25.085721, 121.373087], [25.08376, 121.371388], [25.079883, 121.367939]], "d": "林口北段的工一重劃區，新北國際AI+智慧園區所在，新建案陸續推出。", "sch": "", "pr": null}, {"id": "north", "n": "北側生活圈", "m": 0, "p": [[25.094019, 121.378912], [25.088703, 121.387555], [25.080916, 121.382968], [25.084184, 121.377142], [25.086879, 121.374049]], "d": "林口新市鎮北段，社區安靜，往下福、頂福方向。", "sch": "", "pr": null}, {"id": "cg", "n": "長庚生活圈（含 A8）", "m": 1, "p": [[25.064688, 121.355167], [25.063095, 121.354848], [25.059749, 121.353352], [25.058081, 121.354086], [25.057033, 121.352935], [25.055944, 121.352413], [25.050698, 121.353057], [25.050408, 121.348852], [25.044543, 121.349211], [25.045225, 121.350635], [25.045984, 121.355957], [25.042624, 121.353962], [25.04041, 121.353642], [25.045589, 121.35805], [25.048203, 121.359127], [25.049323, 121.359059], [25.049758, 121.365879], [25.046668, 121.366653], [25.047313, 121.369594], [25.050158, 121.370951], [25.054916, 121.376292], [25.061163, 121.370317], [25.063254, 121.368893], [25.064946, 121.368683]], "d": "國道1號以南、文化一至三路一帶，往林口長庚醫院與機捷 A8 長庚醫院站，醫護與通勤族租買需求穩定。", "sch": "", "pr": null}, {"id": "a7ls", "n": "A7・樂善國小商圈", "m": 1, "p": [[25.051168, 121.38045], [25.050635, 121.381235], [25.050124, 121.382179], [25.049716, 121.383074], [25.04916, 121.384521], [25.050457, 121.385649], [25.051496, 121.386538], [25.052516, 121.387319], [25.052126, 121.385759], [25.052366, 121.384854], [25.052535, 121.384101], [25.053265, 121.385271], [25.053694, 121.385493], [25.054272, 121.386169], [25.05461, 121.386084], [25.054949, 121.386153], [25.055048, 121.386646], [25.055499, 121.386413], [25.055439, 121.385103], [25.056507, 121.38397], [25.057028, 121.383056], [25.057589, 121.382325], [25.056901, 121.379933], [25.056536, 121.378749], [25.054971, 121.37952], [25.053125, 121.380504], [25.052711, 121.381053], [25.051629, 121.38073], [25.05185, 121.380007], [25.05165, 121.37982]], "d": "以樂善國小為核心，超市、早餐店、親子餐廳齊全，安靜適合家庭自住。", "sch": "樂善國小", "pr": 42}, {"id": "a7post", "n": "A7・郵政物流商圈", "m": 1, "p": [[25.049139, 121.384578], [25.048257, 121.387666], [25.047766, 121.389685], [25.047227, 121.392137], [25.046754, 121.394044], [25.046558, 121.394785], [25.046322, 121.395337], [25.045909, 121.395959], [25.045794, 121.396099], [25.045089, 121.396812], [25.044419, 121.397549], [25.044261, 121.397677], [25.04405, 121.398101], [25.04426, 121.399071], [25.044417, 121.399854], [25.0446, 121.400333], [25.045107, 121.399522], [25.045229, 121.399603], [25.045689, 121.399437], [25.045761, 121.399133], [25.045699, 121.398834], [25.046331, 121.398221], [25.046008, 121.397572], [25.046456, 121.397396], [25.046609, 121.397292], [25.046965, 121.396872], [25.047411, 121.395543], [25.047331, 121.395237], [25.047263, 121.394534], [25.047036, 121.393944], [25.047032, 121.393491], [25.047227, 121.393479], [25.047359, 121.393625], [25.047461, 121.393872], [25.04763, 121.393938], [25.047708, 121.394157], [25.047906, 121.394396], [25.048154, 121.394492], [25.048417, 121.394484], [25.048656, 121.394259], [25.049164, 121.393939], [25.050104, 121.394024], [25.050125, 121.39411], [25.049679, 121.394922], [25.049652, 121.395092], [25.049395, 121.39561], [25.049278, 121.396379], [25.049286, 121.396518], [25.049346, 121.396632], [25.049503, 121.396693], [25.049614, 121.396687], [25.049731, 121.396647], [25.049795, 121.396555], [25.049902, 121.396236], [25.050033, 121.396064], [25.050335, 121.395892], [25.050669, 121.395627], [25.051312, 121.395235], [25.051576, 121.395168], [25.051796, 121.394862], [25.051854, 121.394561], [25.051932, 121.393614], [25.052205, 121.393564], [25.052457, 121.394161], [25.053368, 121.394205], [25.053583, 121.393971], [25.053703, 121.393366], [25.053888, 121.392699], [25.053899, 121.391906], [25.053879, 121.391165], [25.053737, 121.390829], [25.053188, 121.390826], [25.053134, 121.390288], [25.053049, 121.389556], [25.053514, 121.389496], [25.05354, 121.389149], [25.05333, 121.388556], [25.053026, 121.387898]], "d": "鄰近中華郵政物流園區，產業與辦公人口帶動周邊商業。", "sch": "", "pr": 47}, {"id": "a7cbd", "n": "A7・中心商業區商圈", "m": 1, "p": [[25.049914, 121.381986], [25.049439, 121.383061], [25.048872, 121.384583], [25.048552, 121.385082], [25.048341, 121.385294], [25.048099, 121.385465], [25.047925, 121.385556], [25.047362, 121.385694], [25.046361, 121.385573], [25.042102, 121.38533], [25.038499, 121.385146], [25.038525, 121.384587], [25.038654, 121.384405], [25.040291, 121.383813], [25.040488, 121.38376], [25.042138, 121.38366], [25.046553, 121.383776], [25.0471, 121.382497], [25.047778, 121.381253], [25.046937, 121.380392], [25.046507, 121.380699], [25.04554, 121.37933], [25.045629, 121.378759], [25.046141, 121.378044], [25.046376, 121.377825]], "d": "A7 重劃區中段，文化一路往文桃路一帶，商店與餐飲最集中。", "sch": "", "pr": 43}, {"id": "a7wq", "n": "A7・文青國小商圈", "m": 1, "p": [[25.047434, 121.385923], [25.047686, 121.386001], [25.047809, 121.386064], [25.047924, 121.386149], [25.048033, 121.386263], [25.048118, 121.386403], [25.048176, 121.386565], [25.048204, 121.386722], [25.048209, 121.387015], [25.048054, 121.387581], [25.046469, 121.394187], [25.046274, 121.394842], [25.046001, 121.395389], [25.045607, 121.395973], [25.044669, 121.39697], [25.044296, 121.397481], [25.043975, 121.398138], [25.043821, 121.39727], [25.044226, 121.396167], [25.044456, 121.395663], [25.04493, 121.394624], [25.04522, 121.393963], [25.045129, 121.39364], [25.044381, 121.393365], [25.044438, 121.393104], [25.044196, 121.392368], [25.044004, 121.391943], [25.043851, 121.391897], [25.043424, 121.391127], [25.043734, 121.390488], [25.044082, 121.388817], [25.044048, 121.388538], [25.043892, 121.38846], [25.043808, 121.387987], [25.043615, 121.387656], [25.043545, 121.387429], [25.043571, 121.387356], [25.044154, 121.386822], [25.044395, 121.386833], [25.04445, 121.385709]], "d": "文青國小周邊，咖啡館、小餐廳多，社區氛圍濃。我的店就在文青國小正對面。", "sch": "文青國小", "pr": 50}, {"id": "a7ntsu", "n": "A7・體育大學商圈", "m": 1, "p": [[25.042438, 121.386578], [25.042431, 121.38729], [25.04227, 121.388482], [25.042471, 121.388843], [25.041431, 121.39052], [25.040681, 121.389926], [25.039958, 121.390553], [25.039841, 121.390955], [25.040404, 121.391761], [25.040592, 121.392464], [25.040943, 121.39267], [25.040949, 121.394261], [25.040992, 121.3947], [25.040643, 121.394754], [25.040418, 121.394621], [25.039843, 121.394592], [25.039233, 121.394254], [25.038067, 121.394156], [25.037925, 121.39412], [25.03788, 121.394024], [25.037872, 121.393177], [25.037819, 121.392887], [25.037975, 121.39259], [25.03837, 121.392448], [25.03853, 121.391986], [25.038705, 121.391655], [25.038326, 121.391462], [25.038125, 121.390759], [25.037829, 121.3903], [25.037935, 121.389675], [25.037928, 121.389363], [25.037732, 121.389302], [25.037728, 121.388692], [25.037978, 121.388257], [25.038297, 121.387914], [25.038393, 121.386914], [25.037942, 121.3867], [25.037847, 121.386433], [25.0379, 121.386099], [25.037247, 121.385538], [25.036817, 121.385465], [25.036824, 121.385293], [25.043188, 121.38562]], "d": "機捷 A7 體育大學站出口周邊，最早成形的生活圈，搭機捷直達台北與機場。", "sch": "", "pr": 41}];
 /* 車站座標：維基百科（2026-12-10 校正，A8/A7 原本位置有誤） */
 const STATIONS=[{"c": "A9", "n": "林口站", "p": [25.06556, 121.36111]}, {"c": "A8", "n": "長庚醫院站", "p": [25.0605, 121.37075]}, {"c": "A7", "n": "體育大學站", "p": [25.04111, 121.38528]}];
-const HWY=[[25.06116, 121.33159], [25.06545, 121.34508], [25.06643, 121.35587], [25.06643, 121.37475], [25.06545, 121.38284], [25.05933, 121.39228], [25.05626, 121.39903], [25.05749, 121.40982], [25.06423, 121.4287], [25.07158, 121.45567]];const MRT=[[25.07158, 121.3208], [25.06729, 121.33833], [25.06556, 121.36111], [25.0605, 121.37075], [25.0515, 121.3792], [25.04111, 121.38528], [25.0352, 121.3965], [25.0305, 121.4150]];const SHOP=[25.04279, 121.40172];
+const HWY=[[25.06116, 121.33159], [25.06545, 121.34508], [25.06643, 121.35587], [25.06643, 121.37475], [25.06545, 121.38284], [25.05933, 121.39228], [25.05626, 121.39903], [25.05749, 121.40982], [25.06423, 121.4287], [25.07158, 121.45567]];const MRT=[[25.07158, 121.3208], [25.06729, 121.33833], [25.06556, 121.36111], [25.0605, 121.37075], [25.0515, 121.3792], [25.04111, 121.38528], [25.0352, 121.3965], [25.0305, 121.4150]];const SHOP=[25.0462408, 121.391317];
 const LIST=(window.LISTINGS||[]).map((x,i)=>Object.assign({},x,{t:x.title,p:x.price,u:x.f==='售'?'萬':'萬/月',r:x.layout,fl:x.floor,k:x.type,s:i+1,a:''}));
 const STEPS=[['需求諮詢','預算、區域、生活習慣，先做貸款試算'],['帶看物件','附實價登錄與屋況重點'],['議價斡旋','依成交行情出價，守住底線'],['簽約履保','代書與履約保證全程說明'],['交屋點交','設備逐項確認，安心入住']];
 const VOICES=[
@@ -1194,6 +1202,35 @@ document.getElementById('stores').innerHTML=STORES.map(g=>`<div class="brand"><h
 const fmt=n=>n.toLocaleString('zh-TW');
 const $=id=>document.getElementById(id);
 
+/* ---- Google 地圖共用工具：金鑰放在 config.js 的 SITE.gmap ---- */
+const GKEY=(window.SITE&&window.SITE.gmap)||'';
+const gmReady=new Promise(res=>{if(!GKEY){res(null);return}window._gmReady=()=>res(window.google);const sc=document.createElement('script');sc.async=true;sc.onerror=()=>res(null);
+  sc.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(GKEY)+'&v=weekly&language=zh-TW&region=TW&loading=async&callback=_gmReady';document.head.appendChild(sc)});
+window.gm_authFailure=()=>document.querySelectorAll('.lmap').forEach(el=>{el.innerHTML='<p class="nokey">地圖暫時無法顯示（金鑰設定問題），請稍後再試或直接 LINE 我。</p>'});
+let GLbl=null;
+const gm={
+  ll:p=>({lat:p[0],lng:p[1]}),
+  map:id=>new google.maps.Map($(id),{center:{lat:25.055,lng:121.375},zoom:13,gestureHandling:'cooperative',mapTypeControl:false,streetViewControl:false,clickableIcons:true}),
+  noKey:id=>{$(id).innerHTML='<p class="nokey">Google 地圖載入中斷，請重新整理頁面；或直接 LINE 我。</p>'},
+  base:m=>{new google.maps.Polyline({path:MRT.map(gm.ll),strokeColor:'#8e5fc7',strokeWeight:5,strokeOpacity:.85,map:m,clickable:false,zIndex:5});
+    return STATIONS.map(st=>gm.label(m,st.p,`<span class="gst">${st.c} ${st.n}</span>`,null,'left'))},
+  poly:(m,rings,o,onClick)=>{const pg=new google.maps.Polygon(Object.assign({paths:rings.map(r=>r.map(gm.ll)),map:m,strokeColor:'#ffffff',strokeWeight:1.5,fillOpacity:.3},o));if(onClick)pg.addListener('click',onClick);return pg},
+  bounds:list=>{const b=new google.maps.LatLngBounds();list.forEach(x=>{if(!x)return;if(x.getPaths)x.getPaths().forEach(path=>path.forEach(pt=>b.extend(pt)));else if(x.getPosition)b.extend(x.getPosition());else if(Array.isArray(x))b.extend(gm.ll(x))});return b},
+  fit:(m,b,maxZ)=>{m.fitBounds(b,24);google.maps.event.addListenerOnce(m,'idle',()=>{if(maxZ&&m.getZoom()>maxZ)m.setZoom(maxZ)})},
+  cen:ring=>{let a=0,x=0,y=0;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const f=ring[j][1]*ring[i][0]-ring[i][1]*ring[j][0];a+=f;x+=(ring[j][1]+ring[i][1])*f;y+=(ring[j][0]+ring[i][0])*f}
+    if(Math.abs(a)<1e-12)return ring[0];return [y/(3*a),x/(3*a)]},
+  label:(m,p,html,onClick,anchor)=>{if(!GLbl){GLbl=class extends google.maps.OverlayView{
+      constructor(m,p,html,onClick,anchor){super();this.p=new google.maps.LatLng(p[0],p[1]);this.div=document.createElement('div');this.div.className='glbl';if(anchor==='left')this.div.style.transform='translate(0,-50%)';this.div.innerHTML=html;
+        if(onClick){this.div.style.cursor='pointer';this.div.addEventListener('click',e=>{e.stopPropagation();onClick(this)})}this.setMap(m)}
+      onAdd(){this.getPanes().overlayMouseTarget.appendChild(this.div)}
+      draw(){const pt=this.getProjection().fromLatLngToDivPixel(this.p);if(pt){this.div.style.left=pt.x+'px';this.div.style.top=pt.y+'px'}}
+      onRemove(){this.div.remove()}
+      getPosition(){return this.p}
+      setHTML(h){this.div.innerHTML=h}}}
+    return new GLbl(m,p,html,onClick,anchor)},
+  zoomCls:(m,id,rules)=>{const f=()=>{const z=m.getZoom();Object.entries(rules).forEach(([c,t])=>$(id).classList.toggle(c,z<t))};m.addListener('zoom_changed',f);f()}
+};
+window._shows=window._shows||{};
 $('c-area').innerHTML=ZONES.map(x=>`<option>${x.n}</option>`).join('')+'<option>其他區域</option>';
 {
   const card=$('zcard'),chips=$('zchips');
@@ -1202,42 +1239,31 @@ $('c-area').innerHTML=ZONES.map(x=>`<option>${x.n}</option>`).join('')+'<option>
   const cen=z=>[z.p.reduce((s,q)=>s+q[0],0)/z.p.length,z.p.reduce((s,q)=>s+q[1],0)/z.p.length];
   const near=z=>{const c=cen(z);let best=null;STATIONS.forEach(st=>{const d=hav(c,st.p);if(!best||d<best.d)best={d,st}});return best};
   chips.innerHTML=ZONES.map(z=>`<button type="button" class="zchip${z.m?' main':''}" data-id="${z.id}" aria-pressed="false">${z.n.replace('生活圈','').replace('商圈','')}</button>`).join('');
-  let map=null,polys={};
+  let map=null,polys={},cur='a7wq';
+  const short=n=>n.replace('生活圈','').replace('商圈','').replace('A7・','').replace('（含 A8）','').replace('（A9）','');
+  const sty=()=>{if(map)Object.entries(polys).forEach(([k,p])=>p.setOptions(k===cur?{strokeWeight:3,strokeColor:'#1c1915',fillOpacity:.45,zIndex:2}:{strokeWeight:1.5,strokeColor:'#ffffff',fillOpacity:.28,zIndex:1}))};
   const render=id=>{
-    const z=ZONES.find(x=>x.id===id);if(!z)return;
+    const z=ZONES.find(x=>x.id===id);if(!z)return;cur=id;
     chips.querySelectorAll('.zchip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.id===id));
-    const nb=near(z),c=cen(z);
+    const nb=near(z),c=gm.cen(z.p);
     const props=LIST.filter(x=>x.z===id);
     card.innerHTML=`<h3>${z.n}${z.m?'<span class="flag">主力</span>':''}</h3><p class="zd">${z.d}</p>
-      <dl class="zfacts"><dt>附近學校</dt><dd>${z.sch||'依地址而定'}<small>學區以戶籍地址與教育局公告為準</small></dd>
+      <dl class="zfacts"><dt>附近學校</dt><dd>${z.sch||'依地址而定'}<small>正確學區請看「學區」頁</small></dd>
       <dt>離捷運</dt><dd>距 ${nb.st.c} ${nb.st.n} 直線約 ${nb.d.toFixed(1)} 公里</dd>
       <dt>參考房價</dt><dd>${z.pr?`約 ${z.pr} 萬／坪<small>樂居近一年成交均價，2026 年 12 月查詢</small>`:'歡迎直接問我最新行情'}</dd></dl>
-      ${props.length?`<ul class="zprops">${props.map(x=>`<li><b>${x.t}</b><br><span>${x.u==='萬'?fmt(x.p):x.p} ${x.u}・${x.ping} 坪・${x.r}</span></li>`).join('')}</ul><p class="mnote" style="margin:-8px 0 14px">物件為示範資料</p>`:'<p class="mnote" style="margin:0 0 14px">這一區目前沒有刊登物件，可以請我幫你找。</p>'}
+      ${props.length?`<ul class="zprops">${props.map(x=>`<li><a href="#p-${x.id}" style="text-decoration:none"><b>${x.t}</b><br><span>${x.u==='萬'?fmt(x.p):x.p} ${x.u}・${x.ping} 坪・${x.r}</span></a></li>`).join('')}</ul>`:'<p class="mnote" style="margin:0 0 14px">這一區目前沒有刊登物件，可以請我幫你找。</p>'}
       <div class="zact"><a class="btn line" href="${LINE}" target="_blank" rel="noopener">找我問這區</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=${c[0].toFixed(5)},${c[1].toFixed(5)}" target="_blank" rel="noopener">用 Google 地圖開啟</a></div>`;
-    if(map){Object.entries(polys).forEach(([k,p])=>p.setStyle(k===id?{weight:3,color:'#26231f',fillOpacity:.5}:{weight:1.5,color:'#ffffff',fillOpacity:.32}));}
+    sty();
   };
-  chips.querySelectorAll('.zchip').forEach(b=>b.addEventListener('click',()=>{render(b.dataset.id);if(map)map.fitBounds(polys[b.dataset.id].getBounds(),{maxZoom:15,padding:[30,30]})}));
-  if(window.L){
-    map=L.map('lmap',{scrollWheelZoom:false,zoomSnap:.25}).setView([25.065,121.375],13);
-    let warned=false;
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).on('tileerror',()=>{if(!warned){warned=true;$('tilewarn').classList.add('on')}}).addTo(map);
-    L.polyline(HWY,{color:'#9a9184',weight:6,opacity:.7}).addTo(map);
-    ZONES.forEach(z=>{
-      const pg=L.polygon(z.p,{color:'#ffffff',weight:1.5,fillColor:z.m?'#e0b84a':'#c9bfae',fillOpacity:.32}).addTo(map);
-      pg.bindTooltip(z.n.replace('生活圈','').replace('商圈','').replace('A7・','').replace('（含 A8）','').replace('（A9）',''),{permanent:true,direction:'center',className:z.id.startsWith('a7')?'zl a7l':'zl'});
-      pg.on('click',()=>render(z.id));polys[z.id]=pg;
-    });
-    L.polyline(MRT,{color:'#8e5fc7',weight:5}).addTo(map);
-    STATIONS.forEach(st=>L.circleMarker(st.p,{radius:7,color:'#8e5fc7',weight:4,fillColor:'#fff',fillOpacity:1}).bindTooltip(`${st.c} ${st.n}`,{permanent:true,direction:'right',offset:[8,0],className:'stl'}).addTo(map));
-    L.circleMarker(SHOP,{radius:8,color:'#fff',weight:2,fillColor:'#c0392b',fillOpacity:1}).bindTooltip('永義房屋 A7重劃未來加盟店',{permanent:true,direction:'top',offset:[0,-8],className:'shopl'}).addTo(map);
-    const all=L.featureGroup(Object.values(polys));
-    const a7=L.featureGroup(ZONES.filter(z=>z.id.startsWith('a7')).map(z=>polys[z.id]));
-    map.fitBounds(all.getBounds(),{padding:[10,10]});
-    const lz=()=>map.getContainer().classList.toggle('lowz',map.getZoom()<14.5);map.on('zoomend',lz);lz();
-    let shown=false;window._mapShow=()=>{map.invalidateSize();if(!shown){shown=true;map.fitBounds(all.getBounds(),{padding:[10,10]})}};
-    $('v-all').addEventListener('click',()=>map.fitBounds(all.getBounds(),{padding:[10,10]}));
-    $('v-a7').addEventListener('click',()=>map.fitBounds(a7.getBounds(),{padding:[20,20]}));
-  }else{$('lmap').innerHTML='<p style="padding:20px">地圖載入失敗，請重新整理頁面。</p>'}
+  chips.querySelectorAll('.zchip').forEach(b=>b.addEventListener('click',()=>{render(b.dataset.id);if(map)gm.fit(map,gm.bounds([polys[b.dataset.id]]),16)}));
+  window._mapShow=()=>gmReady.then(g=>{if(!g){gm.noKey('lmap');return}if(map)return;
+    map=gm.map('lmap');gm.base(map);
+    ZONES.forEach(z=>{polys[z.id]=gm.poly(map,[z.p],{fillColor:z.m?'#e0b84a':'#8a8a8a'},()=>render(z.id));gm.label(map,gm.cen(z.p),`<span class="gz${z.id.startsWith('a7')?' a7':''}">${short(z.n)}</span>`,()=>render(z.id))});
+    gm.label(map,SHOP,'<span class="gshop">我的店</span>');
+    const all=gm.bounds(Object.values(polys)),a7=gm.bounds(ZONES.filter(z=>z.id.startsWith('a7')).map(z=>polys[z.id]));
+    gm.fit(map,all);gm.zoomCls(map,'lmap',{lowz:15});sty();
+    $('v-all').onclick=()=>gm.fit(map,all);$('v-a7').onclick=()=>gm.fit(map,a7);
+  });
   render('a7wq');
 }
 $('steps').innerHTML=STEPS.map(s=>`<li><i></i><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
@@ -1467,130 +1493,136 @@ copyBtn.addEventListener('click',async()=>{try{await navigator.clipboard.writeTe
   window._closeMenu=close;
 }
 
-/* ---- 共用地圖底圖 ---- */
-const TILE='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-const baseMap=id=>{const m=L.map(id,{scrollWheelZoom:false,zoomSnap:.25}).setView([25.06,121.375],13);
-  L.tileLayer(TILE,{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(m);
-  L.polyline(HWY,{color:'#9a9184',weight:6,opacity:.6}).addTo(m);L.polyline(MRT,{color:'#8e5fc7',weight:5}).addTo(m);
-  STATIONS.forEach(st=>L.circleMarker(st.p,{radius:7,color:'#8e5fc7',weight:4,fillColor:'#fff',fillOpacity:1}).bindTooltip(`${st.c} ${st.n}`,{permanent:true,direction:'right',offset:[8,0],className:'stl'}).addTo(m));
-  return m};
+/* ---- 地圖共用 ---- */
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LINEURL='https://line.me/ti/p/~a26013325';
 const gq=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 const propLi=xs=>xs.length?`<ul class="zprops">${xs.map(x=>`<li><a href="#p-${x.id}" style="text-decoration:none"><b>${x.title}</b><br><span>${x.f==='售'?fmt(x.price)+' 萬':x.price+' 萬/月'}・${x.ping} 坪・${x.layout}</span></a></li>`).join('')}</ul>`:'';
-window._shows=window._shows||{};
+let IW=null;const iw=(m,pos,html)=>{if(!IW)IW=new google.maps.InfoWindow();IW.setContent(`<div class="giw">${html}</div>`);IW.setPosition(pos);IW.open({map:m})};
 
 /* ---- 學區 ---- */
 {
-  const SC=window.SCHOOL||{v:[],newjh:[],src:[]};
-  const PAL=['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#42d4f4','#f032e6','#9a6324','#469990','#800000','#808000','#000075','#bfef45','#dcbeff','#ffd8b1','#aaffc3','#fabed4'];
+  const SC=window.SCHOOL||{v:[],src:[]};
+  const PAL=['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#42d4f4','#f032e6','#9a6324','#469990','#800000','#808000','#000075','#bfef45','#dcbeff','#ffd8b1','#aaffc3','#fabed4','#a9a9a9'];
   const names=m=>[...new Set(SC.v.map(v=>v[m]))].filter(n=>n!=='自由學區').sort((a,b)=>a.localeCompare(b,'zh-Hant'));
-  const COL={};names('es').forEach((n,i)=>COL[n]=PAL[i%PAL.length]);names('jh').forEach((n,i)=>COL[n]=['#4363d8','#e6194b','#3cb44b','#f58231','#911eb4'][i%5]);COL['自由學區']='#9e9e9e';
+  const COL={es:{},jh:{}};names('es').forEach((n,i)=>COL.es[n]=PAL[i%PAL.length]);names('jh').forEach((n,i)=>COL.jh[n]=['#4363d8','#e6194b','#3cb44b','#f58231','#911eb4','#42d4f4'][i%6]);COL.es['自由學區']=COL.jh['自由學區']='#9e9e9e';
   let mode='es',map=null,sel=null,pick=null;const polys=[];
   const card=$('scard'),chips=$('schips');
+  const TN=v=>v.t==='林口'?'新北市林口區':'桃園市龜山區';
   const lines=t=>t.split('｜').map(x=>`<i>${x}</i>`).join('');
   const inText=(v,n)=>(v.esd+v.jhd).includes(n.replace(/國中小$/,'').replace(/國[小中]$/,''));
   const props=f=>LIST.filter(x=>SCH(x).all.some(f));
-  const style=()=>polys.forEach(({v,pg})=>{const on=(!pick||v[mode]===pick)&&(!sel||sel===v);pg.setStyle({fillColor:COL[v[mode]],fillOpacity:pick||sel?(on?.6:.12):.45,color:sel===v?'#1c1915':'#fff',weight:sel===v?3:1.5});
-    pg.setTooltipContent(`${v.n}<br><small>${v[mode]}</small>`)});
+  const style=()=>polys.forEach(({v,pg,lb})=>{const on=(!pick||v[mode]===pick)&&(!sel||sel===v);
+    pg.setOptions({fillColor:COL[mode][v[mode]],fillOpacity:pick||sel?(on?.55:.1):.4,strokeColor:sel===v?'#1c1915':'#ffffff',strokeWeight:sel===v?3:1.5,zIndex:sel===v?2:1});
+    lb.setHTML(`<span class="gz">${v.n}<small>${v[mode]}</small></span>`)});
   const showV=v=>{sel=v;pick=null;chipsR();style();
     const xs=props(n=>inText(v,n));
-    card.innerHTML=`<h3>${v.t==='林口'?'新北市林口區':'桃園市龜山區'} ${v.n}</h3>
+    card.innerHTML=`<h3>${TN(v)} ${v.n}</h3>
       <dl class="slist"><div><dt>國小</dt><dd>${lines(v.esd)}</dd></div><div><dt>國中</dt><dd>${lines(v.jhd)}</dd></div></dl>
-      ${xs.length?'<p class="hint">這一區相關學區的物件：</p>'+propLi(xs):'<p class="mnote" style="margin:0 0 14px">目前沒有這個學區的刊登物件，可以請我幫你找。</p>'}
-      <div class="zact"><a class="btn line" href="${LINEURL}" target="_blank" rel="noopener">問我這個學區</a><a class="btn ghost" href="${gq((v.t==='林口'?'新北市林口區':'桃園市龜山區')+v.n)}" target="_blank" rel="noopener">用 Google 地圖看</a></div>`};
+      ${xs.length?'<p class="hint">相關學區的物件：</p>'+propLi(xs):'<p class="mnote" style="margin:0 0 14px">目前沒有這個學區的刊登物件，可以請我幫你找。</p>'}
+      <div class="zact"><a class="btn line" href="${LINEURL}" target="_blank" rel="noopener">問我這個學區</a><a class="btn ghost" href="${gq(TN(v)+v.n)}" target="_blank" rel="noopener">用 Google 地圖看</a></div>`};
   const showS=n=>{pick=n;sel=null;chipsR();style();
     const vs=SC.v.filter(v=>v[mode]===n);const xs=props(s=>s===n||s.replace('國中小','國小')===n.replace('國中小','國小'));
-    card.innerHTML=`<h3><span class="sdot" style="background:${COL[n]}"></span>${n}</h3>
-      <p class="zd">${n==='自由學區'?'這些里可以在幾所國中裡擇一就讀：':'主要學區（地圖上同色的里）：'}${vs.map(v=>v.n).join('、')}</p>
-      <p class="mnote">細到「鄰」的分法，點地圖上的里就能看到。</p>
+    card.innerHTML=`<h3><span class="sdot" style="background:${COL[mode][n]}"></span>${n}</h3>
+      <p class="zd">${n==='自由學區'?'這些里可以在幾所學校之間擇一就讀：':'主要學區（地圖上同色的里）：'}${vs.map(v=>v.n).join('、')}</p>
+      <p class="mnote">要看細到「鄰」的分法，請點地圖上的里。</p>
       ${xs.length?'<p class="hint" style="margin-top:12px">這個學區的物件：</p>'+propLi(xs):''}
-      <div class="zact" style="margin-top:14px">${n==='自由學區'?'':`<a class="btn ghost" href="${gq((vs[0]&&vs[0].t==='林口'?'新北市林口區 ':'桃園市龜山區 ')+n)}" target="_blank" rel="noopener">學校位置</a>`}<a class="btn line" href="${LINEURL}" target="_blank" rel="noopener">問我這個學區</a></div>`;
-    if(map&&vs.length)map.fitBounds(L.featureGroup(polys.filter(o=>vs.includes(o.v)).map(o=>o.pg)).getBounds(),{maxZoom:15,padding:[20,20]})};
+      <div class="zact" style="margin-top:14px">${n==='自由學區'?'':`<a class="btn ghost" href="${gq(TN(vs[0]||{})+' '+n)}" target="_blank" rel="noopener">學校位置</a>`}<a class="btn line" href="${LINEURL}" target="_blank" rel="noopener">問我這個學區</a></div>`;
+    if(map&&vs.length)gm.fit(map,gm.bounds(polys.filter(o=>vs.includes(o.v)).map(o=>o.pg)),15)};
   const chipsR=()=>{const ns=[...names(mode),...(SC.v.some(v=>v[mode]==='自由學區')?['自由學區']:[])];
-    chips.innerHTML=ns.map(n=>`<button type="button" class="zchip" data-s="${n}" aria-pressed="${pick===n}"><span class="sdot" style="background:${COL[n]}"></span>${n}</button>`).join('')};
+    chips.innerHTML=ns.map(n=>`<button type="button" class="zchip" data-s="${n}" aria-pressed="${pick===n}"><span class="sdot" style="background:${COL[mode][n]}"></span>${n}</button>`).join('')};
   chips.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)showS(b.dataset.s)});
-  const intro=()=>{card.innerHTML=`<h3>怎麼看</h3><p class="zd">① 上面切換「國小／國中」<br>② 點地圖上你家所在的里，看是哪間學校、哪幾鄰<br>③ 或點右邊的學校名稱，看它的學區範圍</p><p class="mnote" style="margin-top:10px">找房頁也可以直接用「學區」篩選物件。</p><div class="zact" style="margin-top:14px"><a class="btn solid" href="#listings">用學區找房</a></div>`};
-  const setMode=m=>{mode=m;$('sv-es').setAttribute('aria-pressed',m==='es');$('sv-jh').setAttribute('aria-pressed',m==='jh');pick=null;chipsR();style();if(sel)showV(sel);else intro()};
+  const intro=()=>{card.innerHTML=`<h3>怎麼看</h3><p class="zd">① 上面切換「國小／國中」<br>② 點地圖上你家所在的里，看是哪間學校、哪幾鄰<br>③ 或點上面的學校名稱，看它的學區範圍</p><p class="mnote" style="margin-top:10px">找房頁也可以直接用「學區」篩選物件。</p><div class="zact" style="margin-top:14px"><a class="btn solid" href="#listings">用學區找房</a></div>`};
+  const setMode=m=>{mode=m;$('sv-es').setAttribute('aria-pressed',m==='es');$('sv-jh').setAttribute('aria-pressed',m==='jh');pick=null;chipsR();if(map)style();if(sel)showV(sel);else intro()};
   $('sv-es').addEventListener('click',()=>setMode('es'));$('sv-jh').addEventListener('click',()=>setMode('jh'));
-  $('snew').innerHTML='<dl>'+SC.newjh.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')+'</dl><p class="mnote" style="margin-top:10px">林口區 2026 年 7 月 1 日起調整里界，115 學年度起國中學區依新里名。地圖仍用舊里界，若你的戶籍是新里名，以這張表為準。</p>';
-  $('ssrc').innerHTML='資料來源：'+SC.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('、')+`。里界為內政部村里界圖（2021 年版、簡化）。整理日期 ${SC.updated}，實際學區以教育局最新公告為準。`;
+  $('ssrc').innerHTML='資料來源：'+SC.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('、')+`。整理日期 ${SC.updated}，實際學區以教育局最新公告為準。`;
   chipsR();intro();
-  let all=null;
-  window._shows.school=()=>{if(!window.L)return;
-    if(!map){map=baseMap('smap');
-      SC.v.forEach(v=>{const pg=L.polygon(v.p.map(r=>[r]),{}).addTo(map);pg.bindTooltip('',{permanent:true,direction:'center',className:'vl'});pg.on('click',()=>showV(v));polys.push({v,pg})});
-      style();all=L.featureGroup(polys.map(o=>o.pg));
-      const lz=()=>map.getContainer().classList.toggle('lowz2',map.getZoom()<13.5);map.on('zoomend',lz);
-      document.querySelectorAll('[data-sv]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.sv;const g=k==='all'?all:L.featureGroup(polys.filter(o=>o.v.t===k).map(o=>o.pg));map.fitBounds(g.getBounds(),{padding:[10,10]})}));
-      map.invalidateSize();map.fitBounds(L.featureGroup(polys.filter(o=>o.v.t==='林口'||['文青里','樂善里','長庚里','文化里'].includes(o.v.n)).map(o=>o.pg)).getBounds(),{padding:[10,10]});lz();
-    }else map.invalidateSize()};
+  window._shows.school=()=>gmReady.then(g=>{if(!g){gm.noKey('smap');return}if(map)return;
+    map=gm.map('smap');
+    SC.v.forEach(v=>{const pg=gm.poly(map,v.p,{},()=>showV(v));let big=v.p[0];v.p.forEach(r=>{if(r.length>big.length)big=r});const lb=gm.label(map,gm.cen(big),'',()=>showV(v));polys.push({v,pg,lb})});
+    gm.base(map);style();
+    const grp=k=>gm.bounds(polys.filter(o=>k==='all'||o.v.t===k).map(o=>o.pg));
+    document.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>gm.fit(map,grp(b.dataset.sv)));
+    gm.fit(map,grp('all'));gm.zoomCls(map,'smap',{lowz2:13.5,lowz3:12.5});
+  });
 }
 
-/* ---- 商圈 ---- */
+/* ---- 商圈＋生活機能點位 ---- */
 {
-  const B=window.BIZ||{areas:[],cats:[]};
+  const B=window.BIZ||{areas:[]};
   const ZP=id=>(ZONES.find(z=>z.id===id)||{}).p;
-  let map=null;const polys={};
+  let map=null,stl=[];const polys={};
   const card=$('bcard'),chips=$('bchips');
   chips.innerHTML=B.areas.map(a=>`<button type="button" class="zchip" data-b="${a.id}" aria-pressed="false"><span class="sdot" style="background:${a.c}"></span>${a.n}</button>`).join('');
-  const zof=a=>a.id==='b-a8'?['cg']:[a.z,a.z2].filter(Boolean);
+  const zof=a=>[a.z,a.z2].filter(Boolean);
   const show=(id,fit)=>{const a=B.areas.find(x=>x.id===id);if(!a)return;
     chips.querySelectorAll('.zchip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.b===id));
-    Object.entries(polys).forEach(([k,ps])=>ps.forEach(p=>p.setStyle(k===id?{weight:3,color:'#1c1915',fillOpacity:.55}:{weight:2,color:'#fff',fillOpacity:.35})));
+    if(map)Object.entries(polys).forEach(([k,ps])=>ps.forEach(p=>p.setOptions(k===id?{strokeWeight:3,strokeColor:'#1c1915',fillOpacity:.4}:{strokeWeight:2,strokeColor:'#ffffff',fillOpacity:.25})));
     const xs=LIST.filter(x=>zof(a).includes(x.z));
     card.innerHTML=`<h3><span class="sdot" style="background:${a.c}"></span>${a.n}</h3><p class="zd">${a.d}</p>
       <p class="hint" style="margin-top:12px">代表地標（點了用 Google 地圖看）：</p><ul class="bk">${a.k.map(k=>`<li><a href="${gq(k)}" target="_blank" rel="noopener">${k} ›</a></li>`).join('')}</ul>
-      ${xs.length?'<p class="hint">這個商圈附近的物件：</p>'+propLi(xs):''}
-      <div class="zact"><a class="btn line" href="${LINEURL}" target="_blank" rel="noopener">問我這個商圈</a><button type="button" class="btn ghost" data-poi="${a.id}">看附近超市、醫院</button></div>`;
-    if(fit&&map)map.fitBounds(L.featureGroup(polys[id]).getBounds(),{maxZoom:16,padding:[30,30]})};
+      ${xs.length?'<p class="hint">這個商圈的物件：</p>'+propLi(xs):''}
+      <div class="zact"><a class="btn line" href="${LINEURL}" target="_blank" rel="noopener">問我這個商圈</a></div>`;
+    if(fit&&map)gm.fit(map,gm.bounds(polys[id]),16)};
   chips.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b)show(b.dataset.b,true)});
-  card.addEventListener('click',e=>{const b=e.target.closest('[data-poi]');if(b){setAt(b.dataset.poi);document.querySelector('.poi').scrollIntoView({behavior:'smooth'})}});
-  /* 生活機能點位：Google 地圖搜尋 */
-  let at=B.areas[0]&&B.areas[0].id,cat=B.cats[0]&&B.cats[0][1],loaded=false;
-  const q=()=>{const a=B.areas.find(x=>x.id===at);return cat+' near '+a.q};
-  const upd=()=>{$('pc-at').querySelectorAll('.zchip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.at===at));$('pc-cat').querySelectorAll('.zchip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.cat===cat));
-    $('pc-open').href='https://www.google.com/maps/search/'+encodeURIComponent(q());if(loaded)$('pc-map').src='https://maps.google.com/maps?q='+encodeURIComponent(q())+'&hl=zh-TW&z=15&output=embed'};
-  const setAt=id=>{at=id;upd()};
-  $('pc-at').innerHTML='<span class="hint" style="align-self:center;margin-right:4px">地點：</span>'+B.areas.map(a=>`<button type="button" class="zchip" data-at="${a.id}">${a.n.replace(' 商圈','').replace('商圈','')}</button>`).join('');
-  $('pc-cat').innerHTML='<span class="hint" style="align-self:center;margin-right:4px">找：</span>'+B.cats.map(([n,v])=>`<button type="button" class="zchip" data-cat="${v}">${n}</button>`).join('');
-  $('pc-at').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(b)setAt(b.dataset.at)});
-  $('pc-cat').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){cat=b.dataset.cat;upd()}});
-  upd();
-  window._shows.biz=()=>{if(!loaded){loaded=true;upd()}if(!window.L)return;
-    if(!map){map=baseMap('bmap');
-      B.areas.forEach(a=>{const rings=a.p?[a.p]:[ZP(a.z),ZP(a.z2)].filter(Boolean);polys[a.id]=rings.map(r=>{const pg=L.polygon(r,{color:'#fff',weight:2,fillColor:a.c,fillOpacity:.35}).addTo(map);pg.on('click',()=>show(a.id));return pg});
-        polys[a.id][0].bindTooltip(a.n,{permanent:true,direction:'center',className:'vl'})});
-      L.circleMarker(SHOP,{radius:8,color:'#fff',weight:2,fillColor:'#c0392b',fillOpacity:1}).bindTooltip('我的店',{direction:'top'}).addTo(map);
-      map.invalidateSize();map.fitBounds(L.featureGroup(Object.values(polys).flat()).getBounds(),{padding:[10,10]});
-    }else map.invalidateSize()};
-  show(B.areas[B.areas.length-2]&&B.areas[B.areas.length-2].id);
+  /* 生活機能：勾選後用 Google 地點搜尋目前畫面範圍 */
+  const CATS=[['sm','超市','#27ae60',['超市']],['hm','量販店','#117a65',['量販店']],['hp','醫院','#c0392b',['醫院']],['cl','診所','#e74c3c',['診所']],['ph','藥局','#d35400',['藥局']],['pk','公園','#58a55c',['公園']],
+    ['bk','銀行','#2471a3',['銀行']],['po','郵局','#1a5276',['郵局']],['sc','學校','#8e44ad',['國小','國中']],['mrt','捷運站','#8e5fc7',null],['gy','運動中心','#f39c12',['運動中心']],['mk','傳統市場','#a04000',['傳統市場']]];
+  const ICON={sm:'超',hm:'量',hp:'醫',cl:'診',ph:'藥',pk:'園',bk:'銀',po:'郵',sc:'學',gy:'運',mk:'市'};
+  $('pchk').innerHTML=CATS.map(([k,n,c])=>`<label><input type="checkbox" value="${k}"${k==='mrt'?' checked':''}><i style="background:${c}"></i>${n}</label>`).join('');
+  const on=new Set(['mrt']),layers={},cache={};let lastB='',Place=null;
+  const st=t=>{$('p-st').textContent=t};
+  const bstr=b=>{const n=b.getNorthEast(),s=b.getSouthWest();return [s.lat(),s.lng(),n.lat(),n.lng()].map(x=>x.toFixed(3)).join(',')};
+  const clear=k=>{(layers[k]||[]).forEach(o=>o.setMap(null));layers[k]=[]};
+  const load=async k=>{const cat=CATS.find(c=>c[0]===k);if(!map)return;clear(k);
+    if(k==='mrt'){stl.forEach(o=>o.setMap(map));return}
+    const b=map.getBounds();if(!b)return;const key=k+'|'+bstr(b);
+    try{
+      if(!Place)Place=(await google.maps.importLibrary('places')).Place;
+      if(!cache[key]){st('搜尋中…');let all=[];
+        for(const q of cat[3]){const r=await Place.searchByText({textQuery:q,fields:['displayName','location','formattedAddress','googleMapsURI'],locationRestriction:b,maxResultCount:20,language:'zh-TW',region:'tw'});all=all.concat(r.places||[])}
+        const seen=new Set();cache[key]=all.filter(p=>{if(seen.has(p.id))return false;seen.add(p.id);return true})}
+      if(!on.has(k))return;
+      layers[k]=cache[key].map(p=>{const pos=[p.location.lat(),p.location.lng()];return gm.label(map,pos,`<span class="gpoi" style="background:${cat[2]}" title="${esc(p.displayName)}">${ICON[k]}</span>`,()=>iw(map,p.location,`<b>${esc(p.displayName)}</b><p>${esc(p.formattedAddress||'')}</p><p><a href="${p.googleMapsURI}" target="_blank" rel="noopener">在 Google 地圖查看 ›</a></p>`))});
+      st(`顯示 ${[...on].filter(x=>x!=='mrt').map(x=>CATS.find(c=>c[0]===x)[1]+' '+((layers[x]||[]).length)+' 筆').join('、')}`);
+    }catch(e){st('生活機能點位暫時載不到（可能今天的查詢次數已滿），請稍後再試。');console.warn(e)}
+    lastB=bstr(b);$('p-re').hidden=true};
+  $('pchk').addEventListener('change',e=>{const k=e.target.value;if(e.target.checked){on.add(k);load(k)}else{on.delete(k);if(k==='mrt')stl.forEach(o=>o.setMap(null));else clear(k);st('')}});
+  $('p-re').addEventListener('click',()=>[...on].forEach(load));
+  window._shows.biz=()=>gmReady.then(g=>{if(!g){gm.noKey('bmap');return}if(map)return;
+    map=gm.map('bmap');
+    B.areas.forEach(a=>{const rings=a.p?[a.p]:zof(a).map(ZP).filter(Boolean);polys[a.id]=rings.map(r=>gm.poly(map,[r],{fillColor:a.c,strokeWeight:2,fillOpacity:.25},()=>show(a.id)));
+      gm.label(map,gm.cen(rings[0]),`<span class="gz">${a.n}</span>`,()=>show(a.id))});
+    stl=gm.base(map);gm.label(map,SHOP,'<span class="gshop">我的店</span>');
+    gm.fit(map,gm.bounds(Object.values(polys).flat()));
+    map.addListener('idle',()=>{const b=map.getBounds();if(b&&[...on].some(k=>k!=='mrt')&&lastB&&bstr(b)!==lastB)$('p-re').hidden=false});
+  });
+  show('b-a7');
 }
 
 /* ---- 重大建設 ---- */
 {
   const F=window.FUTURE||{items:[]};
-  const SC={'施工中':'#d35400','規劃中':'#2471a3','已完成':'#1e8449'};
+  const SCo={'施工中':'#d35400','規劃中':'#2471a3','已完成':'#1e8449'};
   const items=F.items.slice().sort((a,b)=>(a.y||9999)-(b.y||9999));items.forEach((x,i)=>x.no=i+1);
   let flt='',map=null;const mk={};
   const areas=[['','全部'],['A9','A9 林口'],['A8','A8 長庚'],['A7','A7 重劃區']];
-  $('ff').innerHTML=areas.map(([k,n])=>`<button type="button" class="zchip" data-f="${k}" aria-pressed="${k===flt}">${n}</button>`).join('')+Object.entries(SC).map(([k,c])=>`<span class="hint" style="align-self:center;margin-left:8px"><span class="sdot" style="background:${c};border-radius:50%"></span>${k}</span>`).join('');
+  $('ff').innerHTML=areas.map(([k,n])=>`<button type="button" class="zchip" data-f="${k}" aria-pressed="${k===flt}">${n}</button>`).join('')+Object.entries(SCo).map(([k,c])=>`<span class="hint" style="align-self:center;margin-left:8px"><span class="sdot" style="background:${c};border-radius:50%"></span>${k}</span>`).join('');
   const vis=x=>!flt||x.a.includes(flt);
   const draw=()=>{let y=null,h='';items.filter(vis).forEach(x=>{const yy=x.y||'時程未定';if(yy!==y){y=yy;h+=`<h3 class="fy">${typeof yy==='number'?yy+' 年':yy}</h3>`}
-      h+=`<button type="button" class="fi" data-n="${x.no}"><div class="meta"><span class="fnum" style="background:${SC[x.s]||'#666'};width:24px;height:24px;font-size:12px">${x.no}</span><span class="st" style="background:${SC[x.s]||'#666'}">${x.s}</span><span>${x.a}</span></div><h3>${x.n}</h3><p class="when">${x.yt||''}</p><p>${x.d}</p><p class="s">來源：${x.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('、')}${x.ll?'':'（位置未定，不在地圖上）'}</p></button>`});
+      h+=`<button type="button" class="fi" data-n="${x.no}"><div class="meta"><span class="fnum" style="background:${SCo[x.s]||'#666'};width:24px;height:24px;font-size:12px">${x.no}</span><span class="st" style="background:${SCo[x.s]||'#666'}">${x.s}</span><span>${x.a}</span></div><h3>${x.n}</h3><p class="when">${x.yt||''}</p><p>${x.d}</p><p class="s">來源：${x.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('、')}${x.ll?'':'（位置未定，不在地圖上）'}</p></button>`});
     $('ftl').innerHTML=h||'<p class="empty">這一區目前沒有資料。</p>';
-    Object.entries(mk).forEach(([n,m])=>{const x=items[n-1];if(map){if(vis(x))m.addTo(map);else m.remove()}})};
-  const focus=n=>{$('ftl').querySelectorAll('.fi').forEach(b=>b.classList.toggle('on',b.dataset.n==n));const m=mk[n];if(m&&map){map.setView(m.getLatLng(),Math.max(map.getZoom(),14));m.openPopup()}};
-  $('ff').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;flt=b.dataset.f;$('ff').querySelectorAll('[data-f]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===flt));draw();if(map){const g=Object.entries(mk).filter(([n])=>vis(items[n-1])).map(([,m])=>m);if(g.length)map.fitBounds(L.featureGroup(g).getBounds(),{padding:[40,40],maxZoom:15})}});
+    Object.entries(mk).forEach(([n,m])=>m.setMap(map&&vis(items[n-1])?map:null))};
+  const focus=n=>{$('ftl').querySelectorAll('.fi').forEach(b=>b.classList.toggle('on',b.dataset.n==n));const m=mk[n];if(m&&map){const x=items[n-1];map.panTo(m.getPosition());if(map.getZoom()<14)map.setZoom(14);iw(map,m.getPosition(),`<b>${x.no}. ${esc(x.n)}</b><p>${x.s}・${esc(x.yt||'')}</p>`)}};
+  $('ff').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;flt=b.dataset.f;$('ff').querySelectorAll('[data-f]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===flt));draw();if(map){const g=Object.entries(mk).filter(([n])=>vis(items[n-1])).map(([,m])=>m);if(g.length)gm.fit(map,gm.bounds(g),15)}});
   $('ftl').addEventListener('click',e=>{if(e.target.closest('a'))return;const b=e.target.closest('.fi');if(b)focus(b.dataset.n)});
-  const srcs=new Map();items.forEach(x=>x.src.forEach(([n,u])=>srcs.set(u,n)));
   $('fsrc').innerHTML=`整理日期 ${F.updated}。完工時間為官方或媒體報導的預計時程，常會調整，買房前可以 LINE 問我最新進度。`;
   draw();
-  window._shows.future=()=>{if(!window.L)return;
-    if(!map){map=baseMap('fmap');
-      items.filter(x=>x.ll).forEach(x=>{const m=L.marker(x.ll,{icon:L.divIcon({className:'',html:`<span class="fnum" style="background:${SC[x.s]||'#666'}">${x.no}</span>`,iconSize:[28,28],iconAnchor:[14,14]})}).bindPopup(`<b>${x.no}. ${x.n}</b><br>${x.s}・${x.yt||''}`);
-        m.on('click',()=>{$('ftl').querySelectorAll('.fi').forEach(b=>b.classList.toggle('on',b.dataset.n==x.no));const el=$('ftl').querySelector(`.fi[data-n="${x.no}"]`);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'})});mk[x.no]=m});
-      draw();map.invalidateSize();map.fitBounds(L.featureGroup(Object.values(mk)).getBounds(),{padding:[40,40]});
-    }else map.invalidateSize()};
+  window._shows.future=()=>gmReady.then(g=>{if(!g){gm.noKey('fmap');return}if(map)return;
+    map=gm.map('fmap');gm.base(map);
+    items.filter(x=>x.ll).forEach(x=>{mk[x.no]=gm.label(map,x.ll,`<span class="fnum" style="background:${SCo[x.s]||'#666'}">${x.no}</span>`,()=>{focus(x.no);const el=$('ftl').querySelector(`.fi[data-n="${x.no}"]`);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'})})});
+    draw();gm.fit(map,gm.bounds(Object.values(mk)));
+  });
 }
 
 /* page router */
