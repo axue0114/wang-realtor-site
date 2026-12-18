@@ -485,6 +485,13 @@ input,select,textarea{border-width:2px}
 .pchk i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .poibar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .poibar .btn{min-height:40px;padding:0 16px;font-size:15px}
+.flow{margin-top:32px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.flow h3{font-size:21px;font-weight:900}
+.fsteps{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:10px;counter-reset:f}
+.fsteps li{background:var(--bg2);border-radius:10px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.fsteps b{font-size:17px;font-weight:900;color:var(--acct)}
+.fsteps span{font-size:15px}
+.fln{margin-top:12px;font-size:16px;background:#eef3f8;border-radius:8px;padding:10px 14px}
 /* 房市政策新聞 */
 .pnow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-top:20px}
 .pnow div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
@@ -728,7 +735,7 @@ input,select,textarea{border-width:2px}
 <section class="band" id="buycost" data-pg="buycost">
   <div class="wrap">
     <h2>買房總共要準備多少錢？</h2>
-    <p class="sub">除了頭期款，還有稅費、代書、仲介與裝潢。填總價就能看到大概要準備的現金。</p>
+    <p class="sub">除了頭期款，還有仲介服務費、履約保證費、代書費、政府稅費與銀行費用。填總價就能看到大概要準備的現金。</p>
     <div class="tools">
       <div class="panel" style="display:grid;gap:14px">
         <div class="row">
@@ -736,23 +743,29 @@ input,select,textarea{border-width:2px}
           <label for="b-ratio">貸款成數（%）<input id="b-ratio" inputmode="decimal" value="80"></label>
         </div>
         <div class="row">
-          <label for="b-hv">房屋評定現值（萬）<input id="b-hv" inputmode="decimal" placeholder="看房屋稅單，可留空"></label>
-          <label for="b-lv">土地公告現值（萬）<input id="b-lv" inputmode="decimal" placeholder="看地價稅單，可留空"></label>
-        </div>
-        <div class="row">
           <label for="b-fee">仲介服務費（%）<input id="b-fee" inputmode="decimal" value="2"></label>
           <label for="b-deco">裝潢・家具預算（萬）<input id="b-deco" inputmode="decimal" value="0"></label>
         </div>
-        <p class="hint">契稅、印花稅、登記費依政府「評定現值」計算，不是成交價，通常比成交價低很多。不知道可以留空，問我幫你查。仲介費買方最多 2%，實際依合約。</p>
+        <p class="hint">仲介服務費依內政部規定買賣雙方合計不超過成交價 6%，買方一般最多 2%，實際依合約。</p>
+        <details class="lvt"><summary>有稅單的話，可以精算政府稅費（選填）</summary>
+          <div style="display:grid;gap:14px;margin-top:12px">
+            <div class="row">
+              <label for="b-hv">房屋評定現值（萬）<input id="b-hv" inputmode="decimal" placeholder="看房屋稅單"></label>
+              <label for="b-lv">土地公告現值（萬）<input id="b-lv" inputmode="decimal" placeholder="看地價稅單"></label>
+            </div>
+            <p class="hint">不填也沒關係，系統會用總價 0.5% 先抓一個上限，實際金額代書會依稅單算給你。</p>
+          </div>
+        </details>
       </div>
       <div class="calcres" aria-live="polite">
         <p class="hint">建議準備現金</p>
         <p class="big" id="b-main"></p>
         <div class="rows" id="b-rows"></div>
-        <p class="hint" style="margin-top:12px">算法：契稅＝房屋評定現值×6%；印花稅＝（房屋評定現值＋土地公告現值）×0.1%；登記費同印花稅基礎×0.1%，書狀費每張 80 元；房貸設定規費＝貸款×1.2×0.1%；代書費依行情加總（簽約 1,000＋過戶約 12,000＋設定約 3,500～5,000＋實價登錄約 2,000）。參考 <a href="https://www.housefeel.com.tw/article/%E8%B2%B7%E6%88%BF-%E8%B2%BB%E7%94%A8-%E9%A0%AD%E6%9C%9F%E6%AC%BE-%E8%B2%B8%E6%AC%BE-%E4%BB%A3%E6%9B%B8%E8%B2%BB-%E8%A6%8F%E8%B2%BB-%E5%8D%B0%E8%8A%B1%E7%A8%85-%E5%A5%91%E7%A8%85/" target="_blank" rel="noopener">好房網</a>（2026 年 3 月更新），2026 年 12 月查詢。</p>
+        <p class="hint" style="margin-top:12px">費用依永義房屋 A7 重劃未來加盟店「不動產移轉設定相關稅費」表：履約保證費＝買賣金額×萬分之 3；契稅＝房屋評定價格×6%；印花稅＝（土地公告現值＋房屋評定價格）×0.1%；移轉登記規費＝（土地當期公告地價＋房屋評定價格）×0.1%；書狀費每張 80 元；設定規費＝設定金額×0.1%（設定金額一般為貸款×1.2）；產權移轉代辦費土地、建物每筆 7,000 元（每多一筆加 2,000）；設定代辦費每一順位 5,000 元；簽約潤筆費 1,000 元；實價登錄代辦費 1,500 元；地價稅自用稅率代辦免費。銀行開辦費、火險地震險、謄本費依實際收取。特殊案件另議。</p>
         <div class="form-act" style="margin-top:14px"><a class="btn ghost" href="#loan">接著算每月房貸</a><a class="btn line" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener">LINE 問我</a></div>
       </div>
     </div>
+    <div class="flow" id="flow-b"></div>
   </div>
 </section>
 <section class="band" id="sellcost" data-pg="sellcost">
@@ -771,7 +784,7 @@ input,select,textarea{border-width:2px}
         </div>
         <div class="row">
           <label for="s-fee">仲介服務費（%）<input id="s-fee" inputmode="decimal" value="4"></label>
-          <label for="s-other">其他費用（萬）<input id="s-other" inputmode="decimal" value="0" placeholder="裝修、代書等有單據的費用"></label>
+          <label for="s-other">其他費用（萬）<input id="s-other" inputmode="decimal" value="0" placeholder="裝修等有單據的費用"></label>
         </div>
         <label class="ck"><input type="checkbox" id="s-self"> 自住：本人、配偶或未成年子女設籍，且持有並實際居住滿 6 年、6 年內沒出租或營業</label>
         <details class="lvt"><summary>土地增值稅（選填，有地價資料才算得準）</summary>
@@ -789,11 +802,12 @@ input,select,textarea{border-width:2px}
         <p class="big" id="s-main"></p>
         <div class="rows" id="s-rows"></div>
         <p class="warn" id="s-warn"></p>
-        <p class="hint" style="margin-top:12px">房地合一稅 2.0：持有 2 年內 45%、2～5 年 35%、5～10 年 20%、超過 10 年 15%；自住滿 6 年者 400 萬內免稅、超過部分 10%。課稅所得＝成交價－買入價－費用－土地漲價總數額。土增稅一般稅率依漲價倍數 20%／30%／40%，自用住宅 10%。參考 <a href="https://www.money101.com.tw/blog/%E6%88%BF%E5%9C%B0%E5%90%88%E4%B8%80%E7%A8%85-%E8%A9%A6%E7%AE%97-%E7%94%B3%E5%A0%B1-%E6%87%B6%E4%BA%BA%E5%8C%85" target="_blank" rel="noopener">Money101</a>（2026 年 9 月更新）、<a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/land-value-increment-tax/noaGA0q" target="_blank" rel="noopener">財政部稅務入口網</a>，2026 年 12 月查詢。實際稅額以稅捐機關核定為準。</p>
+        <p class="hint" style="margin-top:12px">房地合一稅 2.0：持有 2 年內 45%、2～5 年 35%、5～10 年 20%、超過 10 年 15%；自住滿 6 年者 400 萬內免稅、超過部分 10%。課稅所得＝成交價－買入價－費用－土地漲價總數額。土增稅一般稅率依漲價倍數 20%／30%／40%，自用住宅 10%。賣方代書相關費用依永義房屋 A7 重劃未來加盟店稅費表：履約保證費＝成交價×萬分之 3、簽約潤筆費 1,000 元、實價登錄代辦費 1,500 元，有房貸要塗銷時每一順位 2,000 元。參考 <a href="https://www.money101.com.tw/blog/%E6%88%BF%E5%9C%B0%E5%90%88%E4%B8%80%E7%A8%85-%E8%A9%A6%E7%AE%97-%E7%94%B3%E5%A0%B1-%E6%87%B6%E4%BA%BA%E5%8C%85" target="_blank" rel="noopener">Money101</a>（2026 年 9 月更新）、<a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/land-value-increment-tax/noaGA0q" target="_blank" rel="noopener">財政部稅務入口網</a>，2026 年 12 月查詢。實際稅額以稅捐機關核定為準。</p>
         <div class="form-act" style="margin-top:14px"><a class="btn solid" href="#sell">免費行情分析</a><a class="btn line" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener">LINE 問我</a></div>
       </div>
     </div>
   </div>
+  <div class="wrap"><div class="flow" id="flow-s"></div></div>
 </section>
 
 <section class="band alt" id="loan" data-pg="loan">
@@ -1143,14 +1157,31 @@ $('cd').addEventListener('click',e=>{
 {
   const calc=()=>{
     const P=N($('b-price').value),R=N($('b-ratio').value)/100,hv=N($('b-hv').value),lv=N($('b-lv').value),fee=N($('b-fee').value)/100,deco=N($('b-deco').value);
-    const loan=P*R,down=P-loan,know=hv>0;
-    const deed=hv*0.06,stamp=(hv+lv)*0.001,reg=(hv+lv)*0.001+0.016,mort=loan*1.2*0.001,scr=loan>0?1.9:1.5,agent=P*fee,ins=0.25;
-    const items=[['頭期款',down],['仲介服務費',agent],['契稅',know?deed:null],['印花稅',know?stamp:null],['登記規費・書狀費',know?reg:null],['房貸設定規費',mort],['代書費（約）',scr],['火險・地震險（約一年）',loan>0?ins:0],['裝潢・家具',deco]];
+    const loan=P*R,down=P-loan,know=hv>0&&lv>0,hasL=loan>0;
+    const gov=know?hv*0.06+(hv+lv)*0.001*2+0.024:P*0.005;
+    const items=[
+      ['頭期款',down],
+      ['仲介服務費',P*fee],
+      ['履約保證費（總價×萬分之 3）',P*0.0003],
+      [know?'契稅・印花稅・登記規費・書狀費':'契稅・印花稅・登記規費（概估上限）',gov],
+      ['代書費（簽約潤筆、產權移轉代辦、實價登錄）',0.1+1.4+0.15],
+      ...(hasL?[['設定規費（貸款×1.2×0.1%）',loan*1.2*0.001],['設定代辦費',0.5],['火險・地震險（約一年）',0.25]]:[]),
+      ['裝潢・家具',deco]];
     const tot=items.reduce((s,[,v])=>s+(v||0),0);
     $('b-main').innerHTML=`${(Math.round(tot*10)/10).toLocaleString()}<small> 萬</small>`;
-    $('b-rows').innerHTML=items.filter(([,v])=>v!==0).map(([k,v])=>`<div><span>${k}</span><b>${v===null?'填評定現值後計算':W(v)}</b></div>`).join('')+`<div><span>貸款金額</span><b>${W(loan)}</b></div>`;
+    $('b-rows').innerHTML=items.filter(([,v])=>v!==0).map(([k,v])=>`<div><span>${k}</span><b>${W(v)}</b></div>`).join('')
+      +(hasL?`<div><span>銀行開辦費</span><b>依各銀行規定</b></div>`:'')
+      +`<div><span>地價稅自用稅率代辦</span><b>免費</b></div><div><span>貸款金額</span><b>${W(loan)}</b></div>`;
   };
   ['b-price','b-ratio','b-hv','b-lv','b-fee','b-deco'].forEach(id=>$(id).addEventListener('input',calc));calc();
+}
+
+/* ---- 代書流程（履約保證） ---- */
+{
+  const S=[['簽約','審定買賣雙方權利義務、買方交付簽約款、備齊雙方文件'],['用印','雙方蓋章，代書收齊過戶文件'],['申報稅','申報土地增值稅、契稅。一般稅率約 7 個工作天；自用住宅稅率約 20 個工作天'],['完稅','買方交付完稅款，繳納增值稅、契稅，買方開立尾款擔保本票'],['過戶','所有權移轉登記，約 3 個工作天，完成後核發權狀'],['付尾款','銀行撥款或買方支付尾款，賣方原本的房貸同時塗銷'],['交屋','結算價金明細、交付鑰匙與權狀、稅費分算補貼、收取代書費']];
+  const L=['貸款申請','銀行徵信','核准金額','銀行對保','抵押權設定登記','設定完成、撥款'];
+  const h=`<h3>買賣代書流程</h3><p class="hint">全程承作履約保證，買賣價金全額由專戶控管，交屋點交無誤才撥款給賣方。</p><ol class="fsteps">${S.map(([a,b],i)=>`<li><b>${i+1}. ${a}</b><span>${b}</span></li>`).join('')}</ol><p class="fln"><b>買方有貸款的話，同時進行：</b>${L.join(' → ')}</p><p class="hint">流程與天數依永義房屋 A7 重劃未來加盟店代書流程，實際時間依個案與機關作業而定。</p>`;
+  $('flow-b').innerHTML=h;$('flow-s').innerHTML=h;
 }
 
 /* ---- 賣房實拿 ---- */
@@ -1158,18 +1189,18 @@ $('cd').addEventListener('click',e=>{
   const calc=()=>{
     const P=N($('s-price').value),C=N($('s-cost').value),rate=N($('s-hold').value)/100,loan=N($('s-loan').value),fee=N($('s-fee').value)/100,oth=N($('s-other').value),self=$('s-self').checked;
     const ln=N($('s-lnow').value),lp=N($('s-lpre').value),lself=$('s-lself').checked;
-    const agent=P*fee;
+    const agent=P*fee,scr=P*0.0003+0.1+0.15+(loan>0?0.2:0);
     let lvt=0,inc=0,lvtTxt='未填（有地價資料才能算）';
     if(ln>0&&lp>0){
       inc=Math.max(0,ln-lp);const x=inc/lp;
       lvt=lself?inc*0.1:(x<1?inc*0.2:x<2?inc*0.3-lp*0.1:inc*0.4-lp*0.3);
       lvtTxt=W(lvt);
     }
-    const gain=P-C-agent-oth-inc;
+    const gain=P-C-agent-scr-oth-inc;
     const tax=gain<=0?0:self?Math.max(0,gain-400)*0.1:gain*rate;
-    const net=P-agent-oth-lvt-tax-loan;
+    const net=P-agent-scr-oth-lvt-tax-loan;
     $('s-main').innerHTML=`${(Math.round(net*10)/10).toLocaleString()}<small> 萬</small>`;
-    $('s-rows').innerHTML=[['成交價',W(P)],['仲介服務費',W(agent)],['其他費用',W(oth)],['土地增值稅',lvtTxt],['房地合一稅課稅所得',W(Math.max(0,gain))],['房地合一稅'+(self?'（自住優惠）':'（'+(rate*100)+'%）'),W(tax)],['清償房貸',W(loan)]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
+    $('s-rows').innerHTML=[['成交價',W(P)],['仲介服務費',W(agent)],['履保費・代書費'+(loan>0?'（含房貸塗銷）':''),W(scr)],['其他費用',W(oth)],['土地增值稅',lvtTxt],['房地合一稅課稅所得',W(Math.max(0,gain))],['房地合一稅'+(self?'（自住優惠）':'（'+(rate*100)+'%）'),W(tax)],['清償房貸',W(loan)]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
     $('s-warn').textContent=gain<0?'這樣賣是虧損，房地合一稅為 0，虧損可在 3 年內抵其他房地交易所得。':'';
   };
   ['s-price','s-cost','s-hold','s-loan','s-fee','s-other','s-self','s-lnow','s-lpre','s-lself'].forEach(id=>$(id).addEventListener('input',calc));calc();
