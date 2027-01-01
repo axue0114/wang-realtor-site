@@ -813,7 +813,7 @@ input,select,textarea{border-width:2px}
 <section class="band alt" id="loan" data-pg="loan">
   <div class="wrap">
     <h2>房貸試算</h2>
-    <p class="sub">一般房貸預設利率 2.44%、30 年、八成；新青安依 2026 年 8 月起的 3.0 方案，利率已更新為 2026 年 12 月 18 日央行升息後的數字。結果僅供參考，實際以銀行核貸為準。</p>
+    <p class="sub">一般房貸預設利率 2.48%、30 年、八成；新青安依 2026 年 8 月起的 3.0 方案，利率為 2026 年 12 月 23 日起調升後的數字。結果僅供參考，實際以銀行核貸為準。</p>
     <div class="tools">
       <div class="panel">
         <div class="tabs" role="group" aria-label="房貸方案" style="width:max-content;max-width:100%;margin-bottom:16px"><button type="button" class="tab ltab" id="l-normal" data-k="n" aria-pressed="true">一般房貸</button><button type="button" class="tab ltab" id="l-youth" data-k="y" aria-pressed="false">新青安 3.0</button></div>
@@ -827,7 +827,7 @@ input,select,textarea{border-width:2px}
             <label for="l-grace">寬限期（年）<input id="l-grace" inputmode="numeric" value="0"></label>
           </div>
           <div class="row" id="l-nrow">
-            <label for="l-rate">年利率（%）<input id="l-rate" inputmode="decimal" value="2.44"></label>
+            <label for="l-rate">年利率（%）<input id="l-rate" inputmode="decimal" value="2.48"></label>
             <span></span>
           </div>
           <div class="row" id="l-yrow" hidden>
@@ -835,14 +835,14 @@ input,select,textarea{border-width:2px}
             <label for="l-city">房屋所在<select id="l-city"><option value="2500">新北林口（上限 2,500 萬）</option><option value="2000">桃園龜山 A7/A8（上限 2,000 萬）</option></select></label>
           </div>
         </div>
-        <p class="hint" id="l-yhint" hidden style="margin-top:12px">新青安 3.0：未滿 50 歲、名下無自有住宅、年所得 200 萬以下，一生限貸一次。最長 40 年、寬限期最長 5 年，申貸年齡＋年限不超過 80。利率（2026 年 12 月 18 日升息後）：前 3 年 1.9%，第 4～6 年每年加 0.125%（2.025%、2.15%、2.275%），第 7 年起約 2.4%。</p>
+        <p class="hint" id="l-yhint" hidden style="margin-top:12px">新青安 3.0：未滿 50 歲、名下無自有住宅、年所得 200 萬以下，一生限貸一次。最長 40 年、寬限期最長 5 年，申貸年齡＋年限不超過 80。利率（2026 年 12 月 23 日起）：前 3 年 1.9%，第 4～6 年每年加 0.125%（2.025%、2.15%、2.275%），第 7 年起約 2.4%。</p>
       </div>
       <div class="calcres" aria-live="polite">
         <p class="hint" id="r-label">每月應繳</p>
         <p class="big" id="r-main"></p>
         <div class="rows" id="r-rows"></div>
         <p class="warn" id="r-warn"></p>
-        <p class="hint" style="margin-top:12px">一般房貸 2.44%＝央行公布五大銀行 2026 年 10 月新承做購屋貸款平均利率 2.312%，加上 12 月 18 日升息半碼；民營銀行多在 2.7%～3%。新青安利率參考 <a href="https://news.cts.com.tw/cna/money/202612/202612173113169.html" target="_blank" rel="noopener">中央社</a>、<a href="https://www.ctee.com.tw/news/20261218700066-439901" target="_blank" rel="noopener">工商時報</a>，條件參考 <a href="https://news.pts.org.tw/article/818003" target="_blank" rel="noopener">公視新聞</a>，2026 年 12 月 18 日查詢。詳見 <a href="#policy">房市政策新聞</a>。</p>
+        <p class="hint" style="margin-top:12px">一般房貸 2.48%＝央行公布五大銀行 2026 年 11 月新承做購屋貸款平均利率 2.357%，加上 12 月 18 日升息半碼；各銀行與個人條件不同，實際可能更高。新青安利率參考 <a href="https://www.cna.com.tw/news/afe/202612230326.aspx" target="_blank" rel="noopener">中央社</a>、<a href="https://www.ctee.com.tw/news/20261223702097-430503" target="_blank" rel="noopener">工商時報</a>，條件參考 <a href="https://news.pts.org.tw/article/818003" target="_blank" rel="noopener">公視新聞</a>，2027 年 1 月 1 日查詢。詳見 <a href="#policy">房市政策新聞</a>。</p>
         <div class="form-act" style="margin-top:14px"><a class="btn line" href="https://line.me/ti/p/~a26013325" target="_blank" rel="noopener">找我評估貸款</a></div>
       </div>
     </div>
@@ -979,7 +979,7 @@ input,select,textarea{border-width:2px}
         <details><summary>看屋要收費嗎？</summary><p>不用。看屋、提供實價登錄與周邊行情都免費，成交後才依合約收取服務費。</p></details>
         <details><summary>仲介服務費怎麼算？</summary><p>依雙方簽訂的合約約定。依內政部規定，買賣雙方合計不超過成交價的 6%，實際比例簽約前會先說清楚。</p></details>
         <details><summary>自備款大概要準備多少？</summary><p>一般以總價兩成到三成估算，另外預留稅費、代書與仲介服務費。可以用 <a href="#buycost">買房總花費</a> 算要準備多少現金，再用 <a href="#loan">房貸試算</a> 估每月要繳多少。</p></details>
-        <details><summary>可以申請新青安嗎？</summary><p>未滿 50 歲、本人與配偶及未成年子女名下無房、年所得 200 萬以下大多可以申請，房屋總價新北 2,500 萬、桃園 2,000 萬以內。2026 年 12 月 18 日央行升息後，前 3 年利率為 1.9%。實際以銀行審核為準。</p></details>
+        <details><summary>可以申請新青安嗎？</summary><p>未滿 50 歲、本人與配偶及未成年子女名下無房、年所得 200 萬以下大多可以申請，房屋總價新北 2,500 萬、桃園 2,000 萬以內。2026 年 12 月 23 日起，前 3 年利率為 1.9%。實際以銀行審核為準。</p></details>
         <details><summary>換屋買第二間，可以貸幾成？</summary><p>2026 年 12 月 18 日起，央行取消自然人第 2 戶購屋貸款的成數上限（仍無寬限期），實際成數依銀行審核你的收入與信用而定。名下有房再買的第 1 戶房貸也沒有寬限期。詳見 <a href="#policy">房市政策新聞</a>。</p></details>
         <details><summary>出價和斡旋是什麼？</summary><p>看中物件後可以付斡旋金或簽要約書出價，我會依成交行情和屋主議價；議價不成斡旋金全額退還。</p></details>
         <details><summary>交易安全怎麼保障？</summary><p>簽約後價金存入履約保證專戶，由代書辦理過戶，交屋點交無誤才撥款給賣方。</p></details>
